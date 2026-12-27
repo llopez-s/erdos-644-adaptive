@@ -56,6 +56,10 @@ python local_arithmetic.py
 
 Run these scripts without Python's optimization flags. They are additional tests of the proof and its translation. The standard certificate checker and the proof itself do not require these packages.
 
+## Formal check of the numerical step
+
+The [Lean statement](../lean/Statement.lean) contains the inequalities in the 34 real input coordinates. The [formal proof](../lean/Infeasible.lean) shows that they are inconsistent. See the [build and review guide](../lean/README.md) for reproduction and the scope of the proof.
+
 ## Optional discovery
 
 The checker does not require Z3, PySAT or a network connection. In an isolated environment, the optional tools can look for another proof and another boundary example.

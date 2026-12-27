@@ -22,6 +22,12 @@ The [complete derivation of the new upper bound](supplement/paper.pdf) uses addi
 4. Lemma 13 uses the upper gap on three edges at once. The integer construction first used the largest double for the entire correction, which needed a separate argument at small sizes. During review we replaced it with an allocation of the correction among three doubles and their opposite private parts. This works for every size.
 5. The proof generator reproduced all 1,177 lines of the new certificate byte for byte. A separate GPT-6 context attempted refutation and checked the final version. It found no unresolved objection. The [review guide](supplement/README.md) includes the scripts for the separate model, local equivalence comparisons, arithmetic checks, incidence enumeration and replay.
 
+### Kernel verification of the fixed system
+
+The [Lean proof](lean/README.md) establishes the contradiction over real numbers at fixed $K=413$. The [statement](lean/Statement.lean) has 34 free real parameters, 57 minima and 27 disjunctions defined from them. Its 179 fields split the conjunctions in a different way from the 139 direct predicates in the Z3 diagnostic. Lean verifies the transfer to the clause system and both arithmetic and logical parts of the certificate. The final axiom reports use `propext`, `Classical.choice` and `Quot.sound`.
+
+A separate GPT-6 context performed an adversarial review of this addition. Its [independent transcription](lean/audit.py) matches the 179 fields, checks all 604 positive scale factors and replays the certificate. The numerical interval with variable $K$ and the deductions in the paper that lead to the fixed system remain outside the scope of the Lean proof.
+
 ### Limitation and next step
 
 With $f=67$ fixed, the [exact limiting segment](supplement/endpoints.json) satisfies the numerical relaxation for every $412.9999\le K<413$. Changing the parameter alone cannot yield a strictly better local slope with these inequalities. This does not construct a family. The missing step is to force further constraints on the same replies. One direction is to choose a new query along a portion common to two comparison replies and bound its intersections with both.

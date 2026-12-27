@@ -2,7 +2,7 @@
 
 **Partial result on [Erdős Problem 644](https://www.erdosproblems.com/644) · 27 December 2026**
 
-[Main result (PDF)](supplement/paper.pdf) · [Verification guide](supplement/README.md) · [First paper](paper.pdf) · [Research notes](RESEARCH.md) · [Problem tracker](https://erdosproblemaday.com/problem/644)
+[Main result (PDF)](supplement/paper.pdf) · [Verification guide](supplement/README.md) · [Lean proof of the numerical step](lean/README.md) · [First paper](paper.pdf) · [Research notes](RESEARCH.md) · [Problem tracker](https://erdosproblemaday.com/problem/644)
 
 Suppose every subfamily of at most seven edges in a $k$-uniform hypergraph has a transversal of at most two points. For every integer $k \ge 1$ the second note gives
 
@@ -32,6 +32,10 @@ cd ..
 ```
 
 The checker should report 91 real variables, 604 arithmetic atoms, 544 input clauses, 841 integer combinations and 336 propagation steps. See the [second note's guide](supplement/README.md) for additional checks, including a separate encoding and a limiting example for the inequalities. The combinatorial reduction and its translation require mathematical review.
+
+## Formal verification of the numerical step
+
+[Statement.lean](lean/Statement.lean) lists the necessary inequalities directly in the 34 geometric coordinates. The [Lean proof](lean/Infeasible.lean) shows that no real values satisfy them. The [reproduction guide](lean/README.md) includes an independent symbolic translation check. The argument from a hypothetical hypergraph to those inequalities is in the second paper.
 
 ## First note and its checks
 
