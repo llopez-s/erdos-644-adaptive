@@ -2,7 +2,7 @@
 
 **Partial result on [Erdős Problem 644](https://www.erdosproblems.com/644) · 27 December 2026**
 
-[Main result (PDF)](supplement/paper.pdf) · [Verification guide](supplement/README.md) · [Lean proof of the numerical step](lean/README.md) · [First paper](paper.pdf) · [Research notes](RESEARCH.md) · [Problem tracker](https://erdosproblemaday.com/problem/644)
+[Main result (PDF)](supplement/paper.pdf) · [Verification guide](supplement/README.md) · [Lean proof of the numerical step](lean/README.md) · [Eight prescribed edges](obstruction/paper.pdf) · [First paper](paper.pdf) · [Research notes](RESEARCH.md) · [Problem tracker](https://erdosproblemaday.com/problem/644)
 
 Suppose every subfamily of at most seven edges in a $k$-uniform hypergraph has a transversal of at most two points. For every integer $k \ge 1$ the second note gives
 
@@ -18,6 +18,16 @@ The complete family gives a lower leading coefficient of $3/4$. The new upper co
 | --- | --- | --- |
 | [Second](supplement/paper.pdf) | $\lceil 346k/413\rceil+1$ | Two gaps in the intersection sizes and a simultaneous restriction on three contacts |
 | [First](paper.pdf) | $\lceil 31k/37\rceil+1$ | Coordinated choices of disjoint and nested traces and a pair of static and adaptive tests |
+
+## A restricted case below three quarters
+
+The [companion paper](obstruction/paper.pdf) considers a $P_7$ family of rank at most $k=7a$ containing the eight edges from [Six row exchanges, equation (8)](https://erdosproblems.ai/wiki/research/erdos_644/six_row_exchanges). It proves
+
+$$
+13\tau\le 68a+6,\qquad \frac{68}{91}=\frac34-\frac1{364}.
+$$
+
+The result applies to all families containing those eight edges, even if other edges use new points. A separate weighted inequality allows perturbations of the intersection sizes. See the [verification guide](obstruction/README.md).
 
 ## Start with the second note
 
@@ -80,6 +90,6 @@ The recorded environment was CPython 3.12.4 on Windows, Z3 5.5.0.0 and python-sa
 
 ## Context and disclosure
 
-The paper builds on [Fon-Der-Flaass, Kostochka and Woodall](https://doi.org/10.1016/S0012-365X(99)00114-4) and recent work by [Xiang](https://github.com/xccElephant/erdos-644-transversal-bounds), [Crick](https://github.com/Keven-Crick/erdos-644-property-7-2-upper-bound), [Moreno Ruiz](https://github.com/f3rnandomoreno/erdos-644-transversal-bounds) and [Lopez](https://github.com/Javilop/erdos-644-local-transversals). [Crick, version 1.0.1](https://github.com/Keven-Crick/erdos-644-r7-499-595-upper-bound) reports $499/595$. Relative to that claim the first note decreases the coefficient by $18/22015$ and the second by $31/35105$. The argument here is self-contained with respect to those upper bounds. The comparison does not certify priority.
+The paper builds on [Fon-Der-Flaass, Kostochka and Woodall](https://doi.org/10.1016/S0012-365X(99)00114-4) and recent work by [Xiang](https://github.com/xccElephant/erdos-644-transversal-bounds), [Crick](https://github.com/Keven-Crick/erdos-644-property-7-2-upper-bound), [Moreno Ruiz](https://github.com/f3rnandomoreno/erdos-644-transversal-bounds) and [Lopez](https://github.com/Javilop/erdos-644-local-transversals). [Crick, version 1.0.1](https://github.com/Keven-Crick/erdos-644-r7-499-595-upper-bound) reports $499/595$. Relative to that claim the first note decreases the coefficient by $18/22015$ and the second by $31/35105$. [Osorio Oviedo](https://github.com/osvo/erdos-644-three-blocks/tree/main/offsets) reports $57/68$, exceeding $346/413$ by $13/28084$. The argument here is self-contained with respect to those upper bounds. The comparison does not certify priority.
 
-Lidia López Sanz initiated and directed the project. OpenAI Codex (GPT-6) developed the mathematical argument, manuscript, experiments and code. A separate GPT-6 context attempted to refute the argument, independently checked the numerical system and certificate, and contributed the redundancy observation at the end of Section 7 of the first paper. A further context reviewed the second paper and supplied additional checks and the all-size allocation in Lemma 13. No independent human review is claimed.
+Lidia López Sanz initiated and directed the project. OpenAI Codex (GPT-6) developed the mathematical argument, manuscript, experiments and code. A separate GPT-6 context attempted to refute the argument, independently checked the numerical system and certificate, and contributed the redundancy observation at the end of Section 7 of the first paper. A further context reviewed the second paper and supplied additional checks and the all-size allocation in Lemma 13. The companion paper was reviewed in another GPT-6 context, which also supplied the equality example in the weighted lemma. No independent human review is claimed.

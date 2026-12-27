@@ -1,0 +1,292 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=25mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,xcolor,fancyhdr,microtype}
+\usepackage[unicode,colorlinks,hypertexnames=false]{hyperref}
+\definecolor{ink}{HTML}{143B55}
+\definecolor{sea}{HTML}{0B665D}
+\hypersetup{linkcolor=ink,urlcolor=sea,citecolor=sea,
+ pdftitle={Two residual families at an eight-edge obstruction},
+ pdfauthor={OpenAI Codex (GPT-6), project directed by Lidia López Sanz}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\textsc{Transversals in uniform families}}
+\fancyhead[R]{\small\color{ink}Erd\H os problem 644}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\pos}[1]{(#1)_+}
+\newcommand{\code}[1]{\texttt{#1}}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\res}[1]{\HH_{#1}}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\step}[1]{\par\smallskip\noindent\textbf{#1}\enspace}
+\newcommand{\sq}{\mathbin{\dot\cup}}
+\setlength{\emergencystretch}{1.1em}
+\setlength{\parskip}{1.1pt}
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\small\color{sea}\sffamily ERD\H OS PROBLEM 644\quad / \quad LOCAL OBSTRUCTIONS\quad / \quad 27 DECEMBER 2026\par}
+\vspace{1em}
+{\LARGE\color{ink}\bfseries Two residual families at an\\[3pt] eight-edge obstruction\par}
+\vspace{0.9em}
+{\normalsize Project directed by Lidia L\'opez Sanz\par}
+{\small Mathematical work and software by OpenAI Codex (GPT-6)\par}
+\end{center}
+\begin{abstract}
+Suppose every seven or fewer edges of a hypergraph can be hit by two
+points. We study hypergraphs of rank at most \(k=7a\) containing the
+eight edges in equation (8) of \emph{Six row exchanges}.
+We improve the upper bound on their transversal number from
+\((37a+3)/7\) to \((68a+6)/13\).
+The leading coefficient in units of \(k\) falls from \(37/49\)
+to \(68/91=3/4-1/364\).
+A weighted form of the proof gives a margin for perturbations of the
+intersection sizes. The restriction on the eight edges is essential to
+our argument.
+\end{abstract}
+
+\section{The eight prescribed edges}
+
+A transversal is a set meeting every edge. Its minimum size is
+\(\tau\). A family satisfies \(P_r\) when each subfamily of at most
+\(r\) edges has a transversal of size at most two. The first question
+in Problem 644 \cite{bloom} asks whether the largest \(\tau\) over
+\(k\)-uniform families satisfying \(P_7\) is \((3/4+o(1))k\).
+The second asks whether the corresponding ratio converges for each
+fixed \(r\ge3\).
+
+Fix a positive integer \(a\). Take pairwise disjoint sets
+\(A_0,A_1,A_2,B_1,B_2,B_3\) of size \(2a\) and
+\(D,P_{11},P_{12},P_{13},P_{21},P_{22},P_{23}\) of size \(a\), all
+thirteen sets mutually disjoint. The eight edges from
+\cite[eq.~(8)]{six} are
+\begin{align}
+ F &= A_0\sq A_1\sq A_2\sq D,\qquad
+ G=B_1\sq B_2\sq B_3\sq D,\notag\\
+ E_{ij}&=A_i\sq\biggl(\bigsqcup_{\ell\ne j} B_\ell\biggr)\sq P_{ij},
+ \qquad 1\le i\le2,\quad 1\le j\le3.\label{eight}
+\end{align}
+They form a minimal family with no two-point transversal.
+Indeed, a pair meeting \(F,G\) and avoiding \(D\) must use an \(A\)
+and a \(B\) part, leaving at least one mixed edge unhit.
+No point meets all six mixed edges. On deleting \(F\) use two
+different \(B\) parts, on deleting \(G\) use \(A_1,A_2\), and on
+deleting \(E_{ij}\) use \(A_{3-i},B_j\).
+
+\begin{theorem}\label{main}
+Let \(\HH\) satisfy \(P_7\), have nonempty edges of size at most
+\(7a\), and contain \eqref{eight}. Then
+\[
+  \tau(\HH)\le \left\lfloor\frac{68a+6}{13}\right\rfloor .
+\]
+\end{theorem}
+The other edges may use arbitrary additional points and the family
+may be infinite. The improvement over \cite[eq.~(10)]{six} before
+rounding is \((5a-3)/91\). In particular \(\tau\le 3k/4\) for \(a\ge24\).
+\newpage
+\section{Using a second edge to bound the overlap}
+
+Write \(\res A=\{E\in\HH:E\cap A=\varnothing\}\).
+Call a family three-wise intersecting if each nonempty subfamily
+of at most three members has nonempty intersection.
+Let \(t=\tau(\HH)\). This is finite since the union of any maximal
+matching of at most two edges meets every edge, by \(P_7\).
+For a three-wise intersecting \(\res A\), any \(U,V\in\res A\)
+satisfy
+\begin{equation}\label{intersection}
+ \abs{U\cap V}\ge t-\abs A ,
+\end{equation}
+since \(A\cup(U\cap V)\) hits the entire family.
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+As in \cite[eqs.~(9)--(11)]{six}, both \(\res{A_1}\) and
+\(\res{A_2}\) are three-wise intersecting. Any pair hitting
+\(F,E_{i1},E_{i2},E_{i3}\) uses a point of \(A_i\). Indeed, a point
+of \(F\setminus A_i\) misses those three mixed edges, whose common
+intersection is \(A_i\). Adjoin up to three edges avoiding \(A_i\).
+By \(P_7\), a single remaining point must meet all the adjoined edges.
+
+Put \(s=t-2a\). Applying \eqref{intersection} to \(G,E_{21}\) in
+\(\res{A_1}\) gives \(s\le4a\).
+We may assume \(t\ge4a+2\), as otherwise the conclusion is immediate.
+
+\step{First choice.}
+Following \cite{six}, choose an edge \(L\) avoiding \(A_1,A_2\)
+and \(t-4a-1\) points of \(B_1\). The excluded set has size
+\(t-1\). Write
+\[
+ b_j=\abs{L\cap B_j},\qquad
+ p=\sum_{i=1}^{2}\sum_{j=2}^{3}\abs{L\cap P_{ij}},\qquad
+ R=\abs L-b_1-b_2-b_3-p .
+\]
+In particular \(b_1\le 6a-t+1\).
+For each of the four indices in the sum, \(L,E_{ij}\) belong to
+\(\res{A_{3-i}}\). Summing \eqref{intersection} yields
+\[
+ 4s\le4b_1+2b_2+2b_3+p
+       \le 7a+3b_1+b_2+b_3-R .
+\]
+Keeping the unused term gives the estimate
+\begin{equation}\label{unused}
+ R\le 37a-7t+3 .
+\end{equation}
+
+\step{Second choice.}
+Choose an edge \(M\) avoiding \(A_1\) and \(s-1\) points of
+\(G\cap E_{21}=B_2\sq B_3\). Again we exclude \(t-1\) points.
+Write \(g=\abs{M\cap(B_2\cup B_3)}\le4a-s+1\).
+Since \(M\) meets each of \(G,E_{21}\) in at least \(s\) points,
+\[
+ \abs{M\setminus(G\cup E_{21})}\le7a-2s+g\le17a-3t+1 .
+\]
+Inside \(G\cup E_{21}\), the common points of \(L,M\) lie in
+\(B_1\), in \(B_2\cup B_3\), or in \(D\cup P_{21}\), since \(L\)
+avoids \(A_2\). These groups contribute at most \(b_1,g,R\),
+respectively. Both edges belong to \(\res{A_1}\). Hence
+\[
+ t-2a\le\abs{L\cap M}
+ \le (17a-3t+1)+2(6a-t+1)+(37a-7t+3)=66a-12t+6 .
+\]
+Rearrangement proves the bound.
+\end{proof}
+\newpage
+\section{An intersection criterion with room for perturbations}
+
+Only the two residual intersection properties and a few counts
+are needed. Let \(\HH\) now have rank at most \(k\) and finite
+transversal number \(t\). Suppose \(A,C\) are finite sets such that
+\(\res A,\res C\) are three-wise intersecting. Choose
+\[
+ U,V,R_1,R_2\in\res A,\qquad Q_1,Q_2\in\res C.
+\]
+Let \(S=U\cap V\). For \(v\notin A\cup C\) let \(m(v)\) count its
+memberships in the following list, counted with multiplicity
+\[
+ U\mathbin{\triangle}V,\quad R_1,\quad R_2,\quad Q_1,\quad Q_2 ,
+\]
+where \(\triangle\) denotes symmetric difference. Put
+\(d_j=\abs{\{v\notin A\cup C:m(v)\ge j\}}\).
+\begin{lemma}\label{weighted}
+If \(h=t-\abs{A\cup C}-1\ge0\), then
+\[
+ 7(t-\abs A)+2(t-\abs C)
+ \le k+2\abs S+2+\sum_{j=1}^5\min\{k,\pos{d_j-h}\}.
+\]
+\end{lemma}
+\begin{proof}
+Put \(s=t-\abs A\). Choose an edge \(M\) avoiding \(A\) and \(s-1\)
+points of \(S\), using \eqref{intersection} to see that these exist.
+With \(g=\abs{M\cap S}\le\abs S-s+1\), we have
+\(\abs{M\setminus(U\cup V)}\le k-2s+g\).
+For any edge \(L\) avoiding \(A\cup C\), it follows that
+\[
+ s\le\abs{L\cap M}\le k-2s+2g+\abs{L\cap(U\triangle V)} .
+\]
+Thus \(5s\le k+2\abs S+2+\abs{L\cap(U\triangle V)}\).
+Add \eqref{intersection} for \(L\) with the other four chosen
+edges. The last term becomes \(\sum_{v\in L}m(v)\).
+Choose an edge \(L\) to avoid \(A\cup C\) and the \(h\) points of largest
+positive weight outside it, or all such points if fewer exist.
+For each \(j\), at most \(\pos{d_j-h}\) points of weight at least
+\(j\) remain. Counting by levels proves the claim.
+\end{proof}
+
+\step{Equality in the lemma.}
+For each positive integer \(q\), take all \((2q+1)\)-subsets of a
+\((3q+1)\)-set. Three complements have union of size at most \(3q\).
+Thus the family is three-wise intersecting, with \(t=q+1\).
+Set \(A=C=\varnothing\), choose \(U,V\) with disjoint complements
+and put \(R_1=R_2=Q_1=Q_2=U\).
+Then \(h=q\), \(\abs S=q+1\) and
+\((d_j)=(3q+1,2q+1,2q+1,2q+1,q)\).
+Both sides equal \(9q+9\) for \(k=2q+1\).
+
+\begin{corollary}\label{pert}
+For \(k=7a\), suppose the above data satisfy
+\[
+ \abs A,\abs C\le2a+c,\qquad \abs S\le4a+c,\qquad
+ d_2\le6a+c,\qquad d_3\le2a+c
+\]
+with \(0\le c\le a\). Then \(13t\le68a+23c+6\).
+\end{corollary}
+\begin{proof}
+If \(t\le4a+2c+1\), then \(13(4a+2c+1)\le68a+23c+6\). Otherwise \(h\ge0\).
+Use \(h\ge t-4a-2c-1\) in Lemma~\ref{weighted}. The first
+summand is at most \(7a\), the second at most \(10a+3c-t+1\),
+and the last three at most \(6a+3c-t+1\) each. All these estimates
+are nonnegative since \(t\le6a+2c\). Substitution gives the result.
+\end{proof}
+\newpage
+\section{Specialization and verification}
+
+For the eight prescribed edges take
+\[
+  A=A_1,\quad C=A_2,\quad
+  U=G,\quad V=E_{21},\quad
+  (R_1,R_2)=(E_{22},E_{23}),\quad
+  (Q_1,Q_2)=(E_{12},E_{13}).
+\]
+Outside \(A\cup C\), the weights can be read from the incidence table.
+A column entry \(1\) means membership in that set.
+\begin{center}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+Part & \(U\triangle V\) & \(R_1\) & \(R_2\) & \(Q_1\) & \(Q_2\) & \(m\)\\
+\midrule
+\(B_1\)&1&1&1&1&1&5\\
+\(B_2\)&0&0&1&0&1&2\\
+\(B_3\)&0&1&0&1&0&2\\
+\(D,P_{21}\)&1&0&0&0&0&1\\
+\(P_{22}\)&0&1&0&0&0&1\\
+\(P_{23}\)&0&0&1&0&0&1\\
+\(P_{12}\)&0&0&0&1&0&1\\
+\(P_{13}\)&0&0&0&0&1&1\\
+\bottomrule
+\end{tabular}
+\end{center}
+All other points outside \(A\cup C\) have weight zero.
+Here \(S=B_2\cup B_3\), \(d_2=6a\) and \(d_3=2a\).
+This gives a second derivation of Theorem~\ref{main} by taking
+\(c=0\) in Corollary~\ref{pert}. The corollary also applies without
+requiring the displayed incidence pattern. For example, the
+conclusion implies \(t\le3k/4\) whenever \(92c+24\le a\).
+
+\step{Scope.}
+The original eight edges alone have transversal number three.
+The estimate is for any larger family satisfying the hypotheses.
+The argument does not show that a large transversal number forces these
+eight edges or even the two specified residual families.
+Both general questions in Problem 644 remain open here.
+
+\step{Reproducibility.}
+Run \code{check.py} with Python 3.10 or later. It verifies the incidences on part labels
+and checks the numerical inequalities independently. The mathematical
+proof above is independent of the program.
+
+\step{Credits.}
+Lidia L\'opez Sanz directed the project.
+OpenAI Codex (GPT-6) developed and wrote the new argument and software.
+A separate GPT-6 context attempted to refute the proof and supplied the equality example.
+The configuration, the residual observation and the choice of \(L\)
+are due to \cite{six}. The additional comparison with \(M\)
+yields the improvement here. No human peer review is claimed.
+
+\begin{thebibliography}{2}\small
+\bibitem{bloom}
+T. F. Bloom, ed.,
+\href{https://www.erdosproblems.com/644}{Erd\H os Problem 644}.
+Statement via the \href{https://erdosproblems.ai/problems/644}{problem mirror}
+and the \href{https://erdosproblemaday.com/problem/644}{open tracker}.
+\bibitem{six}
+\href{https://erdosproblems.ai/wiki/research/erdos_644/six_row_exchanges}
+{\emph{Six row exchanges}}, Erd\H os Problems research wiki,
+section on eight critical rows and following sections,
+equations (8)--(11). Consulted 27 December 2026.
+\end{thebibliography}
+\end{document}
