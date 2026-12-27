@@ -27,7 +27,7 @@ $$
 13\tau\le 68a+6,\qquad \frac{68}{91}=\frac34-\frac1{364}.
 $$
 
-The result applies to all families containing those eight edges, even if other edges use new points. A separate weighted inequality allows perturbations of the intersection sizes. See the [verification guide](obstruction/README.md).
+The result applies to all families containing those eight edges, even if other edges use new points. A separate weighted inequality allows perturbations of the intersection sizes. [Obstruction.lean](obstruction/Obstruction.lean) proves this restricted bound starting with the family and its eight edges. See the [verification guide](obstruction/README.md).
 
 ## Start with the second note
 
