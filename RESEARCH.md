@@ -1,16 +1,30 @@
 # Research record
 
-**27 December 2026.** This note records a partial answer to [problem 644](https://erdosproblemaday.com/problem/644), listed as open in the [community catalogue](https://github.com/teorth/erdosproblems/blob/main/data/problems.yaml). The main theorem and the complete derivation are in [paper.pdf](paper.pdf).
+**27 December 2026.** This note records a partial answer to [problem 644](https://erdosproblemaday.com/problem/644), listed as open in the [community catalogue](https://github.com/teorth/erdosproblems/blob/main/data/problems.yaml). The main theorem and the complete derivation are in the [second note](supplement/paper.pdf).
 
 ## Target
 
 Write $f(k,r)$ for the largest possible transversal number of a family of $k$-sets in which every subfamily of at most $r$ edges has a transversal of at most two points. The two questions are whether $f(k,7)=(3/4+o(1))k$ and whether $f(k,r)/k$ has a limit for every fixed $r\ge3$. The theorem here gives
 
 $$
-\lceil 7k/4\rceil-k \le f(k,7) \le \lceil 31k/37\rceil+1 .
+\lceil 7k/4\rceil-k \le f(k,7) \le \lceil 346k/413\rceil+1 .
 $$
 
 Only the upper bound is claimed as a contribution. The lower bound comes from the complete family. Both questions remain open in this work.
+
+## Second note
+
+The [complete derivation of the new upper bound](supplement/paper.pdf) uses additional restrictions on intersection sizes. The [first note](paper.pdf) gives $\lceil31k/37\rceil+1$. The second note improves its leading coefficient by $1/15281$. The first strict improvement of the integer ceiling occurs at $k=413$.
+
+1. Repeating a query with two caps on the same pair of edges, giving priority in the second query to the first reply's points, tightens the lower gap in Lemma 6. The new upper bound on the smaller intersections is $134-(U-M)_+$.
+2. In Lemma 10 the cases for a small trace now use row III as well as row II. This permits $c_0=Q-p$. For larger traces the extra assignment IV gives a different capacity bound.
+3. An experimental version of the colour test used $S_0+2\epsilon\le y$ in place of $134+2\epsilon\le y$. This only controls the total and need not bound a pair of positive demands. We dropped the experimental claim and kept the stronger hypothesis. The displayed calculation in Section 7 explains the difference.
+4. Lemma 13 uses the upper gap on three edges at once. The integer construction first used the largest double for the entire correction, which needed a separate argument at small sizes. During review we replaced it with an allocation of the correction among three doubles and their opposite private parts. This works for every size.
+5. The proof generator reproduced all 1,177 lines of the new certificate byte for byte. A separate GPT-6 context attempted refutation and checked the final version. It found no unresolved objection. The [review guide](supplement/README.md) includes the scripts for the separate model, local equivalence comparisons, arithmetic checks, incidence enumeration and replay.
+
+### Limitation and next step
+
+With $f=67$ fixed, the [exact limiting segment](supplement/endpoints.json) satisfies the numerical relaxation for every $412.9999\le K<413$. Changing the parameter alone cannot yield a strictly better local slope with these inequalities. This does not construct a family. The missing step is to force further constraints on the same replies. One direction is to choose a new query along a portion common to two comparison replies and bound its intersections with both.
 
 ## Starting points
 
@@ -18,19 +32,19 @@ Only the upper bound is claimed as a contribution. The lower bound comes from th
 - [Xiang](https://github.com/xccElephant/erdos-644-transversal-bounds), [Crick](https://github.com/Keven-Crick/erdos-644-property-7-2-upper-bound), [Moreno Ruiz](https://github.com/f3rnandomoreno/erdos-644-transversal-bounds/blob/main/refined.tex) and [Lopez](https://github.com/Javilop/erdos-644-local-transversals) develop computational bounds. We use the good-triple method, the minimum-middle argument, sparse rounding, specific earlier covers and the colour criterion, giving proofs with the constants used here.
 - The [December 25 manuscript by Crick](https://github.com/Keven-Crick/erdos-644-r7-499-595-upper-bound) reports $499/595$ and gives an upper gap for intersections. The proof here uses that observation and a test for a triple containing a large intersection. It gives an explicit rounding extension of the gap. It never assumes the reported bound.
 
-## What changed during the search
+## First note and how its argument evolved
 
 1. **Fixed blocks alone.** A search among masks for a four-edge configuration suggested the seven classes in Proposition 6. Enumeration of the ten price directions checks the load test. Even after adding the other reductions, retaining just this static test in place of each instance of the disjunction in Section 4 leaves a feasible numerical system. Run `python static_only.py` for the exact point [static_only.json](static_only.json). The original system rejects it at clauses 240 and 489. It is a witness about the power of the inequalities, with no claim of realizability by edges.
 2. **Another reply.** In Proposition 7 one of the three blocks obtains a new edge, which dictates the other two blocks. An early total-load estimate omitted the case when the first query runs beyond the common intersection. The maximum in the proof and both final inequalities cover that case.
 3. **Coordinated restrictions.** A point shared by the two replies on the first double can complete a pair with any point of the opposite double. We require actual disjointness. On the other double, nesting the allowed traces for two replies gives two different union bounds. A further two-block comparison keeps the common part of an exterior trace fixed and divides its remainder.
 4. **Rounding.** Treating the last two pieces of the final query as independent ceilings after a strict cut gives an additive 2. The final proof uses an integer capacity in Lemma 4, extends the gap up to $U^+$ and spends one shared budget. In the case $M>U$ the second test follows from the first without another query. The resulting additive term is 1.
 
-## Evidence and limits
+## Evidence for the first note
 
 The independent adversarial reading was done by a separate GPT-6 context. It reconstructed the clauses, checked the certificate with another integer implementation and reviewed the final rounded proof. All objections raised in that review have been addressed. This is an internal AI review. External review of the reduction and its encoding remains important.
 
 The supplied generator reproduced the same 1,408 certificate lines locally. The arithmetic proof is over a continuum of real solutions. As separate diagnostics, `masks.py` checks 400 ordered pair and mask choices across 16 assignments. At the default limit `rounding.py` checks 922,127 integer profiles, 10,451,595 choices for the shift (including the relaxed endpoint) and 4,580,684 budgets. Of the latter, 108,976 would use an extra point under independent ceilings.
 
-## Next mathematical step
+## Questions raised by the first note
 
 Test whether the comparison replies for the three rows can be constrained jointly. At present each row introduces its own six variables, and most correlations between distinct rows are discarded. A useful next test would force an intersection between two of those replies, then bound it from above using a query that omits parts of both. The seven-edge count must be checked separately for each proposed contradiction. This would add information beyond changing the numerical threshold of the current relaxation.
