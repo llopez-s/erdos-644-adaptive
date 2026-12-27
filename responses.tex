@@ -1,0 +1,248 @@
+
+\section{Three coordinated replies}\label{responses}
+
+Fix a minimizing triple \(B,C,E\) from Lemma~\ref{min}. Denote
+\(BE,BC,CE\) by \(\XX,\YY,\ZZ\) of sizes \(x,y,z\), respectively.
+The parts private to \(B,C,E\) are \(\DD,\UU,\VV\) of sizes
+\(D=37-x-y,\ u=37-y-z,\ v=37-x-z\). Use subscripts for traces,
+so \(\XX_G=\XX\cap G\). Define
+\[
+  g=z+6-x,\qquad g'=z+6-y .
+\]
+A reply \(R\) missing \(\YY\) has parameters
+\[
+  h_R=\abs{BR},\quad c_R=\abs{CR},\quad j_R=\abs{\ZZ_R},
+  \quad a_R=\abs{\VV_R},\quad e_R=37-h_R-c_R-a_R .
+\]
+The last is its size outside \(B\cup C\cup E\). For \(I\) only, these
+definitions are read with \(C,E\) interchanged.
+
+\step{First reply \(G\).}
+Query \(\YY,\DD\) and all but \(\lfloor\pos{g} N_*\rfloor\) points of
+\(\ZZ\). If \(g<0\), add \(\ceil{-gN_*}\) points of \(\UU\).
+Add one point of \(\XX\). The cost fits since \(y+D+z=31+g\).
+Now \(h_G<x,\ c_G\le43-x-y\). The good triple \(B,C,G\)
+has sum \(y+h_G+c_G\le43\).
+If \(c_G<x\), at least one of \(h_G,c_G\) is small. This improves the
+middle or the largest entry, since one double is \(y\) and both other
+sizes are below \(x\). Thus \(c_G\ge x\). By \eqref{S},
+\[
+  h_G<y+c_G-19\le24-x .
+\]
+
+In fact \(g>0\). Otherwise apply \eqref{F} with
+\((p,q,r)=(x,y,z)\) and \((h,a,b,d)=(h_G,c_G,a_G,0)\).
+If \(y+z+h_G\le31\), use row II. We have \(x+c_G\le43-y<31\),
+\(37+x+h_G<61,\ 2y+z+h_G+a_G\le37+y+z<61\),
+and \(37+x+y+h_G+a_G\le74+y<93\), since \(h_G+a_G\le37-x\).
+Otherwise \(z>7+x-y\). Row III works using
+\(y+a_G\le y+37-x-z<30\), \(z+h_G<24\) and the same bounds.
+Consequently
+\begin{equation}\label{range}
+ x\ge y>13,\quad 2x+y\le43,\quad x-6<z<x+y-19.
+\end{equation}
+In particular \(x<15,\ y\le43/3,\ 0<g\le g'<x-13\).
+
+\step{Reply \(F\) with disjoint traces.}
+Take \(\YY\), then \(\max(DN_*+1,h_GN_*)\) points of \(\XX\)
+including \(\XX_G\). Set \(\ell=\pos{h_G-D}\le y-13\).
+Take \(\ceil{(z-g-\ell)N_*}\) points of \(\ZZ\) including \(\ZZ_G\).
+Indeed \(D<x,\ 2g+\ell<z\) and \(y+D+\ell+z-g-\ell=31\).
+In particular \(BF\) and \(BG\) are disjoint, as are \(\ZZ_F,\ZZ_G\).
+These disjointness conditions are used separately below.
+For \(i=\abs{\XX_F}\) we have
+\[
+ 0\le i\le h_F<x,\quad h_F-i\le D,\qquad i\le x-\max(h_G,D).
+\]
+Here \(j_F\le g+\ell,\ c_F\le43-x-y+\ell\). Again \(c_F\ge x\),
+since \(c_F<x\) would give \(h_F+c_F+y<2x+y\le43\) and improve
+the choice. For \(\ell\le1\) the sum is below 44. If \(\ell>1\), then
+\(y>14\), so \(c_F\le30-x<16<U\). By \eqref{gap},
+\(c_F\le43-2y\), giving sum below \(43+x-y<44\).
+Thus \(h_F<y+c_F-19\) in both cases.
+
+\step{Reply \(I\) and nesting.}
+Interchange \(C,E\) in the first query. Before taking a reply
+choose the \(\lfloor g'N_*\rfloor\) unqueried points of \(\ZZ\) to
+contain \(\ZZ_G\), then as much of \(\ZZ_F\) as possible.
+This is the only dependence of this query on \(G,F\).
+The resulting \(I\) satisfies \(h_I<y,\ y\le c_I\le43-x-y\)
+and \(h_I<x+c_I-19\), by minimality on the good triple \(B,E,I\)
+and its sum at most 43. The following are upper bounds for the sizes
+of the indicated unions.
+\begin{align}
+ \abs{\ZZ_G\cup\ZZ_I}&\le \min(j_G+j_I,g'), \label{span1}\\
+ \abs{\ZZ_I\cup\ZZ_F}&\le \min(j_I+j_F,\max(g',j_G+j_F)).\label{span2}
+\end{align}
+For the latter, either all of \(\ZZ_F\) fits or the entire unqueried
+part lies in \(\ZZ_G\cup\ZZ_F\).
+
+\step{Four further necessary tests.}
+We record the exact loads so the role of disjointness is visible.
+No list of inequalities in this paragraph can hold in full.
+First put \(A=x+u+j_G+j_F,\ B'=y+\min(a_G,a_F)+j_G\).
+For \(B,C,E,G,F\) the two forbidden fits are
+\begin{align}
+ &A\le31,\quad B'\le31,\quad A+B'+h_F-i\le62, \tag{R1}\label{r1}\\
+ &x+u+j_F\le31,\qquad B'+h_F\le31 . \tag{R2}\label{r2}
+\end{align}
+Indeed, every pair lies in one of
+\[
+ \XX\times\UU,\quad \XX_G\times\ZZ_F,\quad
+ (BF)\times\ZZ_G,\quad \YY\times(\VV_G\cap\VV_F).
+\]
+This follows by checking the pairs of \(B,C,E\) against \(G,F\).
+For \eqref{r1} start with
+\(\XX\cup\UU\cup\ZZ_G\cup\ZZ_F\)
+and \(\YY\cup(\VV_G\cap\VV_F)\cup\ZZ_G\),
+then split \(\DD_F\) freely. For \eqref{r2} remove \(\ZZ_G\)
+from the first block and include all of \(BF\) in the second.
+
+For \(B,C,E,F\) alone, another forbidden fit is
+\begin{equation}
+ y+i+j_F+a_F\le31,\quad z+i+D\le31,\quad x+u+j_F\le31 .
+ \tag{R3}\label{r3}
+\end{equation}
+Use \(\YY\cup\XX_F\cup\ZZ_F\cup\VV_F\),
+\(\ZZ\cup\XX_F\cup\DD\),
+\(\XX\cup\UU\cup\ZZ_F\).
+The last forbidden fit is
+\begin{equation}
+\begin{gathered}
+ y+a_F+j_F\le31,\quad z+h_F\le31,\quad x+u+j_F\le31,\\
+ 37+x+h_F+j_F\le62,\qquad 74+i+2j_F+a_F\le93 .
+\end{gathered}\tag{R4}\label{r4}
+\end{equation}
+Start with \(\YY\cup\VV_F\cup\ZZ_F\),
+\(\ZZ\cup\DD_F\cup\XX_F\), \(\XX\cup\UU\cup\ZZ_F\).
+Split an extra copy of \(\YY\) between the last two blocks and
+distribute \(\DD\setminus F\) freely. The last two tests ensure room.
+Both assignments cover
+\(\XX_F\times C,\ \ZZ_F\times B,\ \XX\times\UU_F,\ \ZZ\times\DD_F,\ \YY\times\VV_F\).
+The tests \eqref{r1}, \eqref{r3}, \eqref{r4} use the constructions
+in \cite{lopez} with the actual traces retained.
+
+\section{Comparing replies}\label{compare}
+In this section \(B,C,E\) and the named regions refer to the local order
+in each row of the table. Use \(l=\abs{\XX},\ r=\abs{\YY}\).
+The local \(u,v\) are \(37-r-z,37-l-z\), respectively.
+The two earlier replies used in a row are \(R,A\).
+\[
+\begin{array}{c|c|cc|cc|c}
+\text{row}&\text{local order}&l&r&R&A&\text{union bound }s\\ \hline
+GI&B,C,E&x&y&G&I&\eqref{span1}\\
+IG&B,E,C&y&x&I&G&\eqref{span1}\\
+IF&B,E,C&y&x&I&F&\eqref{span2}
+\end{array}
+\]
+Thus \(R\) meets \(B\) only in \(\XX\) and \(A\) avoids \(\XX\).
+In local coordinates denote their data by
+\[
+ (h,c,g_0,a,e)=(h_R,c_R,j_R,a_R,e_R),\qquad
+ (m,n,j,\_,e_A)=(h_A,c_A,j_A,a_A,e_A).
+\]
+In particular \(m=\abs{BA},\ n=\abs{EA},\ a=\abs{\VV_R}\).
+Each row has its own new reply. No local contradiction needs all
+the replies simultaneously.
+
+\step{Choice of \(W\).}
+Define
+\[
+ \rho=31-l-u-s,\quad \omega=\pos{-\rho},\quad
+ \lambda=\min\{\pos{\rho},25-h-l,e_A\},\quad
+ \delta=e_A-\lambda .
+\]
+Here \(h+l<24\). Query \(\XX,\UU\), an amount \(31-l-u-\lambda\)
+of \(\ZZ\) and an amount \(\lambda\) of \(A\) outside \(B\cup C\cup E\),
+rounding these last two up. In \(\ZZ\) take all of \(\ZZ_R\)
+and then as much of \(\ZZ_A\) as possible. Indeed
+\(31-l-u=r+z-l-6\) is at most \(z\) and exceeds \(g_0\),
+as \(g_0\le z+6-l,\ r>13\).
+The amount after subtracting \(\lambda\) still covers \(g_0\),
+since \(s\ge g_0\). Even if the union does not fit, at most
+\(\omega\) of \(\ZZ_A\) is left.
+For a disjoint reply \(W\) put
+\[
+ b=\abs{BW},\quad V=\abs{\VV_W},\quad
+ Y=\abs{\YY_W},\quad Z=\abs{\ZZ_W},\quad d=\abs{EW}=V+Z.
+\]
+We have
+\[
+ 0\le Y\le r,\quad Y\le b\le Y+D,\quad 0\le V\le v,\quad
+ 0\le Z\le l+6-r+\lambda,\quad
+ Y+Z\le l+6+\lambda .
+\]
+Write \(J=\abs{\VV_R\cap\VV_W}\) and \(L=\abs{RW\setminus(B\cup C\cup E)}\).
+Then
+\[
+ \max(0,V+a-v)\le J\le\min(a,V),\qquad 0\le L\le\min(e,37-b-d).
+\]
+Since \(W\) misses \(\XX,\UU,\ZZ_R\), we have \(\abs{RW}=J+L\).
+
+\step{Two-block comparisons.}
+For \(B,C,E,R,W\), it suffices to cover
+\[
+ \YY_W\times\VV_R,\quad \YY\times(\VV_R\cap\VV_W),\quad
+ \ZZ_R\times\DD_W,\quad
+ \XX_R\times\YY_W,\quad \ZZ_R\times\YY_W,\quad
+ \XX_R\times\ZZ_W.
+\]
+Indeed, \(R\) misses \(\YY,\DD\) and the traces missed by \(W\)
+are as specified above. The first comparison of \cite{lopez} gives
+\begin{equation}
+ r+a+g_0>31\quad\text{or}\quad
+ r+a+2g_0+h+b+Z>62. \tag{C1}\label{c1}
+\end{equation}
+Start blocks \(\YY\cup\VV_R\cup\ZZ_R\) and
+\(\YY_W\cup\XX_R\cup\ZZ_W\).
+The second load is at most 31 by the definition of \(\lambda\).
+If the first fits, put \(\DD_W\) there if possible. Otherwise add
+\(\ZZ_R\) also to the second block and split \(\DD_W\) freely.
+The total bound in the negation of \eqref{c1} ensures room even for
+this second copy, as the first block with all of \(\DD_W\) overflowed.
+
+For the other comparison, keep \(\DD_W\) and only the common part
+\(\VV_R\cap\VV_W\) of \(\VV_R\) in the first block, with
+\(\YY\cup\ZZ_R\). Use the same initial second block. Both contain
+\(\YY_W\), so \(\VV_R\setminus W\) can be split freely. This gives
+\begin{equation}
+ r+g_0+b-Y+J>31\quad\text{or}\quad
+ r+g_0+b+h+Z+a>62. \tag{C2}\label{c2}
+\end{equation}
+
+\step{Further tests.}
+For \(B,E,A,W\) the portions \(EAW\) and \(AW\setminus(B\cup E)\)
+have size at most \(\min(n,V+\omega)\) and \(\delta\), respectively.
+The latter uses \(W\cap\UU=\varnothing\).
+Section~\ref{pivots} gives
+\[
+ \neg\ip{Fit}(l,m,n,\min(n,V+\omega),\delta).
+\]
+Apply the static test also to \(B,E,C,W\) with its first two edges
+interchanged. Its five arguments are \(l,z,r,Y,0\).
+If \(r+Y\le25\), all tests hold since \(z<10,\ l,r\in(13,15)\).
+Consequently
+\begin{equation} r+Y>25 . \tag{C3}\label{c3}\end{equation}
+
+Finally \(B,R,W\) is good, with doubles \(b,q=J+L,h\).
+The following version of Crick's gap test \cite{kc} will be useful.
+\begin{lemma}\label{gm}
+At least one of the following holds.
+\[
+ q>12,\quad b>19,\quad h-q>y-12,\quad
+ q-h>y-12,\quad h+q<b+30-2y.
+\]
+\end{lemma}
+\begin{proof}
+Suppose they all fail. Since \(h<11\) and \(q\le12\),
+Lemma~\ref{middle} gives \(b>U\).
+Take all of \(R\) except \(yN_*-1\) points private to \(R\)
+in this triple, and also \(\ceil{(y-6)N_*}\) points of \(BW\).
+This is a query. There is room since \(37-h-q>1+l>y\)
+using \(h<24-l,\ l\ge y\). For its reply the trace on \(R\)
+is below \(y\), hence at most 12. The trace on \(BW\) is at most
+\(b-y+6\), those on the private parts of \(B,W\) at most
+\(37-b-h,37-b-q\). Use row I of \eqref{F} with first double \(BW\).
+The individual loads are bounded by \(b+12,43-y+q-h,43-y+h-q\).
+The total is at most \(123+b-2y-h-q\). These fit by assumption.
+\end{proof}

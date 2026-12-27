@@ -1,0 +1,227 @@
+\section{Choosing the triple}\label{minimum}
+We include the details of the minimum-middle argument of
+\cite{moreno,lopez}, as the numerical cutoffs matter.
+
+\begin{lemma}\label{middle}
+Put \(U^+=\min(25,\ceil{U N_*}/N_*)\). If the largest double of
+a good triple is at most \(U^+\), its second largest is above \(25/2\).
+\end{lemma}
+\begin{proof}
+Suppose \(p\ge q\ge r\), \(p\le U^+,\ q\le25/2\).
+Then \(\sigma<\max(31,2p+6)\). Write
+\(T_0=M_*/N_*=31+\alpha\). We have \(p\le U+\alpha\)
+as \(\alpha\ge1/N_*\).
+Use the notation of \eqref{F}. For \(p\le6\), query all three doubles.
+Any two product loads sum to at most \(2p+37\). If a load exceeds 31
+and its double has size \(p'\) and opposite trace \(a'\), the second
+left side of \eqref{Ds} is at most
+\(2p'+\sigma+a'+37\le3p'+74<124\).
+
+For \(p>6\), query \(P_2,P_3\) and continue first in \(P_1\), then
+in \(Q_2\) up to \(\ceil{31N_*}\) points. This fits since \(q+r\le25\)
+and \(\sigma+\abs{Q_2}=37+q\). Thus
+\[
+ h\le\pos{\sigma-31},\qquad h+q+b\le31,\qquad h+r+d\le31 .
+\]
+For \(\sigma\ge31\) the last two loads are at most \(6+2q,6+2r\).
+Otherwise \(h=0,\ b\le6+q,\ r+d\le37-p\).
+For this lemma only, we use the exact integer capacity \(T_0 N_*\)
+in the constructions that follow. All splits are single copies among
+available blocks with integer remaining capacities. If \(p+a\le T_0\),
+use the separate products for \(h=0\). For \(h>0\), row I works since
+the total is at most
+\[
+ 111-\sigma+2h\le49+\sigma<\max(80,55+2p)\le3T_0.
+\]
+
+Write \(\ell=p+a-T_0>0\) in the remaining case.
+Using \(h+b+d\le37-a,\ a\le37-q-r\) gives
+\[
+ \sigma+h+b+d+2\ell\le3p+74-2T_0\le2T_0,\qquad
+ 37+2p+h+b+d+\ell\le74+3p-T_0\le3T_0 .
+\]
+Start blocks \(H\cup P_2\cup B'\), \(H\cup P_3\cup C'\), \(P_1\).
+Give the same \(\ell N_*\) points of \(A'\) to both of the first
+two blocks and the rest to the third.
+If both initial augmented loads fit, split \(P_1\setminus H\) between
+the first two and \(Q_1\setminus A'\) freely. The preceding two inequalities
+are the joint and total capacity tests.
+If a load fails, relabel the first two sides so \(h+q+b+\ell>T_0\).
+Then \(d<p+q-25-2\alpha\). Use \(H\cup P_2\cup B'\), \(P_1\cup P_3\cup C'\),
+\(P_1\). Split \(A'\) between the last two, then place \(Q_1\setminus A'\)
+freely. Indeed \[
+ p+r+d<p+\sigma-25-2\alpha
+ \le\max(p+6,3p-19)-2\alpha\le T_0
+\]
+and \(2p+r+d+a\le37+2p-q+d<3p+12-2\alpha\le2T_0\).
+The total is \(37+2p+h+b+d\le3T_0\). In both constructions
+\eqref{F} is covered.
+\end{proof}
+
+\begin{lemma}\label{min}
+Good triples with largest double at most \(U\) exist. Among all
+triples that are good with largest double at most \(U^+\) and decreasing sizes \(x\ge y\ge z\), minimize \((y,x,z)\)
+lexicographically. Then
+\[
+   y>25/2,\qquad 2x+y\le43,\qquad z<x+y-19.
+\]
+Every pairwise intersection of size \(s\) satisfies
+\[
+ (s\le12\ \text{or}\ s\ge y)\qquad\text{and}\qquad
+ (s\le M:=43-2y\ \text{or}\ s>U^+).
+ \tag{G}\label{gap}
+\]
+\end{lemma}
+\begin{proof}
+Query \(\ceil{31N_*}\) points of one edge, then the intersection
+of that edge with the reply, obtaining a good triple.
+Temporarily minimize the decreasing profile \((p,q,r)\) over all
+good triples. We first have \(2p+q\le43\). Otherwise select
+\(k-pN_*+1\) points of each of the two edges meeting in size \(q\),
+including the intersection. This is possible since \(p+q\le37\).
+The cost is \((74-2p-q)N_*+2<31N_*+2\), hence at most \(M_*\).
+Both new intersections are less than \(p\), improving the profile,
+even if \(q=p\). Likewise for any pair meeting in size \(s<p\)
+we have \(2p+s\le43\). If the specified selection cannot contain
+the intersection, querying just the intersection suffices, as \(p\le43/2\).
+
+Suppose \(p>U\), and put \(m=43-2p\).
+Then \(q,r\le m\) and \(p-q>7\).
+If \(p\ge19+q\), then \(m\le5\) and \(p+2m\le29\).
+Query all doubles and complete to \(\ceil{31N_*}\) in \(Q_1\).
+Here \(a\le p+6,\ h=0\) and \(b,d\le37-p<p\) are pair
+intersections, hence at most \(m\). The two small products fit.
+If \(p+a>31\), the left sides in \eqref{Ds} are at most
+\[
+  2p+6+2m\le62,\qquad
+  5p+12+2m+2\min(m,p-19)\le122
+\]
+respectively. The second maximum occurs at \(p=62/3\).
+If \(p<19+q\), take \(P_2,P_3,Q_3\), complete to \(\ceil{31N_*}\)
+inside \(Q_1\), and add one point of \(P_1\).
+The initial size \(37-p+r\) is below 31 and the available size
+\(74-p-q\) is at least 37. Now \(d=0,\ h<p\), and
+\(p\le a\le43-p-q\), using minimality on the good triple with
+doubles \(q,a,h\). Start blocks \(H\cup P_2\cup B', P_1,P_1\).
+Split \(A'\) between the last two and \(P_3\) and \(Q_1\setminus A'\)
+freely. We have \(h+q+b\le37-p+q<31\), \(2p+a\le43+p-q<62\).
+For the total \(37+2p+h+b\), use \(h+b\le37-p\) when \(p<19\),
+and \(h+b\le m\) otherwise, as it is then a pair intersection below
+\(p\). This contradicts \eqref{F} in all cases.
+
+We may now minimize \((y,x,z)\) as stated. Lemma~\ref{middle} and
+the existence just proved give \(25/2<y\le U\).
+For any pair meeting in size \(s\le U^+\), query the
+intersection and \(\ceil{(31-s)N_*/2}\) points of each exclusive part.
+The two new sizes are at most \((43-s)/2\).
+For \(12<s\le y\) this is below \(U\). If both new sizes exceed \(s\),
+both are large by Lemma~\ref{middle}. Three large sizes are impossible
+since their sum is at most 43. Hence the new sizes sum to more than
+\(19+s>43-s\), another contradiction. The new middle is at most \(s\),
+forcing \(s=y\). For \(s=y\) this also gives \(2x+y\le43\),
+since otherwise both new sizes would be below \(x\).
+Now the original sum is at most 43, so \(z<x+y-19\).
+Finally, for \(M<s\le U^+\) the same pair query gives two sizes below \(y\),
+contradicting minimality. This extends the upper gap of \cite{kc} up to \(U^+\).
+\end{proof}
+
+\section{Two tests for a shared pair of edges}\label{pivots}
+
+Fix \(B,E,A,W\) with both \(A,W\) missing \(X=BE\).
+Put \(L=BA,\ R=EA,\ B_0=B\setminus(X\cup L),\
+E_0=E\setminus(X\cup R)\) and \(O=AW\setminus(B\cup E)\).
+In this section put
+\[
+ p=\abs X,\quad m=\abs L,\quad n=\abs R,\quad \nu=\abs{RW},\quad
+ \delta=\abs O .
+\]
+The three-block tests of \cite{lopez,kc} motivate the following version.
+We use both tests for \(p\le U\). Both are monotone in
+\(m,n,\nu,\delta\) for the same \(p\). In fact one may bound
+\(\delta\) and \(\nu+\delta\) separately, as is clear from the lists.
+
+\begin{proposition}[Static test]\label{static}
+The following six inequalities cannot all hold.
+\begin{align*}
+ m+\delta+\nu&\le31, & n+\delta+\nu&\le25,\\
+ 2m+\delta&\le25, & m+n+2\delta&\le p+19,\\
+ 2(n+\delta)&\le2p+13, & \nu+2m+n+3\delta&\le50 .
+\end{align*}
+\end{proposition}
+\begin{proof}
+Use these options, leaving all other points unassigned.
+\[
+ \begin{array}{c|ccccccc}
+ & X & L & RW & R\setminus W & B_0 & E_0 & O \\ \hline
+ &1/23 &12 &13 &13/23 &12/3 &1/2 &12/13
+ \end{array}
+\]
+They cover \(X\times AW\), \(L\times E\), \(R\times B\).
+These include every required pair.
+
+For completeness, a fractional fit exists if for each nonnegative
+price vector \(w=(w_1,w_2,w_3)\) the sum of region sizes times their
+cheapest mask prices is at most \(31\sum w_i\). Indeed, add the nonnegative
+orthant to the compact convex set of attainable loads. Strict separation
+of \((31,31,31)\) from this closed convex set would give a nonnegative
+vector violating the test. The price function is linear on each cone of
+fixed order of all subset sums. In the sector \(a\le b\le c\) of ordered
+coordinates the only additional comparison is \(c\) with \(a+b\).
+The resulting rays, up to permutation, are \(001,011,111,112\).
+The table gives the excess over the price of capacity on every ray.
+\[
+\begin{array}{cl@{\qquad}cl}
+\toprule
+001& n-31&010&m-31\\
+100&m+\nu+\delta-31 &011&n-p+\delta-25\\
+101&n+\nu+\delta-25 &110&2m+\delta-25\\
+111&m+n+2\delta-p-19 &112&2n+2\delta-2p-13\\
+121&2m+n+2\delta-p-50 &211&2m+n+\nu+3\delta-50\\
+\bottomrule
+\end{array}
+\]
+All are nonpositive. Lemma~\ref{round} finishes the proof.
+\end{proof}
+
+\begin{proposition}[Adaptive test]\label{adapt}
+Suppose \(p\le U\). Put \(D_*=U-6\) and \(e_*=\max(37-p-D_*,6+m)+\delta\).
+The following conditions cannot hold together.
+\begin{align*}
+ m&\le37-U,  &\nu+\delta&\le D_*, & n+M&\le31,\\
+ m+e_*+\delta&\le31, & n+U+m+e_*+\delta&\le62,
+ &n+37-p+e_*+\delta&\le62 .
+\end{align*}
+\end{proposition}
+\begin{proof}
+Take \(\ceil{(37-U)N_*}\) points in \(B\), taking \(L\) first,
+then as much of \(X\) as possible, then points of \(B_0\).
+Also take \(\ceil{D_*N_*}\) points outside \(B\) including \(RW\) and
+\(O\), filling the rest in \(E\setminus B\) as needed. This is possible since \(37-p\ge37-U>D_*\).
+A reply \(H\) misses \(L\) and \(AW\).
+Then \(\abs{BH}\le U\), so \(\abs{BH}\le M\) by \eqref{gap}.
+Also \(\abs{EH}\le e_*\). Indeed at least
+\(\min(p,37-U-m)\) of \(X\) and \(D_*-\delta\) of \(E\setminus B\)
+are excluded.
+
+For the five edges start blocks
+\[
+ (BH)\cup R,\qquad L\cup(EH)\cup O.
+\]
+Distribute \(B_0\setminus H\) freely. A pair using \(X\) must use
+\(XH\) and a point of \(AW\), covered in one of the two blocks.
+A pair using \(L\) and \(E\) needs its \(E\)-point in \(H\).
+For a pair in \(R\times B\), if the \(B\)-point is not in \(H\) then
+the \(R\)-point lies in \(RH\), contained in both blocks.
+Points of \(L\) already lie in the second block, and points of \(X\)
+were handled separately.
+The initial loads fit. The key total-load estimate is
+\[
+ \abs{BH}+\abs{B_0\setminus H}=\abs{B_0}+\abs{XH}
+ \le \max(37-p-m,U).
+\]
+The maximum accounts for the case in which the first query runs past
+\(X\) into \(B_0\). The last two tests ensure total room in either case.
+\end{proof}
+
+Write \(\ip{Fit}(p,m,n,\nu,\delta)\) if either list of conditions holds.
+Thus \(\ip{Fit}\) is impossible for the stated four edges.

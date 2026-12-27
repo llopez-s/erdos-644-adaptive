@@ -1,0 +1,228 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=25mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,xcolor,fancyhdr,microtype}
+\usepackage[unicode,colorlinks,hypertexnames=false]{hyperref}
+\definecolor{ink}{HTML}{143B55}
+\definecolor{sea}{HTML}{0B665D}
+\hypersetup{linkcolor=ink,urlcolor=sea,citecolor=sea,
+ pdftitle={A 31/37 bound for uniform families with property (7,2)},
+ pdfauthor={OpenAI Codex (GPT-6), project directed by Lidia López Sanz}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\textsc{Transversals in uniform families}}
+\fancyhead[R]{\small\color{ink}Erd\H os problem 644}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\pos}[1]{(#1)_+}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\UU}{\mathcal U}
+\newcommand{\VV}{\mathcal V}
+\newcommand{\DD}{\mathcal D}
+\newcommand{\XX}{\mathcal X}
+\newcommand{\YY}{\mathcal Y}
+\newcommand{\ZZ}{\mathcal Z}
+\newcommand{\tagn}[1]{\textup{\textsf{#1}}}
+\newcommand{\step}[1]{\par\smallskip\noindent\textbf{#1}\enspace}
+\newcommand{\ip}[1]{\mathsf{#1}}
+\setlength{\emergencystretch}{1.2em}
+\allowdisplaybreaks[2]
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\small\color{sea}\sffamily ERD\H OS PROBLEM 644\quad / \quad RESEARCH NOTE\quad / \quad 27 DECEMBER 2026\par}
+\vspace{1em}
+{\LARGE\color{ink}\bfseries A \(31/37\) bound for uniform families\\[3pt] with property \((7,2)\)\par}
+\vspace{0.9em}
+{\normalsize Project directed by Lidia L\'opez Sanz\par}
+{\small Mathematical work and software by OpenAI Codex (GPT-6)\par}
+\end{center}
+\begin{abstract}
+Suppose every subfamily of at most seven edges of a \(k\)-uniform hypergraph admits
+a transversal of size at most two. We prove that the entire hypergraph has a
+transversal of size at most \(\ceil{31k/37}+1\). A key step replaces a fixed
+three-block cover by a fourth-edge comparison, one additional edge, and a
+two-block cover depending on this edge. We also coordinate the unqueried
+parts of two response sets and apply a second comparison to dense triples.
+An integer certificate rules out the resulting system of real linear
+inequalities with disjunctions. This is a partial result. Both the proposed
+\(3/4\) asymptotic and the general convergence question remain open here.
+\end{abstract}
+
+\section{Statement and strategy}
+
+A transversal meets every edge. Write \(\tau\) for the least size of such a set.
+We say a family has \(P_r\) if every subfamily of size at most \(r\) has a
+transversal of size at most two. Problem 644 \cite{bloom,efkt} asks whether
+the maximum \(f(k,7)\) of \(\tau\) under this hypothesis on \(k\)-sets is
+\((3/4+o(1))k\), and whether \(f(k,r)/k\) has a limit for every fixed \(r\ge3\).
+For the lower bound take all \(k\)-subsets of \(\ceil{7k/4}-1\) points.
+Among seven edges some point is in at least five by counting incidences,
+and the remaining two intersect. For fewer edges, allow repetitions. The transversal number is \(\ceil{7k/4}-k\).
+
+\begin{theorem}\label{main}
+For every positive integer \(k\), every \(k\)-uniform family with \(P_7\)
+satisfies
+\[
+  \tau\le \ceil{31k/37}+1 .
+\]
+Under the convention testing only seven distinct edges one can use
+\(\max\{6,\ceil{31k/37}+1\}\).
+\end{theorem}
+
+The coefficient is \(0.837837\ldots\). Fon-Der-Flaass, Kostochka and
+Woodall \cite{fkw} proved the \(7/8\) bound. Recent computational work
+includes \cite{xiang,crick}, followed by the \(157/187\) argument of
+Moreno Ruiz \cite{moreno} and the \(73/87\) argument of Lopez \cite{lopez}.
+Crick \cite{kc} reports \(499/595\). The difference
+\(499/595-31/37=18/22015\) is a comparison of coefficients.
+We give all reductions below and use none of those upper bounds as a premise.
+
+\step{Guide to the proof.}
+Three edges with empty intersection induce a graph on points, joining two
+points if they hit all three edges. Covering its pairs by four small blocks
+gives a contradiction. Adding further edges removes pairs but costs blocks.
+Sections~\ref{basic} and~\ref{minimum} specialize the initial reductions
+in \cite{crick,moreno,lopez,kc}. Section~\ref{pivots} gives two tests
+for four edges, including the adaptive test. Section~\ref{responses}
+uses nested choices and a second partition for five edges.
+Section~\ref{compare} compares the replies while controlling the cost
+of overlapping traces. Section~\ref{closing} uses a colour argument
+from \cite{moreno,lopez} and applies the four-edge tests afresh.
+Section~\ref{check} specifies the finite calculation, including the
+boundary conventions for every test.
+
+\section{Blocks, queries and triples}\label{basic}
+
+It suffices to treat a finite family. If no \(m\) points suffice, take one
+edge and for each of its points take a finite witness to the failure of
+\(m-1\) points among edges avoiding that point. Their union with the chosen
+edge works, with a single edge as base case \(m=0\). Testing seven distinct
+edges implies \(P_7\) by extension when at least seven edges exist. With
+fewer, choose one point per edge.
+
+Suppose Theorem~\ref{main} fails for \(P_7\). Throughout, \(N_*=k/37\)
+and \(\abs S=\# S/N_*\). We use the constants
+\[
+ K=37,\quad T=31,\quad P=19,\quad Q=25,\quad U=50/3 .
+\]
+A \emph{query} is a set of at most \(M_*=\ceil{31N_*}+1\) points.
+It has a disjoint edge, called a reply. We write \(AB=A\cap B\)
+for sets, \(\pos{s}=\max(s,0)\), and call a triple \emph{good}
+if its common intersection is empty.
+
+Given \(s\) edges with empty common intersection, it is impossible to cover
+their transversal pairs by \(7-s\) queries. Indeed, add a reply to each
+query. A pair hitting the original edges misses one of the replies.
+Edges may repeat. In particular a query used to obtain information costs
+one edge only in those local contradictions in which its reply is used.
+
+\step{Rounding.}
+Two prescribed amounts of total cost at most \(T\) can be rounded up
+individually in point counts, including any whole regions already charged.
+When two rounded amounts already use the extra point, we cannot
+also afford an independent strict cut. We handle this in Section~\ref{closing}.
+For covering, a \emph{mask} such as \(13\) assigns a point to blocks
+1 and 3. A slash means the region may be split fractionally among the listed
+masks. For a required pair, every combination of its allowed masks must intersect.
+
+\begin{lemma}[Sparse rounding, cf.\ \cite{lopez}]\label{round}
+A fractional assignment with at most four blocks of load at most \(T\)
+gives an integer assignment with each block a query.
+\end{lemma}
+\begin{proof}
+Work in point counts with \(g\) nonempty regions and \(b\le4\) blocks.
+Preserve the region totals and all \(b-1\) load differences from the
+first block. If more than \(g+b-1\) weights are positive there is a nonzero
+null direction on their support. Choose its sign so no load increases,
+and move until a positive weight vanishes. This is possible by the fixed
+region totals. Repeat. Flooring now leaves at most \(b-1\le3\) points
+to assign, since \(s\) positive weights in a region lose at most \(s-1\)
+points. Within each region give each remaining point a mask
+with probabilities proportional to the fractional parts, independently for each point. Each expected load
+is at most \(31N_*\). A floored load of \(M_*-1\) receives zero expected
+increment. A load of \(M_*-2\) can overflow only on three successes with
+probabilities summing to at most one, of probability at most \(1/27\).
+All smaller loads are safe. The union bound suffices.
+\end{proof}
+
+A good triple has three disjoint pairwise intersections, called doubles.
+The private part opposite each double consists of the points in the remaining
+edge alone. If the sizes of the doubles are \(p_i\) and their sum is
+\(\sigma\), the corresponding private sizes are \(37-\sigma+p_i\).
+Pairs to cover are between two distinct doubles, or a double and its opposite
+private part.
+
+\begin{lemma}[Triple tests]\label{star}
+For every good triple, \(\sigma<49\). If all \(p_i\le25\), then
+\[
+ \sigma-31 < \sum_{i=1}^3\pos{2p_i-25}.
+ \tag{S}\label{S}
+\]
+\end{lemma}
+\begin{proof}
+Give the doubles the mask options \(12/34,13/24,14/23\), respectively.
+Each private part uses the options of the next double cyclically after its
+opposite. Equal splits give load \((111-\sigma)/2\) in each block.
+For the second test, if the inequality fails choose
+\(\pos{2p_i-25}\le t_i\le p_i\) with sum \(\sigma-31\).
+Give double \(i\) and its opposite private part to block \(i\). Give
+\(t_i\) of this double also to both other blocks among the first three,
+and the rest also to block four. The respective loads are
+\(6+2p_i-t_i\) and 31. When the loads fit, Lemma~\ref{round} turns either construction
+into a cover by four queries, contrary to \(P_7\).
+\end{proof}
+
+For doubles at most 25 call one \emph{large} if above \(25/2\).
+Three large doubles have sum above 44. With exactly two large doubles
+\(a,b\), the third is smaller than \(a+b-19\). With at most one,
+the sum is less than \(\max(31,2\max_i p_i+6)\).
+
+\step{Four edges with at most one double met.}
+Name the three doubles \(P_1,P_2,P_3\) of sizes \(p,q,r\)
+and their opposite private parts \(Q_i\).
+Suppose a fourth edge misses \(P_2,P_3\) and meets \(P_1,Q_1,Q_2,Q_3\)
+in \(H,A',B',C'\), of sizes \(h,a,b,d\). We must cover
+\[
+ H\times(P_2\cup P_3\cup Q_1),\quad (P_1\setminus H)\times A',
+ \quad P_2\times B',\quad P_3\times C'.
+ \tag{F}\label{F}
+\]
+Use the following assignments from the earlier reductions.
+\[
+\begin{array}{c|cccccccc}
+ &H&P_2&P_3&A'&Q_1\setminus A'&B'&C'&P_1\setminus H\\ \hline
+ \mathrm{I}&123&1&2&3&1/2/3&1&2&3\\
+ \mathrm{II}&12&13&1&2&1/2&1/3&1&2\\
+ \mathrm{III}&12&13/23&1&2&1/2&3&1&2
+\end{array}
+\]
+Row I fits when \(q+h+b,r+h+d,p+a\le31\) and
+\(37+p+2h+b+d\le93\). Row II needs \(q+r+h+d,p+a,q\le31\) and
+\[
+ 37+p+h+d\le62,\qquad 2q+r+h+d+b\le62,\qquad
+ 37+p+q+h+d+b\le93 .
+\]
+For its two splittable regions, fill the unshared blocks first. Row III
+needs \(r+h+d,p+a,q+b\le31\) and \(37+p+h+d\le62\).
+These follow by adding the displayed loads on the blocks available for each split.
+
+When \(h=0\) the last three products of \eqref{F} are disjoint.
+If one has side sizes \(p<31,a\) with \(p+a>31\), and the other two
+have loads \(L_1,L_2\), it suffices that
+\[
+ p+a+\max(L_1,L_2)\le62,\qquad 2(p+a)+L_1+L_2+p\le124 .
+ \tag{D}\label{Ds}
+\]
+Place the first side with \(31-p\) of the second in one block.
+Put the rest of the second in both other blocks with one product each.
+Split another copy of the first side between those blocks.
+
+\input{pivots}
+\input{responses}
+\input{closing}
+\end{document}

@@ -1,0 +1,62 @@
+# Small transversals for seven edges
+
+**Partial result on [Erdős Problem 644](https://www.erdosproblems.com/644) · 27 December 2026**
+
+[Read the paper (PDF)](paper.pdf) · [LaTeX source](paper.tex) · [Research notes](RESEARCH.md) · [Problem tracker](https://erdosproblemaday.com/problem/644)
+
+Suppose every subfamily of at most seven edges in a $k$-uniform hypergraph has a transversal of at most two points. For every integer $k \ge 1$ the proposed theorem gives
+
+$$
+\tau \le \left\lceil\frac{31k}{37}\right\rceil+1.
+$$
+
+The result also applies to infinite families. If the hypothesis is tested only on seven distinct edges, use the maximum of this bound and 6 for families with fewer than seven edges.
+
+The complete family gives a lower leading coefficient of $3/4$. The new upper coefficient is $31/37 = 0.837837\ldots$. The conjectured asymptotic and the existence of a limit for every fixed sample size remain open here.
+
+## How to check the proof
+
+Start in this directory with Python 3.12. The following commands need only the standard library.
+
+```sh
+python verify.py
+python -m unittest -v test_verify
+python masks.py
+python rounding.py
+python static_only.py
+```
+
+The expected result of the first command is
+
+```text
+PASS. 99 real variables, 630 arithmetic atoms, 598 initial clauses.
+1036 integer combinations and 372 propagation steps prove inconsistency.
+```
+
+1. **Check the reduction.** Sections 2–7 of the paper construct small sets of points. If the theorem fails, each such set has a disjoint edge. Some choices of those edges would leave all possible transversal pairs covered by too few blocks, contradicting the seven-edge hypothesis.
+2. **Compare the conditions.** Section 8 and [conditions.py](conditions.py) specify the necessary inequalities. In particular, check the exact disjointness and nesting in Section 5, the two tests in Section 4, and the two choices at the end of Section 7. The code uses the weaker upper gap with $U$ after the rounded $U^+$ has been used in the proof.
+3. **Check the contradiction.** [linear.py](linear.py) constructs primitive integer rows and clauses. [verify.py](verify.py) checks every line of [certificate.txt](certificate.txt), ending with the empty clause. It never invokes a solver. A strict inequality can contribute to a contradiction with zero constant. A sum of weak inequalities needs a negative constant.
+4. **Try the auxiliary checks.** [masks.py](masks.py) enumerates transversal pairs and block assignments and prints the ten price vectors of Section 4. [rounding.py](rounding.py) stresses integer queries through $k=740$. [test_verify.py](test_verify.py) exercises the checker, including corrupted inputs. [static_only.py](static_only.py) checks an exact witness that survives when the adaptive test is removed.
+
+The logical certificate proves infeasibility over the reals. The combinatorial reduction and its translation to the inequalities are written mathematical arguments. The finite size tests are diagnostic. There is no claim of end-to-end proof-assistant verification.
+
+## Optional regeneration
+
+Tectonic can build the paper with `tectonic paper.tex`. The source also uses [pivots.tex](pivots.tex), [responses.tex](responses.tex) and [closing.tex](closing.tex).
+
+To explore the system and generate a fresh proof, install the optional dependencies into a Python environment, then choose a new output file.
+
+```sh
+python -m pip install -r requirements-discovery.txt
+python discovery.py
+python generate.py regenerated.txt
+python verify.py regenerated.txt
+```
+
+The recorded environment was CPython 3.12.4 on Windows, Z3 5.5.0.0 and python-sat 1.9.dev27. The generator extracts arithmetic suggestions from a Z3 proof, validates their integer combinations and uses Glucose 3 to find a propositional refutation. Only steps needed for the contradiction are retained. The generator checks the result before writing it. Search order and proof formats can change across installations. Verification of the supplied certificate is independent of these packages.
+
+## Context and disclosure
+
+The paper builds on [Fon-Der-Flaass, Kostochka and Woodall](https://doi.org/10.1016/S0012-365X(99)00114-4) and recent work by [Xiang](https://github.com/xccElephant/erdos-644-transversal-bounds), [Crick](https://github.com/Keven-Crick/erdos-644-property-7-2-upper-bound), [Moreno Ruiz](https://github.com/f3rnandomoreno/erdos-644-transversal-bounds) and [Lopez](https://github.com/Javilop/erdos-644-local-transversals). [Crick, version 1.0.1](https://github.com/Keven-Crick/erdos-644-r7-499-595-upper-bound) reports $499/595$. The decrease in leading coefficient relative to that claim is $18/22015$. The argument here is self-contained with respect to those upper bounds. The comparison does not certify priority.
+
+Lidia López Sanz initiated and directed the project. OpenAI Codex (GPT-6) developed the mathematical argument, manuscript, experiments and code. A separate GPT-6 context attempted to refute the argument, independently checked the numerical system and certificate, and contributed the redundancy observation at the end of Section 7. The final version passed that internal review. No independent human review is claimed.
