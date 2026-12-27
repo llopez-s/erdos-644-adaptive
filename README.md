@@ -1,8 +1,8 @@
-# Small transversals for seven edges
+# Small transversals for seven and eight edges
 
 **Partial result on [Erdős Problem 644](https://www.erdosproblems.com/644) · 27 December 2026**
 
-[Main result (PDF)](supplement/paper.pdf) · [Verification guide](supplement/README.md) · [Lean proof of the numerical step](lean/README.md) · [Eight prescribed edges](obstruction/paper.pdf) · [First paper](paper.pdf) · [Research notes](RESEARCH.md) · [Problem tracker](https://erdosproblemaday.com/problem/644)
+[Main result (PDF)](supplement/paper.pdf) · [Verification guide](supplement/README.md) · [Lean proof of the numerical step](lean/README.md) · [Eight local edges](eight/paper.pdf) · [Eight prescribed edges](obstruction/paper.pdf) · [First paper](paper.pdf) · [Research notes](RESEARCH.md) · [Problem tracker](https://erdosproblemaday.com/problem/644)
 
 Suppose every subfamily of at most seven edges in a $k$-uniform hypergraph has a transversal of at most two points. For every integer $k \ge 1$ the second note gives
 
@@ -18,6 +18,16 @@ The complete family gives a lower leading coefficient of $3/4$. The new upper co
 | --- | --- | --- |
 | [Second](supplement/paper.pdf) | $\lceil 346k/413\rceil+1$ | Two gaps in the intersection sizes and a simultaneous restriction on three contacts |
 | [First](paper.pdf) | $\lceil 31k/37\rceil+1$ | Coordinated choices of disjoint and nested traces and a pair of static and adaptive tests |
+
+## Eight local edges
+
+The [eight-edge paper](eight/paper.pdf) gives a separate upper bound when each subfamily of **at most eight** edges has a transversal of at most two points.
+
+$
+f(k,8) \le \lfloor 7k/9 \rfloor + 2.
+$
+
+This reduces the coefficient by $5/387$ compared with the $34/43$ of [Lopez](https://github.com/Javilop/erdos-644-local-transversals). The argument uses a fourth edge when three initial edges can have a common point. Its final step selects a fifth edge avoiding two specified regions. See the [verification guide](eight/README.md) for the tables, integer tests and independent checks. The stronger sampling hypothesis matters here.
 
 ## A restricted case below three quarters
 

@@ -1,0 +1,478 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=24mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,xcolor,fancyhdr,microtype}
+\usepackage[unicode,colorlinks,hypertexnames=false]{hyperref}
+\definecolor{ink}{HTML}{143B55}
+\definecolor{sea}{HTML}{0B665D}
+\hypersetup{linkcolor=ink,urlcolor=sea,citecolor=sea,
+ pdftitle={A seven-ninths bound for eight local edges},
+ pdfauthor={OpenAI Codex (GPT-6), project directed by Lidia López Sanz}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\textsc{Transversals in uniform families}}
+\fancyhead[R]{\small\color{ink}Erd\H os problem 644}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\pos}[1]{(#1)_+}
+\newcommand{\code}[1]{\texttt{#1}}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\res}[1]{\HH_{#1}}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\step}[1]{\par\smallskip\noindent\textbf{#1}\enspace}
+\newcommand{\sq}{\mathbin{\dot\cup}}
+\setlength{\emergencystretch}{1.1em}
+\setlength{\parskip}{1.1pt}
+\raggedbottom
+\newcommand{\BB}{\mathcal B}
+\newcommand{\AAc}{\mathcal A}
+\newcommand{\sz}[1]{\lVert #1\rVert}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\newcommand{\begintabledata}[1]{\par\smallskip\noindent
+  {\color{ink}\bfseries Region #1}\par\smallskip
+  \begingroup\centering\setlength{\tabcolsep}{3.7pt}\footnotesize
+  \renewcommand{\arraystretch}{1.02}
+  \begin{tabular}{@{}rrrrrrrr@{}}\toprule
+  $d(x,y,z)$&$d$&$D_x$&$D_y$&$D_z$&$S_x$&$S_y$&$S_z$\\\midrule}
+\newcommand{\closetabledata}{\bottomrule\end{tabular}\par\endgroup}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\small\color{sea}\sffamily ERD\H OS PROBLEM 644\quad / \quad LOCAL TRANSVERSALS\quad / \quad 27 DECEMBER 2026\par}
+\vspace{1em}
+{\LARGE\color{ink}\bfseries A seven-ninths bound for eight local edges\par}
+\vspace{0.9em}
+{\normalsize Project directed by Lidia L\'opez Sanz\par}
+{\small Mathematical work and software by OpenAI Codex (GPT-6)\par}
+\end{center}
+\begin{abstract}
+Let every subfamily of at most eight edges in a $k$-uniform hypergraph
+admit a two-point transversal. We prove that the entire family can be
+hit by $\lfloor 7k/9 \rfloor+2$ points. The proof uses the size of the
+triple intersection to partition the family into two classes.
+Four edges of one class dictate a choice of one edge of the other,
+making an entire region irrelevant to the final covering problem.
+The asymptotic questions in Erd\H os problem 644 remain open.
+\end{abstract}
+
+\section{The local condition and the method}
+
+Write $P_r$ if every subfamily of at most $r$ edges has a transversal
+(a set meeting all those edges) of size at most two. Let $\tau$ denote
+the least size of a transversal of the whole family.
+
+\begin{theorem}\label{thm}
+For any $k$-uniform family $\HH$ with $P_8$ and any positive integer $k$,
+\[
+  \tau(\HH)\le m=\floor{7k/9}+2 .
+\]
+If one tests only eight distinct edges, replace the bound by $\max(m,7)$.
+\end{theorem}
+
+For eight local edges, compare Xiang \cite{X}, Crick \cite{C},
+Moreno Ruiz \cite{M} and Lopez \cite{L}. In particular Lopez gives
+$\floor{34k/43}+2$. The decrease in the coefficient is $5/387$.
+We build on the masks of Crick and Lopez, and on the two classes
+used by Lopez. Our first two lists of masks are taken from \cite{L}.
+In our setting two close neighbours of the same edge can meet it in
+disjoint pieces. We will need quantitative information on triple intersections.
+
+Suppose $\tau(\HH)>m$. We may take $\HH$ finite. Indeed if a family
+cannot be hit by $s$ points, take one edge and, for each point of it,
+a finite witness against $s-1$ points among the edges missing that point.
+The union of these witnesses and the original edge suffices. For $s=0$
+take a single edge. For $k\le2$ failure of a two-point transversal
+therefore has a witness with at most $1+k+k^2\le7$ edges, impossible.
+Henceforth $k\ge3$. When only eight distinct edges are tested one
+can extend any smaller sample if the family has at least eight edges.
+Otherwise one point per edge suffices.
+
+\step{Queries and units.}
+Every set of at most $m$ points admits an edge disjoint from it, called
+a reply. Use $N=k/27$ and $\sz S=\abs S/N$ throughout, so an edge has
+size 27 in these units. Cardinalities in actual points use $\abs S$.
+Two or fewer cuts rounded up from a total of $21N$ points fit within $m$.
+
+\section{Certificates for three edges}
+
+Take a list of $r=3,4$ or $5$ edges \emph{with empty common
+intersection}. Repetitions are permitted. Both endpoints of any
+transversal pair must lie in their union, since neither endpoint hits
+the whole list alone. Suppose $b=8-r$ blocks of at most $m$ points
+cover these pairs, meaning that the two endpoints of each pair occur
+together in some block. Appending a reply to each block contradicts
+$P_8$. We will always establish empty common intersection before
+using this test.
+
+\begin{lemma}\label{round}
+It suffices to assign each point of the union a distribution on
+subsets of the $b$ blocks, called masks. Require that every two
+allowed masks for the endpoints of any such pair intersect, and that
+the expected load of each block is at most $21N$ points.
+\end{lemma}
+\begin{proof}
+Preserve every point total and the $b-1$ differences of block loads
+from the first. While the positive variables outnumber these equations,
+move on their support along a nonzero null vector. Reverse the sign
+if necessary so all loads weakly decrease. Both signs occur by point
+totals, so we can eliminate a variable. In the end at most $b-1\le4$
+points use more than one mask. Round these independently.
+
+Set $M=\floor{21N}$. If a block has $M$ fixed points, at least three
+more are needed for overflow and the sum of the success probabilities
+is less than one. The probability of overflow is at most the sum of
+the four triple products, at most $4(1/4)^3=1/16$ by Maclaurin's
+inequality, padding by zeros. With $M-1$ fixed points four successes
+are needed at a total mean less than two. Their product is at most
+$1/16$ by AM--GM. Otherwise overflow is impossible.
+The union bound gives a positive chance of success.
+\end{proof}
+
+For three edges with no common point let $x\le y\le z$ be the
+sizes of the double regions $D_x,D_y,D_z$, so $y+z\le27$.
+The private regions $S_x,S_y,S_z$ in the respective opposite edges
+have sizes $27-y-z,27-x-z,27-x-y$.
+
+\begin{lemma}\label{regions}
+The following three closed regions are impossible.
+\[
+\begin{array}{cl}
+\mathrm{I}   & x\le7,\quad y+z\le24,\quad z\le13,\\
+\mathrm{II}  & x\ge7,\quad y\le8,\quad z\le13,\\
+\mathrm{III} & x\ge7,\quad 8\le y\le11,\quad z\le13.
+\end{array}
+\]
+\end{lemma}
+\begin{proof}
+The pairs to cover
+are between different doubles or between a double and the opposite
+private region. For each region the appendix lists the masks and
+nonnegative weights at all vertices. On the six required pairs of
+columns every two masks intersect. Column sums give the sizes and each
+block has total weight at most $21$. These checks use only integers
+after clearing denominators. Interpolate the weights by a convex
+combination of vertices of the bounded polytope. Divide within each
+nonempty column by its size to give every point there the same
+distribution. Lemma~\ref{round} now applies.
+\end{proof}
+
+\section{From the gap to two classes}
+
+\begin{lemma}\label{gap}
+Every intersection of two edges has size less than 7 or greater than 13.
+\end{lemma}
+\begin{proof}
+If its size $p$ lies in $[7,13]$, take $q,r\le27-p$ nonnegative with
+$q+r=33-p$. Exclude the intersection, then cuts of
+$\ceil{(27-p-q)N}$ and $\ceil{(27-p-r)N}$ points from the respective
+differences. This costs at most $m$. The three edges including the
+reply have no common point and the new intersection sizes are at most $q,r$.
+
+For $9\le p\le11$ take $q=20-p,r=13$. We have $y\le11,z\le13$,
+excluded by I--III. For $11<p\le13$ take $q=r=(33-p)/2$.
+The new sizes are at most 11, hence less than 9 by the first step,
+so the same contradiction applies. Finally for $7\le p<9$ use the same
+balanced choice. Both sizes are at most 13, now again less than 9.
+\end{proof}
+
+Call pairs with small intersections \emph{distant} and pairs with
+large intersections \emph{close}. The two lemmas below introduce
+a fourth edge before using blocks. This matters when the three original
+edges have a common point, since a partner of that point may be
+outside their union.
+
+\begin{lemma}\label{nodistant}
+There are no three pairwise distant edges.
+\end{lemma}
+\begin{proof}
+Suppose $H_1,H_2,H_3$ are pairwise distant. The points in at least
+two of them number less than $21N$. Take a reply $G$ avoiding all
+these points. The four edges have no common point. Every transversal
+pair consists of a point in $G$ and a point in at least two of the
+original edges.
+
+Start three blocks with the three pairwise intersections, each having
+less than $7N$ points. For each $i$, assign $G\cap H_i$ to the block
+containing the intersection of the other two edges. This covers all
+required partners of these points. Each block has more than $14N$
+places free before assignment. At most one of the three disjoint
+groups can exceed its capacity, since $\abs G=27N$. If necessary
+start a fourth block with the same intersection to take the excess.
+Otherwise start it with the common intersection of $H_1,H_2,H_3$.
+The points of $G$ outside their union can use any block since their
+partners must be in this common intersection. The total capacity
+after the four initial intersections exceeds $56N$, so all fit.
+This contradicts $P_8$.
+\end{proof}
+
+For the next argument use \emph{actual point counts}.
+Put
+\[
+ c=\floor{13N}+1,\qquad a=k+1-c=\ceil{14N},\qquad s=m-2a+c .
+\]
+Close pairs meet in at least $c$ points. Cutting $a$ points from an
+edge forces a distant reply. Two close edges admit such cuts with
+union of size at most $2a-c$ by maximizing overlap, since $a\ge c$.
+We have
+\begin{equation}\label{budget}
+ s>6N-1,\qquad \min(s,2c-k+s)\ge N.
+\end{equation}
+Indeed $m>21N+1$, $a<14N+1$ and $c>13N$, so $2c-k+s>5N-1$.
+This suffices for $k\ge7$. For $k=3,4,5,6$ the respective pairs
+$(s,2c-k+s)$ are $(2,3),(1,1),(2,3),(1,1)$.
+
+\begin{lemma}\label{bridge}
+Suppose $X,Y$ are distant and $Z$ is close to both. Write
+\[
+ p=\abs{X\cap Y},\quad t=\abs{X\cap Y\cap Z},\quad
+ v=\abs{X\cap Z},\quad w=\abs{Y\cap Z}.
+\]
+It is impossible that $p-t\ge N$ and $t<N+1$ simultaneously.
+\end{lemma}
+\begin{proof}
+Assume both and order $X,Y$ so that $v\le w$. Write $T=X\cap Y\cap Z$,
+$Q=(X\cap Z)\setminus T$, $R=(Y\cap Z)\setminus T$, and let $A,B$
+be the parts private to $X,Y$, respectively, among the three edges.
+
+Exclude $X\cap Y$ and $Z\setminus Y$. Complete the excluded part of $Z$
+to $L=\max(a,k-w+t)$ points by using $R$. This is feasible since
+$L\le k$. The cost $p-t+L=p+\max(a-t,k-w)$ is less than $21N+1$.
+Spend the remaining budget on $B$, excluding all if possible. Take a
+reply $G$. Within $X\cup Y\cup Z$ it can meet only $A,B,R$. Write
+$A',B',R'$ for these three intersections with $G$, and $a',b',r'$
+for their cardinalities. In particular $G$ misses $T$.
+
+The reply is distant from $Z$, so $r'<7N$. Since
+$\abs A=k-v-(p-t)<13N$, it is also distant from $X$ and $a'<7N$.
+Thus $G$ is close to $Y$ by Lemma~\ref{nodistant}, giving
+$r'+b'>13N$. From $\abs B=k-w-(p-t)$ and $L<15N+1$ we get
+\begin{equation}\label{Bload}
+ b'\le\max(0,k-w-m+L),\qquad w+b'\le\max(w,21N)\le m .
+\end{equation}
+Here $w\le k-v+t<15N+1$.
+
+Use four blocks for $X,Y,Z,G$, which have empty common intersection.
+\begin{itemize}
+\item Blocks 1 and 2 both contain $T\cup R'$. Divide $X\setminus T$
+between them. Their total load is $k+t+2r'<42N+1<2m$,
+so this can be done in integers.
+\item Block 3 contains $T\cup(R\setminus R')\cup A'$, of size
+$w-r'+a'<w+b'-6N\le m$.
+\item Block 4 contains $T\cup Q\cup B'$, of size $v+b'\le m$.
+\end{itemize}
+All points of $G$ outside $X\cup Y\cup Z$ can fill the free places in any order.
+The total load including them is
+\[
+ 2k+t+v+w\le3k+2t<83N+2<4m.
+\]
+To see coverage, a point of $R'$ needs a partner in $X$, supplied
+by blocks 1 and 2. A point of $A'$ needs $T$ or $R$, with $R'$
+already handled and the rest in 3. A point of $B'$ needs $T$ or $Q$,
+both in 4. An outside point needs $T$, present in all four blocks.
+This proves the lemma.
+\end{proof}
+
+\newpage
+\begin{lemma}\label{equiv}
+Closeness is an equivalence relation with at most two classes.
+\end{lemma}
+\begin{proof}
+Suppose $X,Y$ and $Y,Z$ are close but $X,Z$ are distant.
+Cut $a$ points of each of $X,Y$ with maximal overlap and up to $s$
+additional points of $Z\setminus Y$, all if fewer. The reply $D$
+is distant from $X,Y$, hence close to $Z$ by Lemma~\ref{nodistant}.
+As $\abs{Z\setminus Y}\le k-c$, we get
+\[
+ p=\abs{D\cap Y}\ge c-\max(0,k-c-s)=\min(c,2c-k+s)\ge N
+\]
+by \eqref{budget}. Similarly force $E$ distant from $Y,Z$, so $E$
+is close to $X$. Force $F$ distant from $X,E$ by the same two cuts,
+also excluding up to $s$ points of $D\cap Y$, all if fewer. Now $F$
+is close to $D$ since both are distant from $X$, and close to $Y$
+since both are distant from $E$.
+With $t=\abs{D\cap Y\cap F}$ we have
+\[
+ p-t\ge\min(p,s)\ge N,\qquad t\le\max(0,p-s)<N+1,
+\]
+because $p<7N$ and $s>6N-1$. This contradicts Lemma~\ref{bridge}.
+Transitivity follows. Lemma~\ref{nodistant} bounds the number of classes.
+\end{proof}
+
+\section{Choosing the fifth edge}
+
+A class is hit by $a$ points of any member, so there must be exactly
+two classes $\AAc,\BB$. Label them with $\tau(\BB)\ge\tau(\AAc)$.
+Put $n_0=\tau(\BB)-1$ and $n=\min(n_0,c)$.
+Since $\tau(\HH)\le\tau(\AAc)+\tau(\BB)$,
+\[
+ n_0\ge\floor{m/2}\ge\ceil{21N/2},\qquad \tau(\AAc)\ge m-n_0 .
+\]
+Thus $n\ge\ceil{21N/2}$ and $0\le n_0-n<N$ because
+$n_0\le a-1<14N$ and $c>13N$.
+Choose $B_1,B_2\in\BB$ minimizing $b=\sz{B_1\cap B_2}$ and set
+\[
+ P=B_1\cap B_2,\qquad X=B_1\setminus P,\qquad Y=B_2\setminus P .
+\]
+Then $13<b\le27-n/N\le16.5$, since otherwise any $n$ points of
+$B_1$ hit the whole class. Choose two $n$-point subsets of $P$
+whose union is $P$. This is possible since $n\le c\le bN\le2n$.
+Take $B_3,B_4$ in $\BB$ avoiding the respective subsets.
+No point belongs to all four edges. Write
+\[
+ S=P\setminus(B_3\cup B_4),\quad O_i=B_i\setminus(B_1\cup B_2)
+ \ (i=3,4),\qquad O=O_3\cup O_4.
+\]
+We have $\sz S\ge 2n/N-b\ge21-b$.
+Each $B_i$ for $i=3,4$ meets $P$ in at most $bN-n$ points and meets
+each of $B_1,B_2$ in at least $bN$. Hence it meets each of $X,Y$
+in at least $n$ points. In particular
+\[
+ \max(\abs{O_i},\abs{X\setminus B_i},\abs{Y\setminus B_i})
+ \le k-bN-n\le oN,\qquad o=16.5-b .
+\]
+
+\step{The choice.}
+Take $A\in\AAc$ missing $O\cup(P\cap B_3)$. This is possible since
+\[
+ \abs{O\cup(P\cap B_3)}
+ \le 2k-bN-3n <20N-n<21N-n_0<m-n_0\le\tau(\AAc).
+\]
+Every pair meeting $A,B_1,\ldots,B_4$ lies in the union of the four
+$B_i$, since no point meets all four. Moreover no point of
+$O_4\setminus O_3$ can be in such a pair. It misses $A,B_1,B_2,B_3$,
+and its partner would have to belong to $A\cap P\cap B_3$.
+We only need to treat $P,X,Y,O_3$.
+
+\section{Three blocks}
+
+Write $U_i=A\cap B_i$, so $\sz{U_i}<7$. Start blocks 1, 2 and 3
+with $U_1,U_2,U_3\cup U_4$, respectively. All additions below
+retain these memberships. If a point misses $B_i$, every partner
+in $A$ belongs to $U_i$. Thus placing that point in a block
+containing $U_i$ covers it against all such partners.
+
+Set
+\[
+ W=(U_3\cup U_4)\setminus P,\qquad R=U_3\cap U_4,\qquad
+ w=\sz W,\quad r=\sz R.
+\]
+We have $R\subseteq W\subseteq X\cup Y$. Put
+\[
+ \alpha=\sz{W\cap X},\quad\beta=\sz{W\cap Y},\quad
+ u=\sz{R\cap X},\quad v=\sz{R\cap Y},\quad
+ d=\sz{A\cap(P\setminus S)},\quad p=\sz{A\cap S}.
+\]
+Thus $w=\alpha+\beta$, $r=u+v$ and $w+r+d<14$.
+Also $w\le\sz{U_4}+\sz{X\setminus B_4}+\sz{Y\setminus B_4}
+\le7+2o<42-2b$. Hence
+\[
+ q=\max(0,b+w-21)\le21-b\le\sz S.
+\]
+Choose a portion $Q$ of $S$ of size $q$ maximizing its overlap with
+$A\cap S$. Portions may divide a point between masks. Put all of
+$P$ except $Q$ in block 3. This block now has size $b-q+w\le21$.
+
+Every point of $P\setminus Q$ or $W\setminus R$ is in block 3
+and misses $B_3$ or $B_4$. Each remaining point of $X\setminus W$
+will use 2 or 3, and each of $Y\setminus W$ will use 1 or 3.
+Each $O_3$ point may use 1 or 2. For all three groups, in the case
+$q\le p$ allow 3 whenever the point misses $B_3$ or $B_4$.
+Irrelevant points may use the empty mask.
+
+\step{If $q\le p$.}
+Each $Q$ portion is already in 1 and 2. Its partners in $A$ belong
+to $R$ and use 1 or 2. A point of $R\cap X$ already uses 1 and 3.
+Any partner must meet $B_2$, hence belongs to $P$ or $Y$, and
+uses 1 or 3. Symmetrically $R\cap Y$ sees $P$ and $X$ via 2 and 3.
+
+The free capacities are at least $14,14,21-b+q-w$.
+The total remaining demand is at most
+\[
+ 2(27-b)+o-w\le 49-b-w .
+\]
+For the capacitated Hall condition, demand restricted to a set of
+blocks omitting 1 or 2 is bounded by the size of $X$ or $Y$,
+less than 14, and every point has access to 1 or 2.
+Demand unable to use 3 lies in $B_3\cap B_4$, of size at most 27,
+below $14+14$. This checks all subsets of blocks. Hall's theorem
+after clearing denominators gives the assignment, permitting fractional
+splits. Counting even an already present point as a new charge only
+overestimates the loads.
+
+\step{If $q>p$.}
+We may exchange $B_1,B_2$. Put all of $Q$ and $R$ in 1.
+A point of $Q$ misses $B_3,B_4$ so its partners in $A$ lie in $R$.
+A point of $R\cap Y$ misses $B_1$, and $R\cap X$ still sees
+every partner via 1 and 3. Assign $X\setminus W$ to 2,
+$Y\setminus W$ to 1 and $O_3$ to either.
+
+Let $I=\sz{U_1}-p$ and $J=\sz{U_2}-p$.
+Since $Q$ contains $A\cap S$ and $R\cap X$ is already in 1,
+the available capacities are at least
+\[
+ c_1=21-I-q-v,\qquad c_2=21-J-p\ge14.
+\]
+The second suffices for $X\setminus W$. We require
+\[
+ c_1\ge27-b-\beta,\qquad c_1+c_2\ge 2(27-b)+o-w .
+\]
+Substituting $q=b+w-21$ gives
+\begin{equation}\label{orders}
+ I+\alpha+v\le15,\qquad I+J+p+v\le2b-7.5 .
+\end{equation}
+The first left side averages to $(I+J+w+r)/2\le14$ over the two
+orders. Take the smaller. If the second test fails, then
+$v>2b-21.5$ as $I+J+p\le14$. Also
+\[
+ \alpha+d+v\ge I-o+v >2b-7.5-7-o>8,
+\]
+because $I-\alpha-d=\sz{A\cap(X\setminus W)}\le o$.
+Reverse the order. The new first left side is
+$J+\beta+u\le21-d-\alpha-v<15$.
+Since $u+v=r<14-w<b-7$ we have $u<14.5-b\le2b-21.5$,
+so the second test holds as well.
+
+Every required pair has at least one endpoint in $A$. The preceding
+coverage checks apply to every allowed mask at each endpoint, including
+both parts of a divided point. Lemma~\ref{round} now contradicts $P_8$,
+proving Theorem~\ref{thm}.\hfill$\square$
+
+\newpage\appendix
+\setlength{\parskip}{0pt}
+\section{The three certificates}
+Each mask is the sum of $1,2,4,8,16$ for its chosen blocks.
+The first row gives each list of masks, in order. Divide coordinates and weights by $d$. Regions I and II reuse the masks in \cite{L},
+following \cite{C} (\code{cert\_r8\_t2} and \code{cert\_r8\_t0}), with new domains and weights.
+The accompanying \code{check.py} enumerates all independent sets of
+three tight inequalities by Cramer's rule, checks every weight and
+mask combination, and compares these tables with the certificate.
+\input{tables.tex}
+\begingroup\footnotesize
+\step{Provenance and scope.}
+See \cite{B} for the questions on seven edges and on convergence.
+We make no priority claim.
+The project was directed by Lidia L\'opez Sanz. OpenAI Codex (GPT-6)
+developed the argument, software and paper. Separate GPT-6 contexts
+attempted to refute the drafts. One identified a rounding failure
+in an earlier approach. Another identified a cut needing a cap and
+contributed the construction in Lemma~\ref{nodistant}.
+No independent human review is claimed.
+
+\begin{thebibliography}{9}\setlength{\itemsep}{0pt}
+\bibitem{B} T.~Bloom, \href{https://www.erdosproblems.com/644}{Erd\H os problem 644}.
+\bibitem{X} Xiang, \href{https://doi.org/10.5281/zenodo.25101124}{work on property $(8,2)$} (2026).
+\bibitem{C} K.~Crick,
+\href{https://doi.org/10.5281/zenodo.25379820}{Upper bounds on transversal numbers for $r=8,9,10$} (2026).
+See the \href{https://github.com/Keven-Crick/erdos-644-property-r2-transversal-bounds/blob/1a6871aa5d39f2e15eac5d19aa6ec25c5fb94c09/repro/lean/Erdos644Restart.lean}{certificate data},
+\href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.
+\bibitem{M} F.~Moreno Ruiz,
+\href{https://github.com/f3rnandomoreno/erdos-644-transversal-bounds/blob/f68ffe4219ac92bb4cdc1deabe90e2499305ba25/eight.tex}{A four-fifths bound for property $(8,2)$} (2026).
+\bibitem{L} J.~Lopez,
+\href{https://github.com/Javilop/erdos-644-local-transversals/blob/main/paper.tex}{Small transversals from seven to ten edges} (2026).
+\end{thebibliography}
+\endgroup
+\end{document}

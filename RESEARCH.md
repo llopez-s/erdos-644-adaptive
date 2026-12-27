@@ -12,6 +12,22 @@ $$
 
 Only the upper bound is claimed as a contribution. The lower bound comes from the complete family. Both questions remain open in this work.
 
+## Seven ninths for eight local edges
+
+The [eight-edge note](eight/paper.pdf) proves $f(k,8)\le\lfloor7k/9\rfloor+2$ for all positive integers $k$. With exactly eight distinct edges in the test use the maximum with 7. The result concerns the parameter $r=8$ and leaves the two questions above open.
+
+[Lopez](https://github.com/Javilop/erdos-644-local-transversals) supplies a two-class strategy and the first two mask lists, extending [Crick](https://doi.org/10.5281/zenodo.25379820). The bound $34/43$ from that work is larger by $5/387$. For finite sizes one may also take the minimum with [Moreno Ruiz's](https://github.com/f3rnandomoreno/erdos-644-transversal-bounds/blob/f68ffe4219ac92bb4cdc1deabe90e2499305ba25/eight.tex) $\lceil4k/5\rceil$ for $k\ge2$.
+
+Three checks changed the proof during review.
+
+* A previous approach added three ceiling errors to the query costs. Its proposed transitivity query can exceed the budget at $k=6,10$. The new query uses the exact number of remaining slots. The only small cases in its arithmetic proof are $k=3,4,5,6$.
+* A first attempt to use triples with a nonempty common intersection could miss a partner outside the union. Putting the common point in every block would still permit all replies to contain an outside point. Lemmas 5 and 6 now construct a fourth edge that misses the common part. Only after this step do we cover pairs, including those with an endpoint on that fourth edge alone.
+* In the final class argument, $\tau(\mathcal B)-1$ might exceed the size of the intersection from which a cut is made. For example all 81-subsets of 122 points have transversal number 42, with minimum pair intersection 40. They satisfy $P_8$ since eight complements cannot cover all pairs. The cap $n=\min(\tau(\mathcal B)-1,c)$ loses less than one normalized unit, which the selection of the fifth edge can afford.
+
+The original verifier and an independently written [audit](eight/audit.py) check all 22 vertices, all 95 mask pairs for the three-edge certificates, 66 choices for four edges and 137 for five. The audit includes exact linear elimination of the obstructions to both block orders and 384,857 discrete tests of the subset sizes through $k=500$. The finite tests supplement the proof. Separate GPT-6 contexts reviewed and helped repair the argument. A further context checked the corrected manuscript and its tables from scratch.
+
+The next step for this method is to reduce the number of blocks used after selecting four edges. With $P_7$ only three blocks remain, and the four-block assignments in Lemmas 5 and 6 do not suffice. The proof of the bound for $P_7$ below uses a different reduction.
+
 ## The case of eight prescribed edges
 
 The [companion paper](obstruction/paper.pdf) starts from the eight-edge example in [Six row exchanges](https://erdosproblems.ai/wiki/research/erdos_644/six_row_exchanges), equations (8)–(11). These edges illustrate why minimizing the set of endpoints that can occur in two-point covers of six rows is insufficient by itself. A family containing this example, with $P_7$ and rank at most $7a$, satisfies $13\tau\le68a+6$. This improves the preceding $(37a+3)/7$ upper bound by $(5a-3)/91$ before taking floors. The argument keeps a remainder in the estimate for the first new edge. A second edge chosen after excluding just one of the two sets intersects the first in at least $t-2a$ points, where $t=\tau$. Bounding that overlap from above gives the result.
