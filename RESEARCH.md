@@ -1,16 +1,30 @@
 # Research record
 
-**27 December 2026.** This note records a partial answer to [problem 644](https://erdosproblemaday.com/problem/644), listed as open in the [community catalogue](https://github.com/teorth/erdosproblems/blob/main/data/problems.yaml). The main theorem and the complete derivation are in the [second note](supplement/paper.pdf).
+**27 December 2026.** This note records a partial answer to [problem 644](https://erdosproblemaday.com/problem/644), listed as open in the [community catalogue](https://github.com/teorth/erdosproblems/blob/main/data/problems.yaml). The main theorem and the complete derivation are in the [third note](seven/paper.pdf).
 
 ## Target
 
 Write $f(k,r)$ for the largest possible transversal number of a family of $k$-sets in which every subfamily of at most $r$ edges has a transversal of at most two points. The two questions are whether $f(k,7)=(3/4+o(1))k$ and whether $f(k,r)/k$ has a limit for every fixed $r\ge3$. The theorem here gives
 
 $$
-\lceil 7k/4\rceil-k \le f(k,7) \le \lceil 346k/413\rceil+1 .
+\lceil 7k/4\rceil-k \le f(k,7) \le \lceil 67k/80\rceil+1 .
 $$
 
 Only the upper bound is claimed as a contribution. The lower bound comes from the complete family. Both questions remain open in this work.
+
+## Third note. Retaining the earlier reply
+
+The [third paper](seven/paper.pdf) proves $\tau\le\lceil 67k/80\rceil+1$ for every $k\ge1$. The argument uses the earlier constant $346/413$ only for comparison. At $k=80$ the bound becomes 68 in place of 69.
+
+* The limiting segment for the second paper showed that further information was needed. Retaining the entire intersection $BR$ in each comparison row gives two independent tests. Section 7 marks the point classes on $R$ to obtain seven price inequalities. It then uses a new query which includes $BR$ and prioritizes $ERW$. The lower bound on $RH$ forces part of the new edge outside the union of the three reference edges.
+* Three cuts rounded upward can exceed the budget by one. The first cut absorbs the correction. Its minimum of $k/4$ before rounding gives a linear slack estimate for $k\ge43$. A separate count of the possible initial triples handles all smaller values. Ignoring the constraint involving $z$ would leave an apparent exception at $k=11$.
+* In exploratory searches a preliminary routine omitted private point classes from an intersection size. A second accepted a trial point on the wrong side of a strict constraint. Correcting those two routines removed false suggestions. Their output is not an input to either verifier. The published argument specifies the point classes and strict inequalities explicitly.
+* An independent GPT-6 context attempted refutation of the four LaTeX files. It checked the assignments and both ten-ray tables, the exceptional rounding and the small cases. Its [independent verifier](seven/independent_check.py) reconstructed the numerical system and replayed the certificate. The 480 primitive rows and 360 clauses agree in order with the main encoding. No unresolved mathematical objection remained in that review.
+* An additional direct formulation uses 121 predicates on the 34 geometric coordinates. Their equivalence to the implemented groups is checked locally. A separate GPT-6 context audited the formal translation to 155 Lean fields. Regeneration reproduced the entire 1,627-line certificate byte for byte. The [guide](seven/README.md) distinguishes these tests, the proof by integer combinations and the Lean argument from the written combinatorial deductions.
+
+As of 27 December 2026, [Osorio Oviedo](https://github.com/osvo/erdos-644-three-blocks/tree/main/offsets) reports $57/68$, greater by $1/1360$. [Crick's companion repository](https://github.com/Keven-Crick/erdos-644-two-beyond-three-quarters) flags a gap in the treatment of partial avoidance in the announced $499/595$ derivation. The constructions here arrange disjoint traces before using the two-reply comparisons. No priority claim is made.
+
+The remaining coefficient gap for seven edges is $7/80$. One direction is to work directly with the seven rows of a Fano-plane obstruction and search for exchanges involving more than one row at a time. For the existence of limits the amplification of families with few ordered chains by [Moreno Ruiz](https://github.com/f3rnandomoreno/erdos-644-ordered-chains-lean) leaves open the treatment of arbitrary families.
 
 ## Seven ninths for eight local edges
 
@@ -38,7 +52,7 @@ A separate exploration with five blocks gave a proof of $\lceil4k/5\rceil$ for $
 
 ## Second note
 
-The [complete derivation of the new upper bound](supplement/paper.pdf) uses additional restrictions on intersection sizes. The [first note](paper.pdf) gives $\lceil31k/37\rceil+1$. The second note improves its leading coefficient by $1/15281$. The first strict improvement of the integer ceiling occurs at $k=413$.
+The [derivation of the second bound](supplement/paper.pdf) uses additional restrictions on intersection sizes. The [first note](paper.pdf) gives $\lceil31k/37\rceil+1$. The second note improves its leading coefficient by $1/15281$. The first strict improvement of the integer ceiling occurs at $k=413$.
 
 1. Repeating a query with two caps on the same pair of edges, giving priority in the second query to the first reply's points, tightens the lower gap in Lemma 6. The new upper bound on the smaller intersections is $134-(U-M)_+$.
 2. In Lemma 10 the cases for a small trace now use row III as well as row II. This permits $c_0=Q-p$. For larger traces the extra assignment IV gives a different capacity bound.

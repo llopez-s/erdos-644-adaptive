@@ -1,0 +1,379 @@
+\section{Closing the triple \texorpdfstring{\(B,E,W\)}{B, E, W}}\label{closing}
+
+In each row, \(B,E,W\) is a good triple with doubles \(l,b,d\).
+Use \eqref{gap} and Lemma~\ref{band} on \(b,d\).
+The first assertion of Lemma~\ref{star} gives
+\[
+  \epsilon=106-l-b-d>0 .
+\]
+
+\begin{lemma}[Colour test, following \cite{moreno,lopez}]\label{colour}
+Let a good triple of edges \(A_1,A_2,A_3\) have doubles \(P_i\)
+and private parts \(Q_i\), both indexed by the opposite edge for
+\(P_i\) and its own edge for \(Q_i\). Use sizes \(p_i,q_i\)
+and write \(K'=2T+\epsilon\) for the union size,
+where \(\epsilon=106-\sum p_i>0\). For another edge \(H\) write
+\(h_i=\abs{HP_i},\ a_i=\abs{HQ_i},\ s=\sum_i(h_i+a_i)\) and
+\(w_i=\abs{HA_i}=a_i+h_j+h_t\), with \(\{i,j,t\}=\{1,2,3\}\).
+The following cannot hold simultaneously for all \(i\).
+\begin{align}
+ s&\le3T-K',\label{cs}\\
+ 2h_i+a_j+a_t&\le Q,\label{ca}\\
+ s+w_i-h_i+q_i&\le2Q.\label{cb}
+\end{align}
+\end{lemma}
+\begin{proof}
+Work fractionally. Colour \(P_i\) by \(i\), and \(Q_i\) using only
+the two other colours. Mark the points in \(H\).
+We arrange that in every colour \(i\) the unmarked mass minus
+the marked mass is at least \(\epsilon\).
+
+In fact the initial balance for colour \(i\) can be written as
+\[
+ \beta_i=p_i-2h_i-a_j-a_t
+\]
+plus a nonnegative allocation from each of \(Q_j,Q_t\). Each \(Q_j\)
+has supply \(q_j\) to divide between its two allowed colours.
+To realize an allocation \(v\in[0,q_j]\) to colour \(i\), assign
+\(v-a_j\) unmarked mass of \(Q_j\) to it when \(v\ge a_j\), or
+\(a_j-v\) marked mass when \(v<a_j\), giving the rest to the other
+colour. The two signed contributions are \(v-a_j,q_j-v-a_j\).
+
+The demands are \(\pos{\epsilon-\beta_i}\). By the fractional marriage
+criterion (or max-flow min-cut), a single demand must fit its two
+supplies, and any two or three demands must fit the total supply.
+These tests suffice, as unused supply is arbitrary. For each singleton
+use \(p_i+q_j+q_t=K'-K\) and \eqref{ca}. For a pair of positive
+demands use \eqref{cb} and
+\[
+ \sum q_\alpha+\beta_j+\beta_t
+   = K'-p_i-(s+w_i-h_i),\qquad K'+p_i=2K+q_i .
+\]
+For three positive demands use \(K'-2s\ge3\epsilon\) by \eqref{cs}.
+
+Mark additional mass in each colour to reduce its balance exactly
+to \(\epsilon\). Assign each unmarked point to its own block, and
+each marked point to the two other blocks. Every pair hitting the
+triple has distinct colours, and any such pair also hitting \(H\)
+has at least one mark. Thus its two masks meet. Each block has load
+\((K'-3\epsilon)/2+\epsilon=T\), so Lemma~\ref{round} gives a
+cover by three queries, contrary to \(P_7\).
+\end{proof}
+
+\subsection{Two further tests using the earlier edge}\label{reuse}
+
+In each comparison row return to its original order, so the doubles
+of \(B,E,W\) are
+\[
+ P_W=BE,\qquad P_E=BW,\qquad P_B=EW,\qquad
+ (p_W,p_E,p_B)=(l,b,d).
+\]
+The important facts about the earlier edge \(R\) are
+\[
+ BR\subseteq BE,\qquad
+ \abs{BR}=h<24,\quad \abs{ER}=s_R:=h+a+g_0,\quad
+ \abs{ERW}=J,\qquad \abs{RW\setminus E}=L.
+\]
+Indeed \(W\) avoids \(\XX,\UU,\ZZ_R\).
+These facts allow two different uses of \(R\).
+
+\begin{lemma}[A three-block assignment]\label{direct}
+The following inequalities cannot hold simultaneously.
+\begin{align*}
+ s_R&\le T,& l+J+L&\le T,& l+d+s_R+L&\le2T,\\
+ 2s_R+b&\le2T,& 2s_R&\le P+b,& 3s_R&\le2Q+b,\\
+ 2s_R+l+d+L-b&\le2Q.&&&&
+\end{align*}
+\end{lemma}
+\begin{proof}
+Mark the points in \(R\). In the table a dash leaves the region unassigned.
+\[
+ \begin{array}{c|ccc|ccc}
+ &P_W&P_E&P_B&Q_W&Q_E&Q_B\\ \hline
+ \text{marked size}&h&0&J&L&a+g_0-J&0\\
+ \text{marked masks}&123&-&123&1&23&-\\
+ \text{unmarked masks}&1&2/3&1/23&1/2/3&-&1/2/3
+ \end{array}
+\]
+Every pair meeting all four edges uses a marked double or joins
+a double to its marked opposite private part. The marked doubles
+see every mask that can occur at their partners. Each remaining
+required pair is covered by block 1 or by the choice of block 2 or 3
+for its double.
+Apply the price test of Section~\ref{pivots}. The costs on the ten
+rays, grouping the symmetric ones, are
+\[
+\begin{array}{c|l}
+ \text{price}&\text{total cost}\\\hline
+ 001,\ 010 &s_R\\
+ 100& l+J+L\\
+ 110,\ 101 &l+d+s_R+L\\
+ 011& 2s_R+b\\
+ 111&2K-b+2s_R\\
+ 112,\ 121&2K-b+3s_R\\
+ 211&2K+l+d-b+2s_R+L .
+\end{array}
+\]
+Each cost is at most \(T\) times the sum of prices by hypothesis.
+This gives a fractional fit and hence the forbidden cover.
+\end{proof}
+
+\begin{lemma}[Cutting the trace of an earlier edge]\label{trace}
+Put
+\[
+ \beta=Q/2-\epsilon,\qquad
+ \gamma=a+g_0+L+\epsilon-y+f .
+\]
+It is impossible that \(\gamma\le J\) and that there exist
+\(r_W+r_E+r_B=T\) in the following closed intervals.
+\begin{align*}
+ \max(h,20)&\le r_W\le\beta,\\
+ (b+\epsilon)/2&\le r_E\le\min(b,\beta),\\
+ \max(\gamma,(d+\epsilon)/2)&\le r_B\le\min(d,\beta,U-f).
+\end{align*}
+\end{lemma}
+\begin{proof}
+We will query portions of the three doubles. If the reply is \(H\),
+the cuts must serve two purposes. They give the local inequalities
+\eqref{ca} and \eqref{cb} of the colour test. They also make \(B,R,H\)
+a good triple, so the intersection with \(R\) forces \eqref{cs}.
+
+Write \(n=N_*\). Since \(3\beta\ge T\), we have
+\(0<\epsilon\le14/3\).
+For \(i=W,E,B\), choose point counts \(c_i\) by rounding \(r_i n\)
+up, except that if their sum exceeds \(\ceil{Tn}+1\), round
+\(r_W n\) down instead. In this exception all three fractional parts
+are nonzero and sum to at most one. Thus in either case
+\[
+ \sum c_i\le M_*,\qquad c_j+c_t\ge(r_j+r_t)n
+ \quad(j\ne t).
+\]
+There are enough points as \(r_W\le27<l\), \(r_E\le b\), \(r_B\le d\).
+Also \(c_W\ge hn\) since \(hn\) is an integer.
+
+For every \(i\) we claim
+\begin{equation}
+ 2c_i\ge(p_i+\epsilon)n .\label{singlecut}
+\end{equation}
+Only \(W\) needs checking, and \(c_W\ge\lfloor k/4\rfloor\).
+For \(k\ge43\),
+\[
+ 2\lfloor k/4\rfloor\ge k/2-3/2\ge(32.5+14/3)n .
+\]
+For \(2\le k<43\), set \(Y_0=yn,\ X_0=xn\). By \eqref{range},
+\[
+ 28n< Y_0\le31n,\qquad Y_0\le X_0\le(93n-Y_0)/2,\qquad
+ 41n-Y_0 < (x-z)n < 13n .
+\]
+All three quantities \(X_0,Y_0,(x-z)n\) are integers.
+For clarity, the following loop checks every remaining possibility.
+It uses \(\epsilon n\le106n-\ceil{(106-14/3)n}\) since the sum
+of the three double counts is integral.
+\begin{verbatim}
+for k in range(2, 43):
+    for Y in range(28*k//80+1, 31*k//80+1):
+        if (41*k-80*Y)//80 + 1 > (13*k-1)//80:
+            continue
+        X = (93*k-80*Y)//160
+        if X >= Y:
+            assert 160*(k//4) >= 80*X + 106*k - 80*((304*k+239)//240)
+\end{verbatim}
+
+Take \(c_i\) points of \(P_i\), taking \(BR\) first in \(P_W\)
+and \(ERW\) first in \(P_B\). Let \(H\) be a disjoint reply.
+Then \(BRH\) is empty and
+\[
+ \abs{BH}\le K-r_W-r_E=f+r_B\le U .
+\]
+Since \(h<y\), we must have \(\abs{RH}\ge y\). Indeed, a smaller
+value would give a good triple with largest double at most \(U\)
+and middle below \(y\). Within \(B\cup E\cup W\), the part of
+\(R\) still available to \(H\) has size at most
+\[
+ a+g_0+L-\min(J,r_B)\le y-f-\epsilon.
+\]
+Consequently at least \(f+\epsilon\) of \(H\) lies outside the union,
+which gives \(s\le T-\epsilon\) in Lemma~\ref{colour}.
+
+It remains to check the local conditions. For distinct \(i,j,t\)
+use \eqref{singlecut} and \(q_j+q_t=Q+\epsilon-p_i\) to obtain
+\[
+ 2h_i+a_j+a_t\le2(p_i-c_i/n)+q_j+q_t\le Q .
+\]
+Finally \(s-h_i\le 2T+\epsilon-p_i-(c_j+c_t)/n\) and
+\(w_i\le K-(c_j+c_t)/n\). Thus
+\begin{align*}
+ s+w_i-h_i+q_i
+ &\le2T+Q+2\epsilon-2(c_j+c_t)/n\\
+ &\le Q+2\epsilon+2r_i\le2Q .
+\end{align*}
+The colour test gives the contradiction.
+\end{proof}
+
+
+
+\subsection{Another use of the shared-pair tests}
+
+Return to the row's original \(p=l\), with \(r\) its companion in
+\((x,y)\). Exchange \(B,E\) if necessary so that
+\(\abs{EW}=\min(b,d)\). Put \(N=93-p-r\).
+When \(N\le U\) we claim
+\begin{equation}\label{bridge}
+ \neg\ip{Fit}\bigl(p,p+N-P,N,\pos{\min(b,d)-r+f},K-b-d\bigr).
+\end{equation}
+Query all of \(B\) except \(rN_*-1\) points of \(B\setminus E\).
+Take also \(\ceil{(r-f)N_*}\) points of \(E\setminus B\),
+taking \(EW\) first. There is space since \(p+r<K\)
+and the cost is \(M_*\). A reply \(A'\) avoids \(BE\)
+and has \(\abs{BA'}<r,\ \abs{EA'}\le N\).
+
+In fact \(\abs{EA'}\ge y\). Otherwise if \(p=x\) the middle
+is smaller than \(y\), and if \(p=y\) the middle is smaller
+or the middle stays \(y\) with largest below \(x\).
+The sum of doubles of \(B,E,A'\) is at most \(93\).
+Thus \eqref{S} gives \(\abs{BA'}<p+\abs{EA'}-P\).
+For \(B,E,A',W\) we have
+\(\abs{EA'W}\le\pos{\min(b,d)-r+f}\) and
+\(\abs{A'W\setminus(B\cup E)}\le K-b-d\).
+Monotonicity of the two tests proves \eqref{bridge}.
+
+\section{Finite contradiction}\label{check}
+
+The system is given in \code{conditions.py}. All variables are real.
+A required disjunction is written as a \code{clause}. A list of
+necessary conditions becomes one unit clause per condition.
+For a forbidden simultaneous fit, negate its conjunction.
+
+\begin{itemize}
+\item Begin with \eqref{range}. For \code{reply} use \(h,c,j,a\)
+and \(e=K-h-c-a\) as in Section~\ref{responses}. The inputs
+\((l,r,\text{shift})\) are \((x,y,0),(y,x,0),(x,y,\ell)\) for
+\(G,I,F\). Require
+\[
+\begin{gathered}
+ 0\le h<l,\quad c\ge l,\quad h<r+c-P,\quad
+ 0\le j\le z+f-l+\text{shift},\\
+ c\le K-r-z+j,\qquad 0\le a\le K-l-z,\quad e\ge0 .
+\end{gathered}
+\]
+Throughout the computation \code{spectrum} imposes nonnegativity,
+Lemma~\ref{band} and the second part of \eqref{gap} weakened by
+using \(U\) in place of \(U^+\). Apply it to \(c\) in each reply.
+Use Lemma~\ref{small} on \(I\) and \eqref{joint} on \(G,I\).
+Impose the bounds on \(i\) from \(F\), and forbid
+\eqref{r1}--\eqref{r4}.
+\item In each row \(GI,IG,IF\) of Section~\ref{compare}, use the
+indicated right side of \eqref{span1} or \eqref{span2} as \(s\).
+Introduce six new variables \(b,V,Y,Z,J,L\) with the displayed bounds
+there. The code names \(L\) by the letter \code{O}.
+Require \(\epsilon=106-l-b-d>0\).
+Use \code{spectrum} on \(b,d,J+L\), which are the intersection
+sizes with \(W\) of \(B,E,R\), respectively.
+Require \eqref{c1}--\eqref{c3} and failure of the first
+\(\ip{Fit}\) in that section. The clause for \eqref{c2} also allows
+\(Y+h+Z>T\), which only weakens the requirement.
+\item In the same row forbid the simultaneous conditions of
+Lemma~\ref{direct} and, separately, of Lemma~\ref{trace}, then
+require \eqref{bridge}. To eliminate \(r_W,r_E,r_B\) in
+\code{trace}, test that all lower bounds are at most all upper
+bounds on the same variable. Every sum of three lower bounds
+(one per variable) must be at most \(T\), and every corresponding
+upper sum at least \(T\). These conditions are equivalent to
+interval feasibility since sums of intervals are intervals.
+The clause records that one of these comparisons fails or
+\(\gamma>J\).
+\end{itemize}
+
+Here are complete instructions for checking the contradiction.
+In \code{linear.py} number the variables in order of creation.
+Use column 0 for constants. The minimum of several expressions is a
+fresh variable bounded above by each of them and bounded below by
+at least one of them. Positive parts use \(\pos v=-\min(0,-v)\).
+Each arithmetic atom is a primitive integer row \(R\ge0\), obtained by
+clearing denominators and dividing by a positive gcd. Its negative literal
+means \(-R>0\). Literal 1 is true. A variable representing a disjunction
+is made equivalent to it by clauses in both directions. Conjunctions
+use negation. This gives 67 real variables, 480 arithmetic atoms
+and 360 initial clauses.
+
+Run \code{python verify.py} on the accompanying \code{certificate.txt},
+or use the following rules. Number clauses starting at 1. Each line
+appends one clause.
+\begin{itemize}
+\item \code{F} followed by literal and positive integer weight pairs.
+Form the weighted sum of the signed rows. It must be constant, either
+negative or zero with a strict summand. Append the disjunction of the
+negated literals.
+\item \code{R} followed by a clause, a zero, and earlier clause numbers.
+Assume the negation of the proposed clause. In the indicated order, strike
+out literals forced false in each cited clause. Before the final step
+a unique literal must remain, which is set true. On the final step
+none may remain. Append the proposed clause.
+\end{itemize}
+The supplied certificate uses 1158 integer combinations and 469 propagation
+steps ending in the empty clause.
+Both rules preserve truth under any solution of the system, so no such
+solution exists. This proves Theorem~\ref{main}. The integer checker needs
+only the Python standard library. The auxiliary \code{masks.py} checks
+pair incidences independently of the numerical capacities.
+
+\step{Provenance and scope.}
+The project was initiated and directed by Lidia L\'opez Sanz.
+OpenAI Codex (GPT-6) developed the mathematical argument, experiments,
+code and text. This is a computer-assisted proof with a human-readable
+combinatorial reduction. Its finite certificate checks the numerical
+system. The correctness of the reduction and its translation to that
+system remain matters for independent review. The leading coefficient here is
+still above \(3/4\). Neither asymptotic question in Problem 644 is resolved.
+
+\begin{thebibliography}{10}\small
+\bibitem{bloom}
+T. F. Bloom, ed.,
+\href{https://www.erdosproblems.com/644}{Erd\H os Problem 644},
+\emph{Erd\H os Problems}. Statement consulted via the
+\href{https://erdosproblems.ai/problems/644}{problem mirror} and the
+\href{https://erdosproblemaday.com/problem/644}{open tracker}, 27 December 2026.
+\bibitem{efkt}
+P. Erd\H os, D. G. Fon-Der-Flaass, A. V. Kostochka and Zs. Tuza,
+Small transversals in uniform hypergraphs,
+\emph{Siberian Advances in Mathematics} \textbf{2} (1992), 82--88.
+\bibitem{fkw}
+D. G. Fon-Der-Flaass, A. V. Kostochka and D. R. Woodall,
+\href{https://doi.org/10.1016/S0012-365X(99)00114-4}{Transversals
+in uniform hypergraphs with property \((7,2)\)},
+\emph{Discrete Mathematics} \textbf{207} (1999), 277--284.
+\bibitem{xiang}
+C. Xiang, \href{https://aixiv.online/abs/2612.03865}{Kernel-verified
+transversal upper bounds for uniform hypergraphs with properties
+\((7,2)\) and \((8,2)\)}, AIxiv 2612.03865 (2026).
+\bibitem{crick}
+K. Crick, \href{https://doi.org/10.5281/zenodo.25449552}{A four-test
+upper bound on transversal numbers of \(k\)-uniform hypergraphs with
+property \((7,2)\)}, version 1.3.0 (2026).
+\bibitem{moreno}
+F. Moreno Ruiz,
+\href{https://github.com/f3rnandomoreno/erdos-644-transversal-bounds/blob/main/refined.tex}
+{A bound of \(157/187\) for property \((7,2)\)} (2026).
+\bibitem{lopez}
+J. Lopez, \href{https://github.com/Javilop/erdos-644-local-transversals}
+{Small transversals from seven to ten edges} (2026).
+\bibitem{kc}
+K. Crick,
+\href{https://github.com/Keven-Crick/erdos-644-r7-499-595-upper-bound}
+{Breaking the \(26/31\) adaptive barrier for Erd\H os Problem 644},
+version 1.0.1 (2026),
+\href{https://doi.org/10.5281/zenodo.25642426}{Zenodo 25642426}.
+\bibitem{first}
+L. L\'opez Sanz (project direction) and OpenAI Codex (mathematics and software),
+\href{https://github.com/llopez-s/erdos-644-adaptive/blob/3ffb58075325ae919ee5c1102c97f339e6ea609f/paper.pdf}
+{A \(31/37\) bound for uniform families with property \((7,2)\)},
+first note, 27 December 2026.
+\bibitem{osorio}
+Osorio Oviedo, \href{https://github.com/osvo/erdos-644-three-blocks/tree/main/offsets}
+{Three-block method with offsets}, research repository (2026).
+\bibitem{second}
+L. L\'opez Sanz (project direction) and OpenAI Codex (mathematics and software),
+\href{https://github.com/llopez-s/erdos-644-adaptive/blob/11b9d9bf23e64bbebeab39dfaa6fd3a4f1b35730/supplement/paper.pdf}
+{A \(346/413\) bound for uniform families with property \((7,2)\)},
+second note, 27 December 2026.
+\end{thebibliography}

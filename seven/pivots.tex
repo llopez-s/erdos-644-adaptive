@@ -1,0 +1,271 @@
+\section{Choosing the triple and restricting intersections}\label{minimum}
+The minimum-middle argument below follows \cite{moreno,lopez,kc,first}.
+We include details because the exact bounds affect both gaps.
+
+\begin{lemma}\label{middle}
+If the largest double of a good triple is at most \(U^+=\ceil{UN_*}/N_*\),
+the second largest is above \(Q/2\).
+\end{lemma}
+\begin{proof}
+Suppose \(p\ge q\ge r\), \(p\le U^+,\ q\le Q/2\).
+We have \(U^+\le Q\) by direct inspection for \(k=2,3,4\)
+and from \(U^+<U+80/k\) for \(k\ge5\).
+Hence \(\sigma<\max(T,2p+f)\) by \eqref{S}.
+Use \eqref{F}. For \(p\le f\) query all three doubles.
+Any two product loads sum to at most \(2p+K\le2T\).
+If a load exceeds \(T\), with double \(p'\) and opposite trace \(a'\),
+the second left side of \eqref{Ds} is at most
+\(2p'+\sigma+a'+K\le3p'+2K<4T\).
+
+For \(p>f\) query \(P_2,P_3\) and continue first in \(P_1\), then
+in \(Q_2\) up to \(\ceil{TN_*}\) points. This fits since \(q+r\le Q\)
+and \(\sigma+\abs{Q_2}=K+q\). Thus
+\[
+ h\le\pos{\sigma-T},\qquad h+q+b\le T,\qquad h+r+d\le T .
+\]
+For \(\sigma\ge T\) the last two loads are at most \(f+2q,f+2r\).
+Otherwise \(h=0,\ b\le f+q,\ r+d\le K-p\).
+Put \(T_0=M_*/N_*=T+\alpha\). For the rest of this lemma only,
+use the exact integer capacity \(T_0 N_*\) rather than a fractional
+capacity \(TN_*\). Each split below allocates a single copy among
+available blocks with integral residual capacities. We have
+\(p\le U+\alpha\) since \(\alpha\ge1/N_*\).
+If \(p+a\le T_0\), use separate products for \(h=0\).
+For \(h>0\), row I works since the total is at most
+\[
+ 3K-\sigma+2h\le106+\sigma<106+\max(T,2p+f)\le3T_0 .
+\]
+
+Write \(\ell=p+a-T_0>0\) in the remaining case.
+Using \(h+b+d\le K-a,\ a\le K-q-r\) and \(3p\le2Q+3\alpha\) gives
+\[
+ \sigma+h+b+d+2\ell\le3p+2K-2T_0\le2T_0,\qquad
+ K+2p+h+b+d+\ell\le2K+3p-T_0\le3T_0 .
+\]
+Start blocks \(H\cup P_2\cup B'\), \(H\cup P_3\cup C'\), \(P_1\).
+Give the same mass \(\ell\) of \(A'\) to both of the first
+two blocks and the rest to the third. If both augmented loads fit,
+split \(P_1\setminus H\) between the first two and \(Q_1\setminus A'\)
+freely. The two inequalities are the joint and total capacity tests.
+
+Otherwise relabel the first two sides so \(h+q+b+\ell>T_0\).
+Then \(d<p+q-Q-2\alpha\). Use \(H\cup P_2\cup B'\), \(P_1\cup P_3\cup C'\),
+\(P_1\). Split \(A'\) between the last two, then place \(Q_1\setminus A'\)
+freely. Indeed
+\begin{align*}
+ p+r+d&<p+\sigma-Q-2\alpha<\max(p+f,3p-P)-2\alpha\le T_0,\\
+ 2p+r+d+a&\le K+2p-q+d<3p+2f-2\alpha\le2T_0 .
+\end{align*}
+The total is \(K+2p+h+b+d\le3T_0\).
+Both constructions cover \eqref{F}, contradicting \(P_7\).
+\end{proof}
+
+\begin{lemma}\label{min}
+Good triples with largest double at most \(U\) exist. Among these,
+writing \(x\ge y\ge z\) for the doubles, minimize \((y,x,z)\)
+lexicographically. Then
+\[
+ y>Q/2,\qquad 2x+y\le93,\qquad z<x+y-P.
+\]
+Every pairwise intersection of size \(s\) satisfies
+\[
+ (s\le26\ \text{or}\ s\ge y)\qquad\text{and}\qquad
+ (s\le M:=93-2y\ \text{or}\ s>U^+).
+ \tag{G}\label{gap}
+\]
+\end{lemma}
+\begin{proof}
+Query \(\ceil{TN_*}\) points of one edge, then the intersection
+of that edge with the reply, obtaining a good triple.
+Temporarily minimize the decreasing profile \((p,q,r)\) over all
+good triples. First \(2p+q\le93\). Otherwise select
+\(k-pN_*+1\) points of each of the two edges meeting in size \(q\),
+including the intersection. This is possible since \(p+q\le K\).
+The cost is \((2K-2p-q)N_*+2<TN_*+2\), hence at most \(M_*\).
+Both new intersections are less than \(p\), improving the profile,
+even if \(q=p\). Likewise for any pair meeting in size \(s<p\)
+we have \(2p+s\le93\). If the specified selection cannot contain
+the intersection, querying just the intersection suffices as \(p\le46.5\).
+
+Suppose \(p>U\), and put \(m=93-2p\).
+Then \(q,r\le m\) and \(p-q>15\).
+If \(p\ge P+q\), then \(m\le11\) and \(p+2m\le63\).
+Query all doubles and complete to \(\ceil{TN_*}\) in \(Q_1\).
+Here \(a\le p+f,\ h=0\) and \(b,d\le K-p<p\) are pair
+intersections, hence at most \(m\). The two small products fit.
+If \(p+a>T\), the left sides in \eqref{Ds} are at most
+\[
+  2p+f+2m\le2T,\qquad
+  5p+2f+2m+2\min(m,p-P)\le264<4T
+\]
+respectively. The second maximum occurs at \(p=2T/3\).
+
+If \(p<P+q\), take \(P_2,P_3,Q_3\), complete to \(\ceil{TN_*}\)
+inside \(Q_1\), and add one point of \(P_1\).
+The initial size \(K-p+r\) is below \(T\) and the available size
+\(2K-p-q\) is at least \(K\). Now \(d=0,\ h<p\), and
+\(p\le a\le93-p-q\), using minimality on the good triple with
+doubles \(q,a,h\). Start blocks \(H\cup P_2\cup B', P_1,P_1\).
+Split \(A'\) between the last two and \(P_3\) and \(Q_1\setminus A'\)
+freely. We have \(h+q+b\le K-p+q<T\), \(2p+a\le93+p-q<2T\).
+For the total \(K+2p+h+b\), use \(h+b\le K-p\) when \(p<P\),
+and \(h+b\le m\) otherwise, as it is then a pair intersection below
+\(p\). This contradicts \eqref{F} in all cases.
+
+We may now minimize \((y,x,z)\) as stated. Lemma~\ref{middle} gives
+\(Q/2<y\le U\). For any pair meeting in size \(s\le U^+\), query the
+intersection and \(\ceil{(T-s)N_*/2}\) points of each exclusive part.
+The two new sizes are at most \((93-s)/2\).
+For \(26<s\le y\) this is below \(U\). If both new sizes exceed \(s\),
+both are large by Lemma~\ref{middle}. Three large sizes are impossible
+since their sum is at most \(93\). Hence the new sizes sum to more than
+\(P+s>93-s\), another contradiction. The new middle is at most \(s\),
+forcing \(s=y\). For \(s=y\) this also gives \(2x+y\le93\),
+since otherwise both new sizes would be below \(x\).
+Now the original sum is at most \(93\), so \(z<x+y-P\).
+Finally, for \(M<s\le U^+\) the same pair query gives two sizes
+below \(y\), hence at most \(26\) by the first gap already proved.
+Since \(M\ge31\), this contradicts Lemma~\ref{middle}.
+\end{proof}
+
+\begin{lemma}[Lower gap from the upper gap]\label{band}
+Put \(S_0=26-\pos{U-M}\). Every pairwise intersection has size
+at most \(S_0\) or at least \(y\).
+\end{lemma}
+\begin{proof}
+By \eqref{gap} it suffices to handle \(M<U\) and \(p=\abs{BE}\)
+with \(S_0<p\le26\). Put \(n=K-p,\ V=93-p-U\).
+We have \(S_0\ge93-2U\) because \(M\ge93/3\).
+Thus \(0<V\le U\), and \(M+V\le T\).
+
+Query \(BE\) and all but at most \(U,V\) of the exclusive parts of
+\(B,E\), respectively. The cost before rounding the two cuts up is \(T\).
+A reply \(R\) gives a good triple with
+\(b=\abs{BR}\le M,\ d=\abs{ER}\le V\), by the upper gap.
+Both \(b,d\) are at least \(y\) by minimality since \(p<y\).
+Repeat with the same caps, now cutting points of \(R\) first
+in each exclusive part, to obtain \(W\). Again
+\(\abs{BW}\le M,\ \abs{EW}\le V\).
+The overlaps \(u=\abs{BRW},v=\abs{ERW}\) satisfy
+\[
+ u\le b+U-n,\qquad v\le d+V-n,\qquad u+v\le b+d+p-T .
+\]
+Both individual right sides are nonnegative since \(b,d\ge y\),
+\(V\le U\) and \(y+f>U\). Write \(o=\abs{RW\setminus(B\cup E)}\le K-b-d\).
+
+For \(B,E,R,W\) start three blocks
+\[
+ BE\cup RW,\qquad BR\cup EW,\qquad ER\cup BW .
+\]
+The first load is at most \(2p+f\le65\), the others at most \(M+V\).
+Add all still unassigned points of \(B\cup E\) freely.
+A transversal pair using \(BE\) is covered in the first block.
+Other pairs use one point on each exclusive side. They either hit
+the two replies on opposite sides, or a single point hits both replies
+and belongs to all three blocks. The total load satisfies
+\[
+ 2K-p+2u+2v+o\le3K+p+b+d-2T\le3T
+\]
+since \(p+b+d\le93\). This contradicts \(P_7\).
+\end{proof}
+
+\section{Two tests for a shared pair of edges}\label{pivots}
+
+Fix \(B,E,A,W\) with both \(A,W\) missing \(X=BE\).
+Put \(L=BA,\ R=EA,\ B_0=B\setminus(X\cup L),\
+E_0=E\setminus(X\cup R)\) and \(O=AW\setminus(B\cup E)\).
+In this section put
+\[
+ p=\abs X,\quad m=\abs L,\quad n=\abs R,\quad \nu=\abs{RW},\quad
+ \delta=\abs O .
+\]
+The three-block tests of \cite{lopez,kc} motivate the following version.
+We use both tests for \(p\le U\). Both are monotone in
+\(m,n,\nu,\delta\) for the same \(p\). In fact one may bound
+\(\delta\) and \(\nu+\delta\) separately, as is clear from the lists.
+
+\begin{proposition}[Static test]\label{static}
+The following six inequalities cannot all hold.
+\begin{align*}
+ m+\delta+\nu&\le T, & n+\delta+\nu&\le Q,\\
+ 2m+\delta&\le Q, & m+n+2\delta&\le p+P,\\
+ 2(n+\delta)&\le2p+28, & \nu+2m+n+3\delta&\le2Q .
+\end{align*}
+\end{proposition}
+\begin{proof}
+Use these options, leaving all other points unassigned.
+\[
+ \begin{array}{c|ccccccc}
+ & X & L & RW & R\setminus W & B_0 & E_0 & O \\ \hline
+ &1/23 &12 &13 &13/23 &12/3 &1/2 &12/13
+ \end{array}
+\]
+They cover \(X\times AW\), \(L\times E\), \(R\times B\).
+These include every required pair.
+
+For completeness, a fractional fit exists if for each nonnegative
+price vector \(w=(w_1,w_2,w_3)\) the sum of region sizes times their
+cheapest mask prices is at most \(T\sum w_i\). Indeed, add the nonnegative
+orthant to the compact convex set of attainable loads. Strict separation
+of \((T,T,T)\) from this closed convex set would give a nonnegative
+vector violating the test. The price function is linear on each cone of
+fixed order of all subset sums. In the sector \(a\le b\le c\) of ordered
+coordinates the only additional comparison is \(c\) with \(a+b\).
+The resulting rays, up to permutation, are \(001,011,111,112\).
+The table gives the excess over the price of capacity on every ray.
+\[
+\begin{array}{cl@{\qquad}cl}
+\toprule
+001& n-T&010&m-T\\
+100&m+\nu+\delta-T &011&n-p+\delta-Q\\
+101&n+\nu+\delta-Q &110&2m+\delta-Q\\
+111&m+n+2\delta-p-P &112&2n+2\delta-2p-28\\
+121&2m+n+2\delta-p-2Q &211&2m+n+\nu+3\delta-2Q\\
+\bottomrule
+\end{array}
+\]
+All are nonpositive. Lemma~\ref{round} finishes the proof.
+\end{proof}
+
+\begin{proposition}[Adaptive test]\label{adapt}
+Suppose \(p\le U\). Put \(D_*=U-f\) and \(e_*=\max(K-p-D_*,f+m)+\delta\).
+The following conditions cannot hold together.
+\begin{align*}
+ m&\le K-U,  &\nu+\delta&\le D_*, & n+M&\le T,\\
+ m+e_*+\delta&\le T, & n+U+m+e_*+\delta&\le2T,
+ &n+K-p+e_*+\delta&\le2T .
+\end{align*}
+\end{proposition}
+\begin{proof}
+Take \(\ceil{(K-U)N_*}\) points in \(B\), taking \(L\) first,
+then as much of \(X\) as possible, then points of \(B_0\).
+Also take \(\ceil{D_*N_*}\) points outside \(B\) including \(RW\) and
+\(O\), filling the rest in \(E\setminus B\) as needed. This is possible since \(K-p\ge K-U>D_*\).
+A reply \(H\) misses \(L\) and \(AW\).
+Then \(\abs{BH}\le U\), so \(\abs{BH}\le M\) by \eqref{gap}.
+Also \(\abs{EH}\le e_*\). Indeed at least
+\(\min(p,K-U-m)\) of \(X\) and \(D_*-\delta\) of \(E\setminus B\)
+are excluded.
+
+For the five edges start blocks
+\[
+ (BH)\cup R,\qquad L\cup(EH)\cup O.
+\]
+Distribute \(B_0\setminus H\) freely. A pair using \(X\) must use
+\(XH\) and a point of \(AW\), covered in one of the two blocks.
+A pair using \(L\) and \(E\) needs its \(E\)-point in \(H\).
+For a pair in \(R\times B\), if the \(B\)-point is not in \(H\) then
+the \(R\)-point lies in \(RH\), contained in both blocks.
+Points of \(L\) already lie in the second block, and points of \(X\)
+were handled separately.
+The initial loads fit. The key total-load estimate is
+\[
+ \abs{BH}+\abs{B_0\setminus H}=\abs{B_0}+\abs{XH}
+ \le \max(K-p-m,U).
+\]
+The maximum accounts for the case in which the first query runs past
+\(X\) into \(B_0\). The last two tests ensure total room in either case.
+\end{proof}
+
+Write \(\ip{Fit}(p,m,n,\nu,\delta)\) if either list of conditions holds.
+Thus \(\ip{Fit}\) is impossible for the stated four edges.

@@ -2,22 +2,37 @@
 
 **Partial result on [Erdős Problem 644](https://www.erdosproblems.com/644) · 27 December 2026**
 
-[Main result (PDF)](supplement/paper.pdf) · [Verification guide](supplement/README.md) · [Lean proof of the numerical step](lean/README.md) · [Eight local edges](eight/paper.pdf) · [Eight prescribed edges](obstruction/paper.pdf) · [First paper](paper.pdf) · [Research notes](RESEARCH.md) · [Problem tracker](https://erdosproblemaday.com/problem/644)
+[Main result (PDF)](seven/paper.pdf) · [Verification guide](seven/README.md) · [Numerical statement in Lean](seven/Statement.lean) · [Eight local edges](eight/paper.pdf) · [Eight prescribed edges](obstruction/paper.pdf) · [First paper](paper.pdf) · [Research notes](RESEARCH.md) · [Problem tracker](https://erdosproblemaday.com/problem/644)
 
-Suppose every subfamily of at most seven edges in a $k$-uniform hypergraph has a transversal of at most two points. For every integer $k \ge 1$ the second note gives
+Suppose every subfamily of at most seven edges in a $k$-uniform hypergraph has a transversal of at most two points. For every integer $k \ge 1$ the third note gives
 
 $$
-\tau \le \left\lceil\frac{346k}{413}\right\rceil+1.
+\tau \le \left\lceil\frac{67k}{80}\right\rceil+1.
 $$
 
 The result also applies to infinite families. If the hypothesis is tested only on seven distinct edges, use the maximum of this bound and 6 for families with fewer than seven edges.
 
-The complete family gives a lower leading coefficient of $3/4$. The new upper coefficient is $346/413 = 0.837772\ldots$. The conjectured asymptotic and the existence of a limit for every fixed sample size remain open here.
+The complete family gives a lower leading coefficient of $3/4$. The new upper coefficient is $67/80 = 0.8375$. The conjectured asymptotic and the existence of a limit for every fixed sample size remain open here.
 
 | Note | Upper bound | Main ingredients |
 | --- | --- | --- |
+| [Third](seven/paper.pdf) | $\lceil 67k/80\rceil+1$ | Cutting three intersections while covering a prescribed trace of an earlier reply |
 | [Second](supplement/paper.pdf) | $\lceil 346k/413\rceil+1$ | Two gaps in the intersection sizes and a simultaneous restriction on three contacts |
 | [First](paper.pdf) | $\lceil 31k/37\rceil+1$ | Coordinated choices of disjoint and nested traces and a pair of static and adaptive tests |
+
+## Check the main result
+
+The [third paper](seven/paper.pdf) is self-contained. In the directory [seven](seven/), run the following with Python 3.12 and its standard library.
+
+~~~
+python -IB -S independent_check.py --compare
+python -B -S verify.py
+python -B -S -m unittest -v test_verify test_independent_check
+python -B -S masks.py
+python -IB -S rounding.py
+~~~
+
+Both implementations check the same proof with 1,158 integer combinations and 469 propagation steps. The first independently derives the 480 rows and 360 initial clauses. The [verification guide](seven/README.md) explains how to check the arithmetic contradiction in Lean 4 over the 34 geometric coordinates. The argument from the family to these coordinates is in the paper.
 
 ## Eight local edges
 
@@ -39,7 +54,7 @@ $$
 
 The result applies to all families containing those eight edges, even if other edges use new points. A separate weighted inequality allows perturbations of the intersection sizes. [Obstruction.lean](obstruction/Obstruction.lean) proves this restricted bound starting with the family and its eight edges. See the [verification guide](obstruction/README.md).
 
-## Start with the second note
+## Earlier bound of 346/413
 
 The [second paper](supplement/paper.pdf) is self-contained. Run the following in a terminal from the repository root with Python 3.12. These commands use only the standard library.
 
@@ -53,7 +68,7 @@ cd ..
 
 The checker should report 91 real variables, 604 arithmetic atoms, 544 input clauses, 841 integer combinations and 336 propagation steps. See the [second note's guide](supplement/README.md) for additional checks, including a separate encoding and a limiting example for the inequalities. The combinatorial reduction and its translation require mathematical review.
 
-## Formal verification of the numerical step
+### Formal verification for the second paper
 
 [Statement.lean](lean/Statement.lean) lists the necessary inequalities directly in the 34 geometric coordinates. The [Lean proof](lean/Infeasible.lean) shows that no real values satisfy them. The [reproduction guide](lean/README.md) includes an independent symbolic translation check. The argument from a hypothetical hypergraph to those inequalities is in the second paper.
 
@@ -100,6 +115,6 @@ The recorded environment was CPython 3.12.4 on Windows, Z3 5.5.0.0 and python-sa
 
 ## Context and disclosure
 
-The paper builds on [Fon-Der-Flaass, Kostochka and Woodall](https://doi.org/10.1016/S0012-365X(99)00114-4) and recent work by [Xiang](https://github.com/xccElephant/erdos-644-transversal-bounds), [Crick](https://github.com/Keven-Crick/erdos-644-property-7-2-upper-bound), [Moreno Ruiz](https://github.com/f3rnandomoreno/erdos-644-transversal-bounds) and [Lopez](https://github.com/Javilop/erdos-644-local-transversals). [Crick, version 1.0.1](https://github.com/Keven-Crick/erdos-644-r7-499-595-upper-bound) reports $499/595$. Relative to that claim the first note decreases the coefficient by $18/22015$ and the second by $31/35105$. [Osorio Oviedo](https://github.com/osvo/erdos-644-three-blocks/tree/main/offsets) reports $57/68$, exceeding $346/413$ by $13/28084$. The argument here is self-contained with respect to those upper bounds. The comparison does not certify priority.
+The paper builds on [Fon-Der-Flaass, Kostochka and Woodall](https://doi.org/10.1016/S0012-365X(99)00114-4) and recent work by [Xiang](https://github.com/xccElephant/erdos-644-transversal-bounds), [Crick](https://github.com/Keven-Crick/erdos-644-property-7-2-upper-bound), [Moreno Ruiz](https://github.com/f3rnandomoreno/erdos-644-transversal-bounds) and [Lopez](https://github.com/Javilop/erdos-644-local-transversals). [Crick, version 1.0.1](https://github.com/Keven-Crick/erdos-644-r7-499-595-upper-bound) reports $499/595$. Relative to that claim the first note decreases the coefficient by $18/22015$ and the second by $31/35105$. [Osorio Oviedo](https://github.com/osvo/erdos-644-three-blocks/tree/main/offsets) reports $57/68$, exceeding $346/413$ by $13/28084$. The third paper improves on $57/68$ by $1/1360$ and on $346/413$ by $9/33040$. Crick flags a gap in the reported $499/595$ derivation in his [companion repository](https://github.com/Keven-Crick/erdos-644-two-beyond-three-quarters). The proofs here use full avoidance of the specified traces and assume none of those upper bounds. The comparison does not certify priority.
 
-Lidia López Sanz initiated and directed the project. OpenAI Codex (GPT-6) developed the mathematical argument, manuscript, experiments and code. A separate GPT-6 context attempted to refute the argument, independently checked the numerical system and certificate, and contributed the redundancy observation at the end of Section 7 of the first paper. A further context reviewed the second paper and supplied additional checks and the all-size allocation in Lemma 13. The companion paper was reviewed in another GPT-6 context, which also supplied the equality example in the weighted lemma. No independent human review is claimed.
+Lidia López Sanz initiated and directed the project. OpenAI Codex (GPT-6) developed the mathematical argument, manuscript, experiments and code. A separate GPT-6 context attempted to refute the argument, independently checked the numerical system and certificate, and contributed the redundancy observation at the end of Section 7 of the first paper. A further context reviewed the second paper and supplied additional checks and the all-size allocation in Lemma 13. Reviewers of the third paper independently reconstructed the inequality system and audited its formal translation. The companion paper was reviewed in another GPT-6 context, which also supplied the equality example in the weighted lemma. No independent human review is claimed.
