@@ -1,0 +1,250 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=25mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,xcolor,fancyhdr,microtype}
+\usepackage[unicode,colorlinks,hypertexnames=false]{hyperref}
+\definecolor{ink}{HTML}{143B55}
+\definecolor{sea}{HTML}{0B665D}
+\hypersetup{linkcolor=ink,urlcolor=sea,citecolor=sea,
+ pdftitle={A 5/6 bound for uniform families with property (7,2)},
+ pdfauthor={OpenAI Codex (GPT-6), project directed by Lidia López Sanz}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\textsc{Transversals in uniform families}}
+\fancyhead[R]{\small\color{ink}Erd\H os problem 644}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\pos}[1]{(#1)_+}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\UU}{\mathcal U}
+\newcommand{\VV}{\mathcal V}
+\newcommand{\DD}{\mathcal D}
+\newcommand{\XX}{\mathcal X}
+\newcommand{\YY}{\mathcal Y}
+\newcommand{\ZZ}{\mathcal Z}
+\newcommand{\tagn}[1]{\textup{\textsf{#1}}}
+\newcommand{\step}[1]{\par\smallskip\noindent\textbf{#1}\enspace}
+\newcommand{\ip}[1]{\mathsf{#1}}
+\setlength{\emergencystretch}{1.2em}
+\allowdisplaybreaks[2]
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\small\color{sea}\sffamily ERD\H OS PROBLEM 644\quad / \quad SEVEN LOCAL EDGES\quad / \quad 28 DECEMBER 2026\par}
+\vspace{1em}
+{\LARGE\color{ink}\bfseries A \(5/6\) bound for uniform families\\[3pt] with property \((7,2)\)\par}
+\vspace{0.9em}
+{\normalsize Project directed by Lidia L\'opez Sanz\par}
+{\small Mathematical work and software by OpenAI Codex (GPT-6)\par}
+\end{center}
+\begin{abstract}
+Let every subfamily of at most seven edges of a \(k\)-uniform hypergraph
+admit a transversal of at most two points. We prove that the transversal
+number of the hypergraph is at most \(\ceil{5k/6}+1\).
+A query in three pairwise intersections gives two lower bounds
+on a new reply. This lets us apply an integer colour test. A second
+argument cancels a marked double against a charge for the earlier
+trace in a pair of load estimates. The numerical contradiction
+has a certificate of integer combinations and unit propagation.
+This improves the upper coefficient for Erd\H os Problem 644.
+The conjectured \(3/4\) and the general limit question remain open.
+\end{abstract}
+
+\section{Statement and strategy}
+
+A transversal meets every edge. Write \(\tau\) for the least size of such a set.
+We say a family has \(P_r\) if every subfamily of size at most \(r\) has a
+transversal of size at most two. Problem 644 \cite{bloom,efkt} asks whether
+the maximum \(f(k,7)\) of \(\tau\) under this hypothesis on \(k\)-sets is
+\((3/4+o(1))k\), and whether \(f(k,r)/k\) has a limit for every fixed \(r\ge3\).
+For the lower bound take all \(k\)-subsets of \(\ceil{7k/4}-1\) points.
+Among seven edges some point is in at least five by counting incidences,
+and the remaining two intersect. For fewer edges, allow repetitions. The transversal number is \(\ceil{7k/4}-k\).
+
+\begin{theorem}\label{main}
+For every positive integer \(k\), every \(k\)-uniform family with \(P_7\)
+satisfies
+\[
+  \tau\le \ceil{5k/6}+1 .
+\]
+Under the convention testing only seven distinct edges one can use
+\(\max\{6,\ceil{5k/6}+1\}\).
+\end{theorem}
+
+The coefficient is \(0.83333333\ldots\). The classical upper coefficient
+is \(7/8\) \cite{fkw}. Recent work includes \cite{xiang,crick}, the
+\(157/187\) estimate of Moreno Ruiz \cite{moreno}, the \(73/87\) estimate
+of Lopez \cite{lopez}, and the \(499/595\) estimate reported by
+Crick \cite{kc}. Osorio Oviedo reports \(57/68\) \cite{osorio}.
+Earlier notes gave \(31/37\), \(346/413\), \(67/80\) and
+\(61/73\) \cite{first,second,third,fourth}. Crick \cite{kc2}
+has since reported a Lean proof of \(\ceil{61k/73}+1\), saving one
+point in the fourth note. We use the two-sided trace argument,
+parity adjustment and grouped rounding from our fifth note
+\cite{fifth}, which gave \(\ceil{637k/764}+1\). Its exact numerical
+tests admit real solutions down to \(5/6\) \cite{barrier}.
+To pass this obstruction we add a new query and use actual contact
+with one double to sharpen the first colour estimate.
+The coefficient decreases by \(1/2292\) from \cite{fifth} and
+by \(1/438\) from \cite{kc2}. At \(k=438\) the upper bounds of
+\cite{kc2} and \cite{fifth} both give \(367\), and this note gives \(366\).
+
+\step{Guide to the proof.}
+Consider the graph of transversal pairs of a triple of edges with
+empty common intersection. Covering its pairs by four small blocks
+is impossible under the contrary hypothesis. Adding an edge removes pairs
+but costs a block. As in \cite{moreno,lopez,kc,first}, the choice of
+later edges may depend on earlier ones. We include all reductions,
+starting with those in \cite{third,fourth,fifth} with adjusted parameters.
+Our main new steps are Lemma~\ref{extra} on a reply to the initial
+triple and the first-colour bound in Lemma~\ref{trace}.
+Section~\ref{check} specifies the certificate.
+
+\section{Blocks, queries and triples}\label{basic}
+
+It suffices to treat a finite family. If no \(m\) points suffice, take one
+edge and for each of its points take a finite witness to the failure of
+\(m-1\) points among edges avoiding that point. Their union with the chosen
+edge works, with a single edge as base case \(m=0\). Testing seven distinct
+edges implies \(P_7\) by extension when at least seven edges exist. With
+fewer, choose one point per edge.
+
+For \(k=1\) at most two singletons occur by \(P_3\).
+Assume \(k\ge2\) and
+suppose Theorem~\ref{main} fails for \(P_7\).
+Write \(N_*=k/6\) and \(\abs S=\# S/N_*\). Put
+\[
+ K=6,\quad f=1,\quad T=5,\quad Q=4,\quad P=3,\quad
+ U=2Q/3=8/3 .
+\]
+Thus \(T=K-f,\ Q=K-2f,\ P=K-3f\). The letter \(f\) without
+arguments denotes the scaling constant throughout the proof.
+Additional identities used below are
+\[
+ \Lambda=K-4f=2,\quad K-6f=0,\quad K+f=7,\quad K+2f=8.
+\]
+A \emph{query} is a set of at most \(M_*=\ceil{TN_*}+1\) points.
+It has a disjoint edge, called a reply. We write \(AB=A\cap B\)
+for sets, \(\pos{s}=\max(s,0)\), and call a triple \emph{good}
+if its common intersection is empty.
+
+Given \(s\) edges with empty common intersection, it is impossible to cover
+their transversal pairs by \(7-s\) queries. Indeed, add a reply to each
+query. A pair hitting the original edges misses one of the replies.
+Edges may repeat. In particular a query used to obtain information costs
+one edge only in those local contradictions in which its reply is used.
+
+\step{Rounding.}
+Besides any charges already integral in point counts, two prescribed
+amounts of total cost within the budget \(T\) can be rounded up
+individually. One amount can be rounded up and accompanied by one
+extra point. A separate integer allocation for the simultaneous cuts
+is given in Section~\ref{closing}.
+For covering, a \emph{mask} such as \(13\) assigns a point to blocks
+1 and 3. A slash means the region may be split fractionally among the listed
+masks. For a required pair, every combination of its allowed masks must intersect.
+
+\begin{lemma}[Sparse rounding, cf.\ \cite{lopez}]\label{round}
+A fractional assignment with at most four blocks of load at most \(T\)
+gives an integer assignment with each block a query.
+\end{lemma}
+\begin{proof}
+Work in point counts with \(g\) nonempty regions and \(b\le4\) blocks.
+Preserve the region totals and all \(b-1\) load differences from the
+first block. If more than \(g+b-1\) weights are positive there is a nonzero
+null direction on their support. Choose its sign so no load increases,
+and move until a positive weight vanishes. This is possible by the fixed
+region totals. Repeat. Flooring now leaves at most \(b-1\le3\) points to assign,
+since \(s\) positive weights in a region lose at most \(s-1\)
+points. Write \(m=\ceil{TN_*}\). A block at floor load \(m\)
+has no fractional contribution. If there are at most two points
+left, assign them any masks with positive remainder in their regions.
+
+If three remain, decompose the fractional remainders in each region
+into unit masses, splitting weights as necessary. This works since
+each region's remaining mass is integral. Draw a mask independently
+for each remaining point from its unit mass. Only a block at floor
+load \(m-1\) could exceed \(m+1\), and this would require all three
+points. Its three inclusion probabilities sum to at most one, so
+their product is at most \(1/27\). A union bound over at most four
+blocks is strictly below one. Some choice works.
+\end{proof}
+
+A good triple has three disjoint pairwise intersections, called doubles.
+The private part opposite each double consists of the points in the remaining
+edge alone. If the sizes of the doubles are \(p_i\) and their sum is
+\(\sigma\), the corresponding private sizes are \(K-\sigma+p_i\).
+Pairs to cover are between two distinct doubles, or a double and its opposite
+private part.
+
+\begin{lemma}[Triple tests]\label{star}
+For every good triple, \(\sigma<8\). If all \(p_i\le Q\), then
+\[
+ \sigma-T < \sum_{i=1}^3\pos{2p_i-Q}.
+ \tag{S}\label{S}
+\]
+\end{lemma}
+\begin{proof}
+Give the doubles the mask options \(12/34,13/24,14/23\), respectively.
+Each private part uses the options of the next double cyclically after its
+opposite. Equal splits give load \((3K-\sigma)/2\) in each block.
+For the second test, if the inequality fails choose
+\(\pos{2p_i-Q}\le t_i\le p_i\) with sum \(\sigma-T\).
+Give double \(i\) and its opposite private part to block \(i\). Give
+\(t_i\) of this double also to both other blocks among the first three,
+and the rest also to block four. The respective loads are
+\(f+2p_i-t_i\) and \(T\). When the loads fit, Lemma~\ref{round} turns either construction
+into a cover by four queries, contrary to \(P_7\).
+\end{proof}
+
+For doubles at most \(Q\) call one \emph{large} if above \(Q/2\).
+Three large doubles have sum above \(3Q-T=7\). With exactly two large doubles
+\(a,b\), the third is smaller than \(a+b-P\). With at most one,
+the sum is less than \(\max(T,2\max_i p_i+f)\).
+
+\step{Four edges with at most one double met.}
+Name the three doubles \(P_1,P_2,P_3\) of sizes \(p,q,r\)
+and their opposite private parts \(Q_i\).
+Suppose a fourth edge misses \(P_2,P_3\) and meets \(P_1,Q_1,Q_2,Q_3\)
+in \(H,A',B',C'\), of sizes \(h,a,b,d\). We must cover
+\[
+ H\times(P_2\cup P_3\cup Q_1),\quad (P_1\setminus H)\times A',
+ \quad P_2\times B',\quad P_3\times C'.
+ \tag{F}\label{F}
+\]
+The following three assignments suffice.
+\[
+\begin{array}{c|cccccccc}
+ &H&P_2&P_3&A'&Q_1\setminus A'&B'&C'&P_1\setminus H\\ \hline
+ \mathrm{I}&123&1&2&3&1/2/3&1&2&3\\
+ \mathrm{II}&12&13&1&2&1/2&1/3&1&2\\
+ \mathrm{III}&12&13/23&1&2&1/2&3&1&2
+\end{array}
+\]
+Row I fits when \(q+h+b,r+h+d,p+a\le T\) and
+\(K+p+2h+b+d\le3T\). Row II needs \(q+r+h+d,p+a,q\le T\) and
+\[
+ K+p+h+d\le2T,\quad 2q+r+h+d+b\le2T,\quad K+p+q+h+d+b\le3T .
+\]
+For its two splittable regions fill the unshared blocks first. Row III
+needs \(r+h+d,p+a,q+b\le T\) and \(K+p+h+d\le2T\).
+
+When \(h=0\) the last three products of \eqref{F} are disjoint.
+If one has side sizes \(p<T,a\) with \(p+a>T\), and the other two
+have loads \(L_1,L_2\), it suffices that
+\[
+ p+a+\max(L_1,L_2)\le2T,\qquad 2(p+a)+L_1+L_2+p\le4T .
+ \tag{D}\label{Ds}
+\]
+Place the first side with \(T-p\) of the second in one block.
+Put the rest of the second in both other blocks with one product each.
+Split another copy of the first side between those blocks.
+
+\input{pivots}
+\input{responses}
+\input{closing}
+\end{document}

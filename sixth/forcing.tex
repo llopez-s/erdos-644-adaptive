@@ -1,0 +1,91 @@
+\subsection{Forcing two contacts with one reply}\label{forcing}
+
+The next query uses only the triple \(B,C,E\) to set the amounts, but
+uses \(W\) to choose which points to leave unqueried. We compare
+its reply with two different triples. This gives information that
+is absent from the numerical conditions in \cite{fifth}.
+
+\begin{lemma}\label{extra}
+Put
+\[
+ t_X=l-r+z-f,\qquad t_Y=2r-Q,\qquad S_*=f+l+t_Y .
+\]
+The following eight inequalities cannot all hold.
+\begin{equation}\label{spike}
+\begin{aligned}
+ t_Y&\le Y,& S_*+\epsilon&\le T,\\
+ 2(S_*-Q+r)&\le Q,&
+ 2t_Y+2K-l-r-Y-d&\le Q,\\
+ 2t_X+D-b+Y+K-l-z-V&\le Q,&
+ S_*+f+z+K-l-b&\le2Q,\\
+ S_*+T-r+K-l-d&\le2Q,&
+ 2S_*+K-b-d&\le2Q .
+\end{aligned}
+\tag{C9}
+\end{equation}
+\end{lemma}
+\begin{proof}
+Suppose they hold. Leave \(t_X\) of \(\XX\) and \(t_Y\) of \(\YY\)
+unqueried, taking all the latter from \(\YY_W\).
+Query the rest of these doubles and all of \(\ZZ\).
+Both residual amounts are nonnegative by \eqref{range} and fit
+their regions since \(z<r\) and \(t_Y\le Y\).
+Their sum is \(l+r+z-T\), so the query has size \(T\) before rounding.
+Round the two cuts up in point counts, leaving at most
+the indicated amounts. The whole double \(\ZZ\) has integral count. Denote the reply by \(H\).
+Then
+\[
+ |BH|\le D+t_X+t_Y=z+f,\qquad
+ |EH|\le K-l-z+t_X=T-r .
+\]
+
+\step{First contact.}
+We must have \(|CH|>T-l\).
+Otherwise take the triple \(B,C,E\). For each double, put all of it
+and the trace of \(H\) in its opposite private part into a separate
+block. Put each point of a double that lies in \(H\) in the two
+other blocks as well. Split all remaining private points freely.
+All required pairs are covered, since at least one endpoint belongs
+to \(H\) and every point of a double marked by \(H\) is in all three blocks.
+Before the free split, the loads are \(l+|CH|, r+|EH|, z+|BH|\).
+Each fits, using \(2z+f\le T\). With \(\sigma=l+r+z\) the total is at most
+\[
+ 3K-\sigma+2(t_X+t_Y)=3K+\sigma-2T\le3T
+\]
+since \(\sigma\le7=5T-3K\). This contradicts \(P_7\) by Lemma~\ref{round}.
+
+\step{Second contact.}
+We must also have \(|BH|>Q-r\).
+Otherwise use \(B,C,E,W,H\), starting with two blocks
+\[
+ \ZZ\cup BH,\qquad \YY\cup EH .
+\]
+Split \(E\setminus(\ZZ\cup EH)\) freely. A pair with a point of
+\(\ZZ\) needs \(BH\), since \(H\) misses \(\ZZ\). A pair with a
+point of \(\YY\) needs \(EH\) if that point is outside \(H\).
+Otherwise the point lies in both blocks and its partner in \(E\).
+Any remaining pair needs a point in \(\UU\), hence a point in
+\(BEW\), which is empty. Here \(W\) misses \(\UU\).
+The initial loads fit since \(z+|BH|\le2z+f\le T\) and \(r+|EH|\le T\).
+The total load is \(K+r+|BH|\le2T\). This is again impossible.
+
+\step{The colour test.}
+Use the ordered triple \(B,E,W\), with doubles of sizes \(d,b,l\)
+and private sizes \(K-l-b,K-l-d,K-b-d\).
+In the notation of Lemma~\ref{colour}, the trace of \(H\) in this union
+has size \(s\le K-|CH|+t_Y<S_*\), since the part of \(CH\) inside
+the union lies in \(\YY\). This gives \eqref{cs}.
+For the three left sides of \eqref{ca} use respectively
+\begin{align*}
+ 2h_1+a_2+a_3 &\le2(s-|BH|)<2(S_*-Q+r),\\
+ 2h_2+a_1+a_3 &\le2(t_Y+b-Y)+(D-b+Y)+(K-b-d),\\
+ 2h_3+a_1+a_2 &\le2t_X+(D-b+Y)+(K-l-z-V).
+\end{align*}
+Indeed \(BH\) meets \(\YY\) only in \(\YY_W\), and \(H\) misses \(\ZZ\).
+Thus the first private trace is in \(\DD\setminus W\), the second in
+\(\VV\setminus W\), and \(h_2\le t_Y+|\DD_W|\).
+The last three bounds involving \(S_*\) in \eqref{spike} give
+\eqref{cb} by discarding \(-h_i\) and using the upper bounds on
+\(|BH|,|EH|,|WH|\), with \(|WH|\le s\).
+Lemma~\ref{colour} gives the contradiction.
+\end{proof}

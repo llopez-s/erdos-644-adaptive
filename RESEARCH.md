@@ -1,16 +1,27 @@
 # Research record
 
-**28 December 2026.** This note records a partial answer to [problem 644](https://erdosproblemaday.com/problem/644), listed as open in the [community catalogue](https://github.com/teorth/erdosproblems/blob/main/data/problems.yaml). The main theorem and the complete derivation are in the [fifth note](balances/paper.pdf).
+**28 December 2026.** This note records a partial answer to [problem 644](https://erdosproblemaday.com/problem/644), listed as open in the [community catalogue](https://github.com/teorth/erdosproblems/blob/main/data/problems.yaml). The main theorem and the complete derivation are in the [sixth note](sixth/paper.pdf).
 
 ## Target
 
 Write $f(k,r)$ for the largest possible transversal number of a family of $k$-sets in which every subfamily of at most $r$ edges has a transversal of at most two points. The two questions are whether $f(k,7)=(3/4+o(1))k$ and whether $f(k,r)/k$ has a limit for every fixed $r\ge3$. The theorem here gives
 
 $$
-\lceil 7k/4\rceil-k \le f(k,7) \le \lceil 637k/764\rceil+1.
+\lceil 7k/4\rceil-k \le f(k,7) \le \lceil 5k/6\rceil+1.
 $$
 
 Only the upper bound is claimed as a contribution. The lower bound comes from the complete family. Both questions remain open in this work.
+
+## One reply with two forced intersections, 28 December 2026
+
+The [sixth note](sixth/paper.pdf) reaches the left endpoint of the [interval of feasible numerical profiles](balances/BOUNDARY.md) for the fifth note. We found two changes that work together.
+
+* Cutting the whole double $CE$ and parts of $BE$ and $BC$ leaves a reply $H$. Choose the surviving part of $BC$ inside $W$. Two separate applications of the seven-edge hypothesis force $|CH|>T-l$ and $|BH|>Q-r$ for that same $H$. The first bounds the amount of $H$ in $B\cup E\cup W$. The second bounds how much of this trace is outside $B$. The colour test yields condition (C9). For the second contact the initial five edges leave exactly two queries. Mixing the two local contradictions into one would use too many edges.
+* In the pair test at index 1, a charge for the earlier edge's trace on the first double cancels against the actual overlap $h_1$. Replacing $h_1$ by zero before using the trace loses this saving. The third cut choice uses the resulting improvement together with the upper gap for intersections.
+* The search included a separate comparison (J), two orders of the triple and five cut choices. Only the last cut with earlier edge $C$ occurs in the final derivation. The [short checker](sixth/short_check.py) uses the same [proof](sixth/certificate.txt) with just the needed 61 initial clauses. This is a dependency count for one derivation. Some arithmetic rows can occur as temporary literals without their original requirements being used.
+* Separate GPT-6 contexts reconstructed the inequalities and assignments and attacked the rounding, strict endpoints, statement in Lean and proof replay. [Verification instructions](sixth/README.md) distinguish the written reduction, exact integer certificate, numerical Lean proof and diagnostic solver tests. No human review is claimed.
+
+**Next step.** Lowering the coefficient changes the initial profile argument. In the scaling $K=k/N_*$ and $f=1$, the comparison $3Q-T\ge K+f$ used to exclude three large doubles fails for $K<6$. One would need to control those triples and also rederive the later inequalities. In the limit problem, the gap between the ordered-chain counterexamples and the largest possible transversal number still needs to be addressed.
 
 ## A two-sided trace estimate, 28 December 2026
 
@@ -23,7 +34,7 @@ The [fifth note](balances/paper.pdf) gives a self-contained derivation. A graph 
 
 **Failure of simple parameter tuning.** A solver produced two rational vectors which [certify a whole interval](balances/BOUNDARY.md) of feasible numerical profiles. Each clause has a fixed literal true at the lower endpoint and true at the upper endpoint after closing strict inequalities. This proves feasibility by interpolation up to the open endpoint, even with the auxiliaries for the minima. The profiles are not known to be realizable by families.
 
-**Next step.** In the pair test for the first colour, bound the part of the earlier trace left inside the next reply by its actual contact with the first double. This can save mass after cancellation. A second difficulty occurs when the lower endpoint of the first cut exceeds the cap needed for the intersection gap. A useful test would use another earlier edge just in this regime. For convergence the next question remains whether nearly extremal families admit a replacement by shifted families preserving their rank and transversal number up to sublinear errors.
+**Next step proposed at the fifth note.** In the pair test for the first colour, bound the part of the earlier trace left inside the next reply by its actual contact with the first double. This can save mass after cancellation. A second difficulty occurs when the lower endpoint of the first cut exceeds the cap needed for the intersection gap. A useful test would use another earlier edge just in this regime. For convergence the next question remains whether nearly extremal families admit a replacement by shifted families preserving their rank and transversal number up to sublinear errors.
 
 ## Convergence and ordered chains, 28 December 2026
 

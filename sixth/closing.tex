@@ -1,0 +1,515 @@
+\section{Closing the triple \texorpdfstring{\(B,E,W\)}{B, E, W}}\label{closing}
+
+Here \(B,E,W\) is a good triple with doubles \(l,b,d\).
+Use \eqref{gap} and Lemma~\ref{band} on \(b,d\).
+The first assertion of Lemma~\ref{star} gives
+\[
+  \epsilon=8-l-b-d>0 .
+\]
+
+\begin{lemma}[Colour test, after \cite{moreno,lopez,kc2}]\label{colour}
+Let a good triple of edges \(A_1,A_2,A_3\) have doubles \(P_i\)
+and private parts \(Q_i\), both indexed by the opposite edge for
+\(P_i\) and its own edge for \(Q_i\). Use sizes \(p_i,q_i\)
+and write \(K'=2T+\epsilon\) for the union size,
+where \(\epsilon=8-\sum p_i>0\). For another edge \(H\) write
+\(h_i=\abs{HP_i},\ a_i=\abs{HQ_i},\ s=\sum_i(h_i+a_i)\) and
+\(w_i=\abs{HA_i}=a_i+h_j+h_t\), with \(\{i,j,t\}=\{1,2,3\}\).
+Let \(\xi=1/N_*\) be the size of one point.
+The following cannot hold simultaneously for all \(i\).
+\begin{align}
+ s&\le T-\epsilon+\xi,\label{cs}\\
+ 2h_i+a_j+a_t&\le Q+2\xi,\label{ca}\\
+ s+w_i-h_i+q_i&\le2Q+4\xi.\label{cb}
+\end{align}
+\end{lemma}
+\begin{proof}
+We give an integer proof using the balance method of \cite{fourth}
+and the parity adjustment of \cite{fifth}. Put \(m_*=M_*/N_*\ge T+\xi\)
+and \(\zeta=K'-2m_*\), possibly negative. All quantities referring
+to actual sets or query capacity are multiples of \(\xi\).
+Colour \(P_i\) by \(i\) and \(Q_i\) using only the two other colours.
+Mark the points in \(H\).
+We first arrange that in every colour \(i\) the unmarked size minus
+the marked size is at least \(\zeta\).
+
+The balance for colour \(i\) can be written as
+\[
+ \beta_i=p_i-2h_i-a_j-a_t
+\]
+plus a nonnegative allocation from each of \(Q_j,Q_t\). Each \(Q_j\)
+has supply \(q_j\) to divide between its two allowed colours.
+To realize an allocation \(v\in[0,q_j]\) to colour \(i\), assign
+\(v-a_j\) unmarked size of \(Q_j\) to it when \(v\ge a_j\), or
+\(a_j-v\) marked size when \(v<a_j\), giving the rest to the other
+colour. The two signed contributions are \(v-a_j,q_j-v-a_j\).
+
+The demands are \(\pos{\zeta-\beta_i}\). By the integral flow
+criterion in point counts, a single demand must fit its two
+supplies, and any two or three demands must fit the total supply.
+These tests suffice, as unused supply is arbitrary. For a singleton use
+\(p_i+q_j+q_t=K'-K\) and \eqref{ca}, since \(Q+2\xi\le2m_*-K\).
+For a pair of positive demands use \eqref{cb} and
+\[
+ \sum q_\alpha+\beta_j+\beta_t
+   = K'-p_i-(s+w_i-h_i),\qquad K'+p_i=2K+q_i .
+\]
+Indeed \(2Q+4\xi\le4m_*-2K\).
+For three positive demands use \(K'-2s\ge3\zeta\) from \eqref{cs}.
+
+Now give each unmarked point to its own block, and each marked
+point to both other blocks. We can mark further points to reduce
+each balance to either \(\zeta\) or \(\zeta+\xi\), moving down by
+\(2\xi\) at each step. This works even if \(\zeta<0\), since a
+fully marked colour has balance at most \(-p_i\le\zeta\)
+by \(K'+p_i=2K+q_i\) and \(M_*\le k\).
+Use the masks for these final marks. The number of colours finishing
+at \(\zeta+\xi\) is even, since the total balance in points has
+the same parity as \(K'/\xi\), hence as \(3\zeta/\xi\).
+If this number is \(2j\) with \(j=0\) or \(1\), the total marked
+size is \((K'-3\zeta)/2-j\xi=m_*-\zeta-j\xi\).
+Adding each colour's balance gives its block load, at most \(m_*\).
+Every pair hitting the triple has different colours, and any such
+pair hitting \(H\) has at least one mark. Its two masks therefore
+meet. This gives a forbidden cover by three queries.
+\end{proof}
+
+\input{forcing}
+
+\subsection{Cutting the trace of either of two edges}\label{cut}
+
+We use the triple \(B,E,W\) in two orders. The earlier edge \(D'\)
+will be either \(R\) or \(C\) from the comparison. Its intersection
+with the first edge will be small. After excluding that intersection
+we can force the next reply to spend size outside the triple. Its
+contact with \(D'\) will also control the last inequality in the
+colour test.
+
+Write the ordered triple as \(A_1,A_2,A_3\) and use the notation of
+Lemma~\ref{colour}. Put \(i_\nu=\abs{P_\nu D'}\),
+\(j_\nu=\abs{Q_\nu D'}\) for the traces of the earlier edge.
+The two inputs are
+\[
+\begin{array}{c|c|c|c|c}
+ (A_1,A_2,A_3)&D'&(p_1,p_2,p_3)&(i_1,i_2,i_3)&(j_1,j_2,j_3)\\\hline
+ (B,E,W)&R&(d,b,l)&(J,0,h)&(0,a+g_0-J,L)\\
+ (E,B,W)&C&(b,d,l)&(Y,Z,0)&(z-Z,r-Y,0).
+\end{array}
+\]
+The second line uses \(W\cap\UU=\varnothing\).
+In particular \(s_0:=\abs{A_1D'}=i_2+i_3+j_1\) is \(h\) or \(z\),
+each less than \(y\) and at most \(Q/2\).
+
+
+\begin{lemma}[One query controlling both remaining colours]\label{trace}
+In either input choose cuts \(\alpha_1=t,\alpha_2=v,\alpha_3=w\)
+in the doubles, and \(c_i\) in the private parts. Write \(m=\sum c_i\),
+\(\Delta_i=m-c_i\). Suppose
+\begin{gather}
+ 0\le \alpha_i\le p_i,\quad 0\le c_i\le j_i,\quad
+ c_1=j_1,\quad \sum \alpha_i+m=T,\quad
+ v\ge i_2,\quad w\ge i_3,\quad t+\Delta_1\le U-f,\label{allowed}\\
+ 2\alpha_i+\Delta_i\ge p_i+\epsilon\quad(1\le i\le3).
+ \label{weighted}
+\end{gather}
+Assume also that at least one of \(c_2N_*,c_3N_*\) is integral. Define
+\[
+ \theta=\max(y,P+s_0-y),\quad
+ \delta_*=y-f-\epsilon-j_2-j_3+\Delta_1+\min(0,t-i_1).
+\]
+For the direct endpoints put
+\[
+ D_i=\max\{Q/2-\epsilon-\Delta_i/2,F_i\},\qquad
+ F_1=P+y-p_1-\epsilon-j_2-j_3,\quad F_i=Q-p_i-\Delta_i\ (i=2,3).
+\]
+If \(\delta_*\ge0\), it is impossible that for each \(i\) at least
+one of the following tests holds. In the last test \(i\in\{2,3\}\)
+and \(j\) denotes the other index in that set.
+\begin{align}
+ \alpha_i&\le D_i,
+ \label{safe}\\
+ \alpha_i+\Delta_i&\le U-f\quad\text{and}\quad
+ \min(M,U)\le Q+y-p_1-\epsilon-j_2-j_3+\Delta_1\quad(i=1),\label{safeM}\\
+ e_i&:=\alpha_i+\Delta_i+p_i-Q\le U-y+\delta_*
+ \quad\text{and}\quad
+ \alpha_i-\alpha_j\le\theta-2f-c_j+\delta_* .
+ \label{safePair}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+Suppose this choice exists. In every region take the points
+of \(D'\) first. Use the resulting reply \(H\) in Lemma~\ref{colour}.
+Only \(A_1,A_2,A_3,H\) enter that four-edge contradiction.
+
+\step{Integer implementation.}
+Write \(n=N_*\). Work first in point counts. We adapt the grouped
+rounding in \cite{kc2}, keeping only the first colour eligible for
+the gap test \eqref{safeM}. Take
+\[
+ t'=\ceil{tn},\qquad w'=\ceil{wn},\qquad
+ c_i'=\lfloor c_i n\rfloor,\qquad
+ v'=\min\{\ceil{vn},M_*-t'-w'-\textstyle\sum c_i'\}.
+\]
+Let \(A=t'-tn,\ B=w'-wn,\ \lambda=\sum(c_i n-c_i')\).
+All three are in \([0,1)\) since at most one private count is
+fractional. As \(M_*\ge Tn+1\),
+\[
+ v'-vn\ge\min(0,1-A-B+\lambda).
+\]
+In particular \(v'+w'\ge(v+w)n\) and
+\(\ell=\pos{vn-v'}\le1-\lambda\), with \(\ell<1\).
+Thus \(v'\) is at least \(\lfloor vn\rfloor\) and covers
+the integral trace \(i_2 n\). Every chosen count fits its region.
+The query includes all of \(A_1D'\) and at least \(\min(t,i_1)n\)
+points of \(P_1D'\).
+
+\step{Total and single-colour tests.}
+Use bars for the scaled actual cuts, obtained by dividing the
+primed counts by \(n\). From \(w_i\le K-\bar\alpha_j-\bar\alpha_{k'}-\bar c_i\)
+for distinct \(i,j,k'\), we get
+\begin{equation}
+ w_1\le f+t+\Delta_1\le U,\qquad
+ w_i\le f+\alpha_i+\Delta_i+\xi\quad(i=2,3).
+ \label{caps}
+\end{equation}
+The first uses \(c_1'=j_1 n\) and the rounded pair sum, the others
+use \(\ell+\lambda\le1\).
+Now \(A_1,D',H\) is good. Since \(s_0<y\), we have
+\(u_*=|D'H|\ge y\) by minimality of \(y\).
+In the union of the three anchors the trace of \(D'\) available to
+\(H\) has size at most
+\[
+ i_1+j_2+j_3-\Delta_1-\min(t,i_1)+\xi
+ = y-f-\epsilon-\delta_*+\xi .
+\]
+Consequently
+\begin{equation}
+ s\le T-\epsilon+y-u_*-\delta_*+\xi\le T-\epsilon+\xi ,
+ \label{tracecost}
+\end{equation}
+giving \eqref{cs}. For \eqref{ca} we have
+\[
+ 2h_i+a_j+a_{k'}\le
+ 2(p_i-\bar\alpha_i)+q_j+q_{k'}-\bar c_j-\bar c_{k'}
+ \le Q+2\xi .
+\]
+Here \(q_j+q_{k'}=Q+\epsilon-p_i\), and \eqref{weighted} loses at
+most \((2\ell+\lambda)\xi\le2\xi\).
+
+\step{Pair conditions.}
+The left side of \eqref{cb} can be written
+\[
+ 2w_i+a_j+a_{k'}+q_i\le 2w_i+\Lambda+2\epsilon-\Delta_i+\xi .
+\]
+Together with \eqref{caps} this suffices when
+\(2\alpha_i+\Delta_i\le Q-2\epsilon\), even with \(3\xi\)
+added to the ideal upper bound \(2Q\).
+For \(i=2,3\) the alternative \(\alpha_i+\Delta_i\le Q-p_i\)
+suffices by \eqref{tracecost}, \eqref{caps}, \(h_i\ge0\) and
+\(q_i=p_i-2f+\epsilon\) directly in \eqref{cb}.
+
+\step{Cancelling the first double.}
+For index 1 we can use the actual value of \(h_1\).
+Inside the union, the part of \(D'H\) in \(P_1\) has size at most
+\(h_1\). Every other point of that trace lies in \(Q_2,Q_3\).
+Thus
+\[
+ s-h_1\le K-u_*+j_2+j_3-\Delta_1+\xi .
+\]
+In particular, \eqref{cb} holds at index 1 if
+\[
+ w_1\le Q+y-p_1-\epsilon-j_2-j_3+\Delta_1 ,
+\]
+using \(u_*\ge y\) and \(q_1=p_1-2f+\epsilon\).
+By \eqref{caps} this follows from \(t\le F_1\).
+It also follows from \eqref{safeM}, because \(w_1\le U\) implies
+\(w_1\le M\) by \eqref{gap}. These arguments prove \eqref{cb}
+for all the direct and gap tests.
+
+Suppose that \eqref{safePair} holds but \eqref{cb} fails at index \(i\).
+Then
+\[
+ 2Q+4\xi<T-\epsilon+y-u_*-\delta_*+\xi+w_i-h_i+q_i .
+\]
+Using \eqref{caps} gives \(u_*+h_i<y+e_i-\delta_*-2\xi\le U\).
+Thus \(w_1\ge y\) by minimality for \(A_1,D',H\).
+Since \(s_0\le Q/2\), applying \eqref{S} to the same triple gives
+\(w_1+u_*\ge y+\theta\).
+But
+\begin{align*}
+ w_i+w_1-h_i
+ &\le2K-p_i-(\bar t+2\bar\alpha_j+\bar c_1+\bar c_i)\\
+ &\le2K-p_i-(t+2\alpha_j+c_1+c_i)+2\xi .
+\end{align*}
+Indeed \(w_i\le K-\bar t-\bar\alpha_j-\bar c_i\) and
+\(w_1-h_i\le K-p_i-\bar\alpha_j-\bar c_1\).
+The second line again uses \(2\ell+\lambda\le2\).
+Adding \(w_1\) to the failed load bound and using this inequality,
+\(q_i=p_i-2f+\epsilon\) and \(t+v+w+m=T\) gives
+\[
+ u_*+w_1<y-\delta_*+\alpha_i-\alpha_j+2f+c_j-\xi\le y+\theta .
+\]
+This contradiction proves all the pair conditions and completes
+the application of Lemma~\ref{colour}.
+\end{proof}
+
+\subsection{The explicit cut choices}\label{choices}
+
+Here are the formulas used to invoke Lemma~\ref{trace}. Every choice
+that passes all of its tests is forbidden. We state them explicitly
+to make the passage to real linear arithmetic reproducible. In all
+choices set
+\[
+ \gamma=i_1+j_2+j_3+\epsilon-y+f,\quad
+ \eta=\pos{\gamma-i_1},\quad c_1=j_1,\quad C_*=U-f .
+\]
+For the first two choices take \(c_3=\min(\eta,j_3)\),
+\(c_2=\eta-c_3\) and require \(c_2\le j_2\).
+At most one of these two private counts is nonintegral.
+We have \(\Delta_1=\eta\). Put \(B_*=T-m\) and
+\begin{align*}
+ t_0&=\max\{\gamma-\eta,(p_1+\epsilon-\eta)/2\},\\
+ v_0&=\max\{i_2,(p_2+\epsilon-\Delta_2)/2\},\qquad
+ w_0=\max\{i_3,(p_3+\epsilon-\Delta_3)/2\}.
+\end{align*}
+These lower endpoints imply the weighted tests, the two lower
+requirements on \(v,w\), and \(\delta_*\ge0\).
+Indeed, if \(\eta=0\) the second entry in \(t_0\) is positive.
+If \(\eta>0\) then \(\gamma-\eta=i_1\ge0\). Thus \(t_0\ge0\),
+and \(\gamma-\eta\le i_1\) in both cases. With
+\(\rho=y-f-\epsilon-j_2-j_3+\eta\) we have
+\(\delta_*=\min(\rho,t-\gamma+\eta)\).
+
+\step{First choice, with only the last colour left to test.}
+Put \(t_{\max}=\min(p_1,C_*-\eta,D_1)\), \(v_{\max}=D_2\), and set
+\[
+ v=\min(p_2,v_{\max},B_*-t_0-w_0),\qquad
+ w=\max(w_0,B_*-t_{\max}-v),\qquad t=B_*-v-w .
+\]
+Require \(v\ge v_0,\ t_{\max}\ge t_0,\ w\le p_3\).
+Then \(t=\min(t_{\max},B_*-v-w_0)\ge t_0\),
+and \eqref{safe} holds for \(i=1,2\).
+Finally require at least one of
+\begin{equation}\label{ends}
+ 2w+\Delta_3\le Q-2\epsilon,\quad e_3\le0,\quad
+ \bigl(e_3\le U-y\ \text{and}\ e_3+K-p_3-v-c_1\le\theta\bigr).
+\end{equation}
+The first two use \eqref{safe}, and the last uses \eqref{safePair}
+with the gain replaced by zero. This is the one-sided test of \cite{fourth}.
+
+\step{Second choice, with two simultaneous intervals.}
+Set \(d_2=\theta-2f-c_3,\ d_3=\theta-2f-c_2\). Choose \(t\) by first setting
+\[
+ \widehat t=\min\{p_1,C_*-\eta,B_*-v_0-w_0,
+ B_*+d_2+\rho-2v_0,B_*+d_3+\rho-2w_0\}.
+\]
+Take \(t=\min(\widehat t,D_1)\), giving \eqref{safe} for \(i=1\).
+Require \(t\ge t_0,\ \delta_*\ge0\). Put \(A_*=B_*-t\). Define
+\begin{align*}
+ V_*&=\min\{p_2,Q-p_2-\Delta_2+U-y+\delta_*,
+                   (A_*+d_2+\delta_*)/2\},\\
+ W_*&=\min\{p_3,Q-p_3-\Delta_3+U-y+\delta_*,
+                   (A_*+d_3+\delta_*)/2\}.
+\end{align*}
+The remaining requirements are
+\begin{equation}\label{intervals}
+ v_0\le V_*,\quad w_0\le W_*,\quad v_0+w_0\le A_*,\quad
+ A_*\le V_*+W_* .
+\end{equation}
+The third is automatic by the choice of \(\widehat t\).
+Choose \(v,w\) in the two intervals summing to \(A_*\).
+Then \(v-w=2v-A_*\), \(w-v=2w-A_*\), so the two upper endpoints
+give \eqref{safePair} for both indices 2 and 3. This explains
+the upper bounds involving \(d_2,d_3\) in \(\widehat t\) as well.
+Only sufficiency is needed.
+
+\step{Third choice, with a maximal private cut.}
+Use only \(D'=C\), so \(j_3=0\). Replace the earlier private choices by
+\[
+ c_2=\min\{j_2,2C_*-p_1-\epsilon\},\qquad
+ c_3=0,\qquad t=C_*-c_2 .
+\]
+Require \(0\le c_2\le\min(j_2,C_*)\), \(C_*\le p_1+c_2\),
+\(\min(M,U)\le Q+y-p_1-\epsilon-j_2+c_2\), \(c_2+p_1+\epsilon\le2C_*\), and
+\[
+ \delta_*=y-f-\epsilon-j_2-j_3+\min(c_2,C_*-i_1)\ge0 .
+\]
+Thus \(t\) fits and satisfies \eqref{weighted} and \eqref{safeM}
+at index 1. Recompute \(v_0,w_0,d_2,d_3,V_*,W_*\) with the new
+private cuts and \(A_*=K-U-j_1\). Require \eqref{intervals}.
+The same argument verifies the other two indices.
+
+\section{Finite contradiction}\label{check}
+
+The system is given in \code{conditions.py}. All variables are real.
+A required disjunction is written as a \code{clause}. A list of
+necessary conditions becomes one unit clause per condition.
+For a forbidden simultaneous fit, negate its conjunction.
+
+\begin{itemize}
+\item Begin with \eqref{range}. For \(G\) use the variables \(h,c,g_0,a\),
+calling \(g_0\) by the code name \code{g}. Impose
+\[
+\begin{gathered}
+ 0\le h<y+c-P,\quad x\le c\le K-y-z+g_0,\quad
+ 0\le g_0\le z+f-x,\\
+  0\le a\le K-x-z,\quad K-h-c-a\ge0
+\end{gathered}
+\]
+and \eqref{joint}. All follow from Section~\ref{responses}.
+
+\item Use \(l=x,r=y\). For \(W\) introduce \(b,V,Y,Z,J,L\),
+calling \(L\) by \code{O} and \(\Lambda\) by \code{L}.
+Impose their bounds from Section~\ref{compare}, and
+\(\epsilon=8-l-b-d>0\). The function \code{spectrum}
+imposes nonnegativity, Lemma~\ref{band} and the second part of
+\eqref{gap} on \(b,d,Y+Z,J+L\), the sizes of \(W\)'s intersections
+with \(B,E,C,R\). Require \eqref{c1}--\eqref{c6}, and rule out the
+fits \eqref{c7} and \eqref{c8}. The clause for \eqref{c2} also
+allows \(Y+h+Z>T\), which only weakens the requirement. Impose
+one further clause ruling out the joint inequalities \eqref{spike}.
+
+\item For both inputs of Section~\ref{cut} forbid each applicable
+choice in Section~\ref{choices}. In the first choice the last
+alternative in \eqref{ends} uses a conjunction.
+If \(F_0\) denotes failure of an earlier requirement, the three
+clauses are
+\[
+ \begin{aligned}
+ &F_0\ \text{or}\ 2w+\Delta_3>Q-2\epsilon,\\
+ &F_0\ \text{or}\ e_3>0,\\
+ &F_0\ \text{or}\ e_3>U-y\ \text{or}\ e_3+K-p_3-v-c_1>\theta.
+ \end{aligned}
+\]
+The remaining two choices require just one clause per applicable input.
+\end{itemize}
+
+Here are complete instructions for checking the contradiction.
+In \code{linear.py} number the variables in order of creation.
+Use column 0 for constants. The minimum of several expressions is a
+variable bounded above by each of them and bounded below by
+at least one of them. Reuse the same minimum for repeated ordered lists of identical
+stored affine expressions. Positive parts use \(\pos v=-\min(0,-v)\).
+Each arithmetic atom is a primitive integer row \(R\ge0\), obtained by
+clearing denominators and dividing by a positive gcd. Its negative literal
+means \(-R>0\). Literal 1 is true. There are \(13\) initial coordinates and
+\(38\) defined minima, hence \(51\) real variables in total,
+\(299\) arithmetic atoms and \(193\) initial clauses.
+
+Run \code{python verify.py} on the accompanying \code{certificate.txt},
+or use the following rules. Number clauses starting at 1. Each line
+appends one clause.
+\begin{itemize}
+\item \code{F} followed by literal and positive integer weight pairs.
+Form the weighted sum of the signed rows. It must be constant, either
+negative or zero with a strict summand. Append the disjunction of the
+negated literals.
+\item \code{R} followed by a clause, a zero, and earlier clause numbers.
+Assume the negation of the proposed clause. In the indicated order, strike
+out literals forced false in each cited clause. Before the final step
+a unique literal must remain, which is set true. On the final step
+none may remain. Append the proposed clause.
+\end{itemize}
+The certificate uses 103 integer combinations and 45 propagation steps,
+ending in the empty clause.
+Both rules preserve truth under any solution of the system, so no such
+solution exists. This proves Theorem~\ref{main}. The integer checker needs
+only the Python standard library. The auxiliary \code{masks.py} checks
+pair incidences independently of the numerical capacities.
+
+\step{A shorter route through the proof.}
+Following references backwards from clause 341 uses only 61 of the 193
+initial clauses. The hypothesis \eqref{joint} can be omitted. Among the
+trace cuts only the third choice for \(D'=C\) is used. Thus one may
+skip the first two choices, retaining their notation for the last.
+The independent checker \code{short\_check.py} replays the same certificate
+using just these 61 clauses and 105 arithmetic rows on 22 real coordinates.
+This counts dependencies of this proof, with no assertion of minimality.
+
+\step{Provenance and scope.}
+The project was initiated and directed by Lidia L\'opez Sanz.
+OpenAI Codex (GPT-6) developed the mathematical argument, experiments,
+code and text. This is a computer-assisted proof with a human-readable
+combinatorial reduction. Its finite certificate checks the numerical
+system. The correctness of the reduction and its translation to that
+system remain matters for independent review. The leading coefficient here is
+still above \(3/4\). Neither asymptotic question in Problem 644 is resolved.
+
+\begin{thebibliography}{10}\small
+\bibitem{bloom}
+T. F. Bloom, ed.,
+\href{https://www.erdosproblems.com/644}{Erd\H os Problem 644},
+\emph{Erd\H os Problems}. Statement consulted via the
+\href{https://erdosproblems.ai/problems/644}{problem mirror} and the
+\href{https://erdosproblemaday.com/problem/644}{open tracker}, 27 December 2026.
+\bibitem{efkt}
+P. Erd\H os, D. G. Fon-Der-Flaass, A. V. Kostochka and Zs. Tuza,
+Small transversals in uniform hypergraphs,
+\emph{Siberian Advances in Mathematics} \textbf{2} (1992), 82--88.
+\bibitem{fkw}
+D. G. Fon-Der-Flaass, A. V. Kostochka and D. R. Woodall,
+\href{https://doi.org/10.1016/S0012-365X(99)00114-4}{Transversals
+in uniform hypergraphs with property \((7,2)\)},
+\emph{Discrete Mathematics} \textbf{207} (1999), 277--284.
+\bibitem{xiang}
+C. Xiang, \href{https://aixiv.online/abs/2612.03865}{Kernel-verified
+transversal upper bounds for uniform hypergraphs with properties
+\((7,2)\) and \((8,2)\)}, AIxiv 2612.03865 (2026).
+\bibitem{crick}
+K. Crick, \href{https://doi.org/10.5281/zenodo.25449552}{A four-test
+upper bound on transversal numbers of \(k\)-uniform hypergraphs with
+property \((7,2)\)}, version 1.3.0 (2026).
+\bibitem{moreno}
+F. Moreno Ruiz,
+\href{https://github.com/f3rnandomoreno/erdos-644-transversal-bounds/blob/main/refined.tex}
+{A bound of \(157/187\) for property \((7,2)\)} (2026).
+\bibitem{lopez}
+J. Lopez, \href{https://github.com/Javilop/erdos-644-local-transversals}
+{Small transversals from seven to ten edges} (2026).
+\bibitem{kc}
+K. Crick,
+\href{https://github.com/Keven-Crick/erdos-644-r7-499-595-upper-bound}
+{Breaking the \(26/31\) adaptive barrier for Erd\H os Problem 644},
+version 1.0.1 (2026),
+\href{https://doi.org/10.5281/zenodo.25642426}{Zenodo 25642426}.
+\bibitem{first}
+L. L\'opez Sanz (project direction) and OpenAI Codex (mathematics and software),
+\href{https://github.com/llopez-s/erdos-644-adaptive/blob/3ffb58075325ae919ee5c1102c97f339e6ea609f/paper.pdf}
+{A \(31/37\) bound for uniform families with property \((7,2)\)},
+first note, 27 December 2026.
+\bibitem{osorio}
+Osorio Oviedo, \href{https://github.com/osvo/erdos-644-three-blocks/tree/main/offsets}
+{Three-block method with offsets}, research repository (2026).
+\bibitem{second}
+L. L\'opez Sanz (project direction) and OpenAI Codex (mathematics and software),
+\href{https://github.com/llopez-s/erdos-644-adaptive/blob/11b9d9bf23e64bbebeab39dfaa6fd3a4f1b35730/supplement/paper.pdf}
+{A \(346/413\) bound for uniform families with property \((7,2)\)},
+second note, 27 December 2026.
+\bibitem{third}
+L. L\'opez Sanz (project direction) and OpenAI Codex (mathematics and software),
+\href{https://github.com/llopez-s/erdos-644-adaptive/blob/6f972871f5e4b6f13cbffe4e8f439552945499a1/seven/paper.pdf}
+{A \(67/80\) bound for uniform families with property \((7,2)\)},
+27 December 2026.
+\bibitem{fourth}
+L. L\'opez Sanz (project direction) and OpenAI Codex (mathematics and software),
+\href{https://github.com/llopez-s/erdos-644-adaptive/blob/bb63efb7cb2078fd9a68561e674cb8fc910fba6c/cuts/paper.pdf}
+{A \(61/73\) bound for uniform families with property \((7,2)\)},
+28 December 2026.
+\bibitem{kc2}
+K. Crick,
+\href{https://github.com/Keven-Crick/erdos644-r7-61-73-and-request-barriers}
+{Pure-Core Lean 4 Formalizations of \(f(k,7)\le\ceil{61k/73}+1\)
+and \(\ceil{773k/924}+1\), Paired with Ten-Edge Query-Reply Obstruction
+Barriers}, version 1.0.0, 28 December 2026,
+\href{https://doi.org/10.5281/zenodo.25719385}{Zenodo 25719385}.
+\bibitem{fifth}
+L. L\'opez Sanz (project direction) and OpenAI Codex (mathematics and software),
+\href{https://github.com/llopez-s/erdos-644-adaptive/blob/34dafbd43b46c60c8d514e25619fa56a2e1b5e36/balances/paper.pdf}
+{A \(637/764\) bound for uniform families with property \((7,2)\)},
+28 December 2026.
+\bibitem{barrier}
+Same authors,
+\href{https://github.com/llopez-s/erdos-644-adaptive/blob/34dafbd43b46c60c8d514e25619fa56a2e1b5e36/balances/BOUNDARY.md}
+{A limitation of the numerical argument}, supplement to \cite{fifth}.
+\end{thebibliography}

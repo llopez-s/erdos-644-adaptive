@@ -1,0 +1,329 @@
+\section{A reply to the minimizing triple}\label{responses}
+Fix a minimizing triple \(B,C,E\) from Lemma~\ref{min}. Denote
+\(BE,BC,CE\) by \(\XX,\YY,\ZZ\) of sizes \(x,y,z\), respectively.
+The parts private to \(B,C,E\) are \(\DD,\UU,\VV\) of sizes
+\(D=K-x-y,\ u=K-y-z,\ v=K-x-z\). Use subscripts for traces,
+so \(\XX_G=\XX\cap G\). Define \(g=z+f-x\).
+The reply \(G\) below misses \(\YY,\DD\). Put
+\[
+  h=|BG|,\quad c=|CG|,\quad g_0=|\ZZ_G|,\quad
+  a=|\VV_G|,\quad e=K-h-c-a .
+\]
+Thus \(e\) measures \(G\) outside \(B\cup C\cup E\).
+
+\step{First reply \(G\).}
+Query \(\YY,\DD\) and all but \(\lfloor\pos{g} N_*\rfloor\) points of
+\(\ZZ\). If \(g<0\), add \(\ceil{-gN_*}\) points of \(\UU\).
+Add one point of \(\XX\). The cost fits since \(y+D+z=T+g\).
+Now \(h<x,\ c\le7-x-y\). The good triple \(B,C,G\)
+has sum \(y+h+c\le7\).
+If \(c<x\), at least one of \(h,c\) is small. This improves the
+middle or the largest entry, since one double is \(y\) and both other
+sizes are below \(x\). Thus \(c\ge x\). By \eqref{S},
+\[
+  h<y+c-P\le4-x .
+\]
+
+In fact \(g>0\). Otherwise apply \eqref{F} with
+\((p,q,r)=(x,y,z)\) and \((h,a,b,d)=(h,c,a,0)\).
+If \(y+z+h\le T\), use row II. We have \(x+c\le7-y<T\),
+\(K+x+h<10,\ 2y+z+h+a\le K+y+z\le10\),
+and \(K+x+y+h+a\le2K+y<3T\), since \(h+a\le K-x\)
+and \(y+z<4\). Otherwise \(z>1+x-y\). Row III works using
+\(y+a\le y+K-x-z<5\), \(z+h<4\) and the same bounds.
+Consequently
+\begin{equation}\label{range}
+ x\ge y>2,\qquad 2x+y\le7,\qquad x-f<z<x+y-P .
+\end{equation}
+In particular \(x<5/2,\ y\le7/3,\ 0<g<y-2\) and \(z<5/3\).
+An integer lies in \((k/3,7k/18]\), namely the point count
+of \(\YY\). For \(1\le k\le6\) these intervals contain no integer
+by direct inspection. Thus \(k\ge7\), in particular \(M_*\le k\).
+
+We include the next constraint for comparison. The certificate will
+also work without imposing it.
+
+\begin{lemma}[One further query]\label{seven}
+Write \(l=x,\ r=y\). Then
+\[
+ r+z+h>T\qquad\text{or}\qquad c+r+z-2>Q .
+ \tag{J}\label{joint}
+\]
+\end{lemma}
+\begin{proof}
+This is the first orientation of the comparison in \cite{fourth},
+refining Lemma 7 of \cite{lopez}.
+Suppose both inequalities fail. Query \(BC,CE,BG\), adding points of
+\(B\) until the whole query has \(\ceil{TN_*}\) points. For this proof only, reuse the letter \(a\). For the reply \(H'\) put
+\(a=\abs{CH'}, b=\abs{BH'}\). Then
+\[
+ a\le K-r-z,\qquad b\le z+f,\qquad r+a+b\le7 .
+\]
+Both \(a,b\) are below \(Q\) by \eqref{range}.
+Exactly one of them is at least \(y\). If both are below \(y\),
+the good triple \(B,C,H'\) improves the middle. If both are
+at least \(y\), its three large doubles contradict \eqref{S}.
+
+If \(a\ge y\), then \(b<r+a-P\le3-z\).
+Use row III of \eqref{F} for \(B,C,E,H'\), with doubles \(l,r,z\).
+In the table's notation \(h_{\rm tab}+d_{\rm tab}=b\),
+\(a_{\rm tab}=a\), \(b_{\rm tab}\le K-l-z\).
+Indeed \(z+b<3,\ l+a\le7-r<T,\ r+K-l-z<T\), and
+\(l+b<4=Q\), using \(z>\max(l,r)-f\).
+
+If \(b\ge y\), then \(b\ge l\). Indeed the alternative \(b<x\) would improve
+the largest entry of a triple with middle \(y\).
+Now \(a<r+b-P\le r+z-2\). Apply \eqref{F} to
+\(B,C,G,H'\) with doubles \(c,r,h\). Here
+\(h_{\rm tab}+d_{\rm tab}=a,\ a_{\rm tab}=b,\ b_{\rm tab}\le K-a-b\).
+We have \(c+b\le7-l-r+z+f<5\), and \(c+a\le Q\)
+by hypothesis. If \(r+h+a\le T\), row II fits since
+\[
+ 2r+h+K-b\le2T,\qquad 2K+c+r-b\le3T .
+\]
+For the first use \(h\le T-r-z,\ r-z<f,\ b\ge l>2f\).
+For the second use \(c+r-b\le7-2l<P\).
+Otherwise \(a>T-r-h\ge z>r-f\) and
+\(b>a+P-r\), hence \(a+b>r+f\).
+Now \(r+b_{\rm tab}\le T\), and \(h+a<l+r+z-2<13/3\).
+Row III gives the contradiction.
+\end{proof}
+
+
+\section{Comparing replies}\label{compare}
+Keep \(l=x,\ r=y\), and for compatibility with the earlier notation
+write \(R=G\). For the second query take
+\[
+  \XX,\qquad \UU,\qquad
+  \mu=r-Q/2\ \text{in }\YY,\qquad
+  \kappa=z+f-l\ \text{in }\ZZ .
+\]
+Take \(\ZZ_R\) first. Both partial cuts are nonnegative and fit.
+Indeed \(g_0\le g=\kappa<z\). Their sum with the two whole parts
+is \(T\), so taking ceilings in counts gives a query.
+For a disjoint reply \(W\) put
+\[
+ b=|BW|,\quad V=|\VV_W|,\quad Y=|\YY_W|,\quad
+ Z=|\ZZ_W|,\quad d=|EW|=V+Z .
+\]
+It follows that
+\[
+ 0\le Y\le Q/2,\quad Y\le b\le Y+D,\quad 0\le V\le v,\quad
+ 0\le Z\le l+f-Q/2,\quad Y+Z\le l+f.
+\]
+Write \(J=|\VV_R\cap\VV_W|\) and \(L=|RW\setminus(B\cup C\cup E)|\).
+Then
+\[
+ \max(0,V+a-v)\le J\le\min(a,V),\qquad 0\le L\le\min(e,K-b-d).
+\]
+Since \(W\) misses \(\XX,\UU,\ZZ_R\), we have \(|RW|=J+L\).
+The construction uses the same two main replies as in
+\cite{fourth,kc2}, without new variables for the other orientation.
+
+\step{Two-block comparisons.}
+For \(B,C,E,R,W\), it suffices to cover
+\[
+ \YY_W\times\VV_R,\quad \YY\times(\VV_R\cap\VV_W),\quad
+ \ZZ_R\times\DD_W,\quad
+ \XX_R\times\YY_W,\quad \ZZ_R\times\YY_W,\quad
+ \XX_R\times\ZZ_W.
+\]
+Indeed, \(R\) misses \(\YY,\DD\) and the traces missed by \(W\)
+are as specified above. The first comparison of \cite{lopez} gives
+\begin{equation}
+ r+a+g_0>T\quad\text{or}\quad
+ r+a+2g_0+h+b+Z>2T. \tag{C1}\label{c1}
+\end{equation}
+Start blocks \(\YY\cup\VV_R\cup\ZZ_R\) and
+\(\YY_W\cup\XX_R\cup\ZZ_W\).
+The second load is at most \(T\) since \(Y+Z\le l+f\) and \(l+h<4\).
+If the first fits, put \(\DD_W\) there if possible. Otherwise add
+\(\ZZ_R\) also to the second block and split \(\DD_W\) freely.
+The total bound in the negation of \eqref{c1} ensures room even for
+this second copy, as the first block with all of \(\DD_W\) overflowed.
+
+For the other comparison, keep \(\DD_W\) and only the common part
+\(\VV_R\cap\VV_W\) of \(\VV_R\) in the first block, with
+\(\YY\cup\ZZ_R\). Use the same initial second block. Both contain
+\(\YY_W\), so \(\VV_R\setminus W\) can be split freely. This gives
+\begin{equation}
+ r+g_0+b-Y+J>T\quad\text{or}\quad
+ r+g_0+b+h+Z+a>2T. \tag{C2}\label{c2}
+\end{equation}
+
+\step{A three-block comparison.}
+We also have
+\begin{equation} r+Y>Q . \tag{C3}\label{c3}\end{equation}
+This is a special case of the static test of \cite{fourth}.
+If \(r+Y\le Q\), use the following assignment for \(B,C,E,W\).
+\[
+ \begin{array}{c|cccccc}
+ &\XX&\ZZ&\YY_W&\YY\setminus W&\VV&\DD\\\hline
+ &1/23&12&13&13/23&12/3&1/2
+ \end{array}
+\]
+Indeed a pair using \(\XX\) needs \(\YY_W\) or \(\ZZ_W\).
+Other pairs have a point on each exclusive side of \(B,E\),
+at least one in \(\YY\) or \(\ZZ\). The listed masks meet in each case.
+
+For a fractional fit it suffices that, at every nonnegative price
+vector, the sum of region sizes times their cheapest mask prices
+is at most \(T\) times the sum of prices. Otherwise stated, add the
+nonnegative orthant to the compact convex set of attainable loads.
+If \((T,T,T)\) is outside the result, strict separation gives a
+violating nonnegative vector. On each cone of fixed order of the
+subset sums the minimum cost is linear. For three prices ordered
+\(a'\le b'\le c'\) there is only one further comparison, between
+\(c'\) and \(a'+b'\). The rays up to permutation are \(001,011,111,112\).
+The excesses over capacity from the assignment are
+\[
+\begin{array}{c|l@{\qquad}c|l}
+001&r-T&010&z-T\\
+100&z+Y-T&011&r-l-Q\\
+101&r+Y-Q&110&2z-Q\\
+111&z+r-l-P&112&2r-2l-\Lambda\\
+121&2z+r-l-2Q&211&2z+r+Y-2Q .
+\end{array}
+\]
+These are nonpositive since \(z<5/3,\ 2<r\le l<5/2\) and
+\(r+Y\le Q\). This contradicts Lemma~\ref{round}.
+
+\begin{lemma}[A fifth edge after two replies avoiding \(\XX\)]\label{yard}
+We have
+\begin{equation}
+ d+z>Q\quad\text{or}\quad z+V+Y>l+P\quad\text{or}\quad
+ 2(z+V)>2l+\Lambda+D-b+Y .
+ \tag{C4}\label{c4}
+\end{equation}
+\end{lemma}
+\begin{proof}
+This is the inequality of the BCEW assignment of Osorio Oviedo
+\cite{osorio}, also used in \cite{kc2}. We derive it by a different
+choice of a fifth edge, refining Lemma 11 of \cite{fourth}.
+Suppose all three left sides are at most the indicated bounds.
+We will query \(CW=\YY_W\cup\ZZ_W\) and some further points to obtain
+an edge \(H'\). In particular \(CWH'\) is empty. Put
+\[
+ b'=\abs{BH'},\qquad d'=\abs{EH'},\qquad i'=\abs{\XX_{H'}} .
+\]
+For \(B,C,E,W,H'\) start two blocks
+\[
+  \YY_W\cup EH',\qquad \ZZ\cup\VV_W\cup BH' .
+\]
+Their loads are \(Y+d'\) and \(z+V+b'\). Split the two additional parts
+\(\YY\setminus(W\cup H')\) and \(\DD_W\setminus H'\)
+freely between them.
+
+To see the coverage, any transversal pair using \(\XX\) has to use
+\(\XX_{H'}\) and \(CW\). Both parts of \(CW\) are covered with
+\(\XX_{H'}\). Otherwise the pair has a point in each exclusive side
+of \(B,E\). At least one of those points lies in \(\YY\) or \(\ZZ\).
+A point in \(\YY_W\) needs a partner in \(EH'\), and a point in
+\(\YY_{H'}\) needs one in \(EW\). A point in the remaining part of
+\(\YY\) needs \(\VV_W\cap H'\), in both blocks.
+A point in \(\ZZ_W\) needs \(BH'\), and a point in \(\ZZ_{H'}\)
+lies in both blocks and needs \(BW\). Finally a point in
+\(\ZZ\setminus(W\cup H')\) paired outside \(\YY\) needs
+\(\DD_W\cap H'\). This proves the assertion. The total load, including
+the two free parts, is
+\[
+ r+z+V+d'+i'+\abs{\DD_W\cup\DD_{H'}}
+ \ \le\ r+z+V+d'+i'+D .
+\]
+
+First suppose \(l+Y+Z\ge T\). Take \(CW\), which has size at most
+\(Q/2+z<T\), and complete to \(\ceil{TN_*}\) points in \(\XX\).
+Then \(i'\le l+Y+Z-T,\ b'\le f+Z,\ d'\le f+Y\).
+Both initial blocks fit by \(2Y\le Q,\ z+d\le Q\).
+The total load is at most \(2f+z+d+2Y\le2T\).
+
+If \(l+Y+Z<T\), take all of \(\XX\) and \(CW\). Put
+\(\xi=\pos{f+z+V-l-Y}\). Query further amounts \(\xi\) in
+\(B\setminus(\XX\cup CW)\) and \(T-l-Y-Z-\xi\)
+in \(E\setminus(\XX\cup CW)\), rounding up. In the first of these cuts take points of
+\(\DD\setminus W\) first. These amounts fit,
+since \(z+d\le Q\). Now \(i'=0,\ b'\le K-l-Y-\xi\),
+\(d'\le f+Y+\xi\).
+The second block fits by the choice of \(\xi\).
+The first fits because \(2Y+\xi\le Q\), by \(2Y\le Q\) and
+\(z+V+Y\le l+P\).
+The priority in the first cut saves at least
+\(\min(\xi,D-b+Y)\) from the upper bound \(D\) on
+\(|\DD_W\cup\DD_{H'}|\). Thus for the total it suffices to show
+\[
+ z+V+Y+\xi-\min(\xi,D-b+Y)\le l+P .
+\]
+If \(\xi\le D-b+Y\) this is the second assumed bound. Otherwise use
+\(\xi=f+z+V-l-Y\) and the third bound.
+In both cases the free parts can be split as claimed. This gives
+two queries covering the pairs of five edges, a contradiction.
+\end{proof}
+
+\subsection{Two more four-edge tests}\label{fourmore}
+
+First consider \(B,C,E,W\). We have
+\begin{gather}
+ z+Y+Z>Q, \tag{C5}\label{c5}\\
+ \begin{aligned}
+ &l+Y+Z>T\quad\text{or}\quad r+d>T\quad\text{or}\quad z+b>T\\[-2pt]
+ &\hspace{35mm}\text{or}\quad 2(Y+Z)>l+P .
+ \end{aligned}\tag{C6}\label{c6}
+\end{gather}
+To check coverage in the two arguments below, the required products are
+\[
+\begin{gathered}
+ \XX\times(\YY_W\cup\ZZ_W),\quad
+ \YY_W\times\ZZ,\quad\ZZ_W\times\YY,\\
+ \YY\times\VV_W,\quad\ZZ\times\DD_W,\quad
+ \YY_W\times\VV,\quad\ZZ_W\times\DD .
+\end{gathered}
+\]
+They follow by listing the pairs for \(B,C,E\) and imposing \(W\).
+
+If \eqref{c5} fails start three blocks
+\[
+ \XX\cup\YY_W\cup\ZZ_W,\qquad
+ \ZZ\cup\DD\cup\YY_W,\qquad \YY\cup\VV .
+\]
+Add another copy of \(\YY\setminus W\), split between blocks 1 and 2.
+The first block initially fits since \(l-z<f\).
+The second fits since \(z+D<3f\) and \(Y\le Q/2\le\Lambda\).
+The third fits since \(z>r-f,\ l>2f\).
+The first two loads including the split sum to \(K+z+Y+Z\le2T\).
+
+If \eqref{c6} fails use
+\[
+ \YY_W\cup\ZZ_W,\qquad
+ \ZZ\cup\DD_W\cup\YY_W,\qquad \YY\cup\VV_W\cup\ZZ_W .
+\]
+Split \(\XX,\DD\setminus W,\VV\setminus W\) freely.
+All three blocks contain \(\YY_W\cup\ZZ_W\).
+The initial loads are \(Y+Z,z+b,r+d\), all at most \(T\).
+The total is \(2K-l+2(Y+Z)\le3T\). This proves the claims.
+
+Next consider \(B,C,R,W\). Each point of \(\YY_W\) needs all of \(R\).
+The remaining products have ordered side sizes
+\[
+ (a_1,b_1)=(c,b-Y),\quad (a_2,b_2)=(h,Z),\quad
+ (a_3,b_3)=(J+L,r-Y).
+\]
+Indeed, \(R\) misses \(\YY\), and \(W\) misses \(BR,CR\).
+Thus the first sides \(CR,BR,RW\) are disjoint in \(R\).
+The opposite sides are \(\DD_W,\ZZ_W,\YY\setminus W\).
+Place \(\YY_W\) in all three blocks, put one product per block,
+and split the rest of \(R\) freely. This rules out
+\begin{equation}
+ Y+a_i+b_i\le T\quad(1\le i\le3),\qquad 3Y+K+\sum_i b_i\le3T .
+ \tag{C7}\label{c7}
+\end{equation}
+Alternatively, with \((s,t)=(3,2)\), put product
+\(s\) in block 1 and product \(t\) in block 2. Put the side of
+size \(b_1\) in blocks 1 and 3, then split the side of size \(a_1\)
+between those blocks before placing the rest of \(R\).
+This rules out the simultaneous fit
+\begin{equation}
+\begin{gathered}
+ Y+b_1+a_s+b_s\le T,\qquad Y+a_t+b_t\le T,\\
+ 2Y+2b_1+a_s+b_s+a_1\le2T,\qquad 3Y+K+2b_1+b_s+b_t\le3T .
+\end{gathered}\tag{C8}\label{c8}
+\end{equation}
