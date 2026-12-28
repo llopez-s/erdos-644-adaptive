@@ -2,7 +2,7 @@
 
 **Partial result on [Erdős Problem 644](https://www.erdosproblems.com/644) · 28 December 2026**
 
-[Main result (PDF)](sixth/paper.pdf) · [Verification guide](sixth/README.md) · [Numerical statement in Lean](sixth/Statement.lean) · [Eight local edges](eight/paper.pdf) · [Eight prescribed edges](obstruction/paper.pdf) · [Ordered chains](chains/paper.pdf) · [First paper](paper.pdf) · [Research notes](RESEARCH.md) · [Problem tracker](https://erdosproblemaday.com/problem/644)
+[Main result (PDF)](sixth/paper.pdf) · [Verification guide](sixth/README.md) · [Numerical statement in Lean](sixth/Statement.lean) · [Eight local edges](eight/paper.pdf) · [Eight prescribed edges](obstruction/paper.pdf) · [Almost cores](cores/paper.pdf) · [Ordered chains](chains/paper.pdf) · [First paper](paper.pdf) · [Research notes](RESEARCH.md) · [Problem tracker](https://erdosproblemaday.com/problem/644)
 
 Suppose every subfamily of at most seven edges in a $k$-uniform hypergraph has a transversal of at most two points. For every integer $k \ge 1$ the sixth note gives
 
@@ -50,6 +50,10 @@ X\times AW,\qquad L\times (E\setminus X),\qquad R\times (B\setminus X).
 $$
 
 Earlier files claimed coverage of $R\times B$ in full. An element of $R\setminus W$ assigned mask 23 and one of $X$ assigned mask 1 need not share a block. This pair misses $W$. Every transversal using $X$ needs a point in $AW$, and the first product covers it. The three current PDFs correct the sentence. The assignments, inequalities, certificates and conclusions are unchanged.
+
+## A conditional bound near three quarters
+
+The [almost-core note](cores/paper.pdf) gives a separate, elementary bound. Suppose a core of $k+t-1$ vertices contains an edge of size $k$, where $t$ is the transversal number, and every edge uses at most $d$ exterior vertices. Then $4t\le3k+4d+5$. The leading coefficient of $d$ in the bound on $t$ decreases from three in the [earlier anchored estimate](https://erdosproblems.ai/wiki/research/erdos_644/almost_cores) to one. The [full statement](cores/README.md) also allows exterior vertices of low degree. Finding such a core with $d=o(k)$ in general remains open.
 
 ## A limitation of ordered chains
 

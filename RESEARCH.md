@@ -12,6 +12,14 @@ $$
 
 Only the upper bound is claimed as a contribution. The lower bound comes from the complete family. Both questions remain open in this work.
 
+## Accounting for exterior intersections, 28 December 2026
+
+The [almost-core note](cores/paper.pdf) improves the coefficient of uncontrolled exterior points in [the anchored estimate (13)](https://erdosproblems.ai/wiki/research/erdos_644/almost_cores). We first tried to prescribe all seven Fano templates. The cost of the exterior across those templates was too large. Instead a second edge avoids half of the first core trace and a set $Y$ off the first edge. The third edge avoids the other half. It must also avoid the exterior intersection of the first two edges. Each point in that intersection lowers the size of their union, so one fewer point of $Y$ needs to be excluded. Three edges now suffice to fix the sizes of the last four queries.
+
+Independent checks caught a mistake in an intermediate strengthening. The exclusion pair 23 for the third edge misses 14. The final exclusions are 13, 14 and 24. The larger halves of the classes go on the triangle 12, 13 and 23. The [diagnostics](cores/check.py) include a negative control for the failed choice. The [proof](cores/paper.tex) is independent of the finite experiments.
+
+**Remaining obstruction.** In an edge-critical family the union of an edge and a minimum transversal of the other edges has the required size. It remains to control the exterior of such a union. It would suffice to find an edge for which every other edge has only $o(k)$ exterior points of degree above a threshold $D$ with $\log D=o(k)$. A bound on the average number of such points would leave exceptional edges uncontrolled.
+
 ## One reply with two forced intersections, 28 December 2026
 
 The [sixth note](sixth/paper.pdf) reaches the left endpoint of the [interval of feasible numerical profiles](balances/BOUNDARY.md) for the fifth note. We found two changes that work together.

@@ -1,0 +1,269 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=25mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,xcolor,fancyhdr,microtype}
+\usepackage[unicode,colorlinks,hypertexnames=false]{hyperref}
+\definecolor{ink}{HTML}{143B55}
+\definecolor{sea}{HTML}{0B665D}
+\hypersetup{linkcolor=ink,urlcolor=sea,citecolor=sea,
+ pdftitle={Three initial edges and an almost-core bound for property (7,2)},
+ pdfauthor={OpenAI Codex (GPT-6), project directed by Lidia López Sanz}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\textsc{Transversals in uniform families}}
+\fancyhead[R]{\small\color{ink}Erd\H os problem 644}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\pos}[1]{(#1)_+}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\UU}{\mathcal U}
+\newcommand{\VV}{\mathcal V}
+\newcommand{\DD}{\mathcal D}
+\newcommand{\XX}{\mathcal X}
+\newcommand{\YY}{\mathcal Y}
+\newcommand{\ZZ}{\mathcal Z}
+\newcommand{\tagn}[1]{\textup{\textsf{#1}}}
+\newcommand{\step}[1]{\par\smallskip\noindent\textbf{#1}\enspace}
+\newcommand{\ip}[1]{\mathsf{#1}}
+\setlength{\emergencystretch}{1.2em}
+\allowdisplaybreaks[2]
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\small\color{sea}\sffamily ERD\H OS PROBLEM 644\quad / \quad ALMOST CORES\quad / \quad 28 DECEMBER 2026\par}
+\vspace{1em}
+{\LARGE\color{ink}\bfseries Three initial edges and an almost-core bound\\[3pt]
+for property \((7,2)\)\par}
+\vspace{0.9em}
+{\normalsize Project directed by Lidia L\'opez Sanz\par}
+{\small Mathematical work and software by OpenAI Codex (GPT-6)\par}
+\end{center}
+
+\begin{abstract}
+Suppose every seven or fewer edges have a two-point transversal.
+We bound the transversal number using a set of \(n\) vertices and
+an upper bound \(d\) on the number of uncontrolled exterior points per edge.
+For a core consisting of one edge of size \(k\) and a disjoint
+\((\tau-1)\)-set, the leading bound is \(3k/4+d\),
+plus a term for exterior points of low degree.
+In the anchored bound of \cite{almost} the coefficient of \(d\) is three.
+We first force three edges with small union after discarding low-degree points.
+Each overlap of exterior parts pays for one fewer point in the third query.
+This does not establish that suitable cores exist in the general problem.
+\end{abstract}
+
+\section{A bound with a specified first edge}
+
+Let \(\mathcal H\) be a finite family of nonempty sets of size at most \(k\),
+with \(k\ge1\). Write \(t=\tau(\mathcal H)\) for the least size of a set
+meeting every edge. Suppose \(\mathcal H\) has \(P_7\), meaning that each
+subfamily of at most seven edges has a transversal of size at most two.
+The condition applies to lists with repetitions.
+
+Partition the vertex set as \(U\mathbin{\dot\cup}R\mathbin{\dot\cup}Z\).
+Let \(n=|U|\) and suppose \(|E\cap R|\le d\) for all edges \(E\).
+For \(Z\) assume that for every \(I\subseteq Z\) with \(|I|\le2k\),
+the subfamily of edges meeting \(I\) has transversal number at most \(s\).
+All size bounds are nonnegative integers. Section~\ref{sparse} gives
+a choice of \(s\) in terms of degrees. In particular use \(s=0\) for
+\(Z=\varnothing\).
+
+\begin{theorem}\label{main}
+Fix any edge \(A\). Put \(a=|A\cap U|\), \(r=|A\cap R|\). If
+\(2(n-a)\ge r+2d\), then
+\[
+ t\ \le\ s+\left\lfloor\frac{2n+a+2r+4d+1}{6}\right\rfloor+1 .
+\]
+\end{theorem}
+
+The size hypothesis can always be met by increasing \(n\) with isolated
+vertices and using that larger value in the bound. If \(n\ge k+d\)
+it holds for any choice of \(A\), since \(a+r\le k\).
+If \(d=\max_E|E\cap R|\), choose an edge attaining \(d\).
+Then \(n\ge k+d/2\) suffices and
+\[
+ t\le s+\left\lfloor\frac{2n+k+5d+1}{6}\right\rfloor+1.
+\]
+There is no requirement that traces on the core retain \(P_7\).
+
+\section{Proof}
+
+A query is a set of at most \(t-1\) vertices. By definition, there is
+an edge disjoint from it. Whenever we select another edge, we can spend
+\(s\) points to prevent reuse of any \(Z\)-point of up to two specified
+earlier edges. Take \(I\) to be their
+union in \(Z\) and add a transversal of the subfamily meeting \(I\) to
+the query. The reply then avoids \(I\).
+
+\begin{lemma}\label{four}
+Suppose \(A,B,C\) are three edges with empty common intersection
+and no \(Z\)-point occurs twice among them. Put
+\(S=(A\cup B\cup C)\setminus Z\). Then
+\[
+ t\le s+\lfloor |S|/2\rfloor+1 .
+\]
+\end{lemma}
+\begin{proof}
+We adapt the three-colour construction in \cite{distances}.
+Index the edges by \(1,2,3\). A point in two of these edges
+gets the colour of the missing edge. A point in exactly one
+gets either of the other two colours. Any pair hitting all
+three edges has two different colours. Indeed, it either uses
+two different double intersections, or a double intersection
+and a point of the opposite edge alone.
+
+Split each colour class on \(S\) as evenly as possible into two parts.
+For each colour use the indicated two labels on its two parts,
+\[
+  12,\ 34 \qquad\qquad 13,\ 24 \qquad\qquad 14,\ 23 .
+\]
+Let \(T_i\) contain every point on whose label \(i\) occurs.
+Put the
+larger halves on labels \(12,13,23\), respectively. For class sizes
+\(b_j\) with \(h\) odd sizes, every index gets at most
+\(\min(h,2)\) extra points because these three labels form a triangle. Thus
+\[
+ |T_i|\le \sum_{j=1}^3\lfloor b_j/2\rfloor+\min(h,2)
+ \le\lfloor |S|/2\rfloor+1 .
+\]
+Every pair in \(S\) hitting the initial
+triple belongs to some \(T_i\), as labels of different colours intersect.
+
+If the claimed bound failed, select four further edges in order,
+each avoiding its \(T_i\). Spend the extra \(s\) points as follows.
+Avoid the \(Z\)-points of \(A\) in replies 1 and 3, those of \(B\)
+in replies 1 and 4, those of \(C\) in replies 2 and 4.
+No reply has more than two such exclusions.
+
+A pair hitting the initial triple must lie in its union, since
+a single point cannot hit that triple. A pair within \(S\) already
+misses a reply. A point of \(Z\) hitting just one of the initial edges
+needs a partner in the opposite double intersection. If the point is
+in initial edge \(j\), its partner has colour \(j\).
+The corresponding exclusion pair (\(13,14,24\), respectively)
+intersects both labels of colour \(j\). Thus some reply avoids both points.
+This contradicts \(P_7\).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Set
+\[
+ u=\frac{n-a+r+2d}{3},\qquad m=\ceil u,\qquad
+ b=\lfloor a/2+u+1/6\rfloor+1.
+\]
+Here \(r\le m\le n-a\), by \(d\ge r\) and the size hypothesis.
+As \(3u\) is integral,
+\(\ceil{a/2}+m\le a/2+u+1/2+2/3\).
+Hence \(\ceil{a/2}+m\le b\) by integrality. Suppose \(t>s+b\).
+
+Choose \(Y\subseteq U\setminus A\) of size \(m\). Split \(A\cap U\)
+into halves \(A_1,A_2\) differing by at most one point. Use the extra
+\(s\) points at each step to exclude all previous \(Z\)-points
+of this triple. Choose \(B\) avoiding \(A_1\cup Y\).
+Now let \(P=A\cap B\cap R\), \(p=|P|\). Choose any \(Y'\subseteq Y\)
+of size \(m-p\) and choose \(C\) avoiding
+\[
+ A_2\cup P\cup Y'.
+\]
+Both queries fit because \(p\le r\le m\). The three edges have empty
+common intersection. In \(U\) this follows by the split of \(A\),
+in \(R\) by excluding \(P\), and in \(Z\) by nonrepetition.
+Moreover
+\[
+ |S|\le n-(m-p)+r+2d-p
+       = n+r+2d-m
+       \le a+2u .
+\]
+The term \(+p\) from shortening \(Y\) cancels the saving from the overlap
+of \(A\) and \(B\) in \(R\). Lemma~\ref{four} now gives \(t\le s+b\),
+a contradiction.
+\end{proof}
+
+\section{An anchored consequence and low-degree points}\label{sparse}
+
+\begin{corollary}\label{crit}
+If \(A\subseteq U\) is an edge of size \(a\) and
+\(n=a+t-1+c\) for an integer \(c\ge0\), then
+\[
+ 4t\le 3a+2c+4d+6s+5 .
+\]
+\end{corollary}
+\begin{proof}
+If \(d>t-1+c\), then \(t\le d\). Otherwise Theorem~\ref{main} applies
+with \(r=0\). Discard the floor, multiply by six and move \(2t\) to the left.
+\end{proof}
+
+For example, in an edge-critical family, deleting any edge \(A\)
+lowers the transversal number by exactly one. A \((t-1)\)-transversal
+of the remaining family is disjoint from \(A\), so their union gives
+\(c=0\). The anchored estimate (13) of \cite{almost} gives
+\(3a/4+c/2+3d+3s/2+O(1)\) with its choice of \(s\).
+The corollary replaces \(3d\) by \(d\) at the level of leading terms.
+
+Here is a self-contained estimate for \(s\), using the potential
+from \cite{moment} with three as the maximum permitted degree.
+Suppose each point of \(Z\) occurs in at most \(D\) edges, \(D\ge1\).
+Put \(M=2kD\) and use natural logarithms. For any real \(z>1\) we may take
+\begin{equation}\label{cost}
+ s=\left\lfloor20k/z^2\right\rfloor+\ceil{z\log M}+1 .
+\end{equation}
+Indeed, consider a subfamily \(\mathcal F\subseteq\mathcal H\) of at most \(M\) edges
+with \(P_7\). Suppose \(\tau(\mathcal F)>s\). After excluding edges
+meeting any set of at most \(\lfloor20k/z^2\rfloor\) points, there is
+a nonempty remaining subfamily in which every point has relative degree
+at most \(1/z\). To see this, repeatedly select a point of higher
+relative degree and discard the edges it meets. After \(\ceil{z\log M}+1\)
+such steps fewer than one edge could remain, by \(1-1/z\le e^{-1/z}\).
+Exhaustion would contradict the transversal number.
+
+Choose six edges in succession, avoiding the points already chosen
+three times. After \(j\) choices let \(d_v\) count occurrences of vertex \(v\).
+Use
+\[
+ N_h=\sum_v\binom{d_v}{h},\qquad
+ \Phi_j=\sum_{h=1}^3 \binom{6-j}{3-h} z^{h-1} N_h ,
+\]
+where binomial coefficients outside the usual range are zero.
+Start with \(\Phi_0=0\). While all degrees are at most three and
+\(\Phi_j\le20k\), at most \(20k/z^2\) points have degree three
+by the last summand. Exclude these and sample uniformly from the
+subfamily just obtained. For \(j<6\),
+\(\mathbb E\Delta N_1\le k\) and
+\(\mathbb E\Delta N_h\le N_{h-1}/z\) for \(h=2,3\) by Pascal's identity.
+Consequently
+\(\mathbb E\Phi_{j+1}\le\Phi_j+k\binom{5-j}{2}\),
+again by Pascal's identity. Choose a realization meeting this bound.
+The six increments sum to at most \(20k\), justifying the induction.
+Exclude all points of degree three once more and choose a seventh edge.
+Two points meet at most six positions, contrary to \(P_7\).
+
+The edges meeting any given set of at most \(2k\) points of \(Z\) number
+at most \(M\), proving \eqref{cost}. In particular if \(\log D=o(k)\),
+taking \(z=(40k/\log M)^{1/3}\) for large \(k\) gives \(s=o(k)\).
+The corollary then gives \(t\le 3k/4+o(k)\) whenever \(c,d=o(k)\).
+The existence of such a concentration of the edges for general families
+is open here, as are both questions of \href{https://www.erdosproblems.com/644}{Problem 644}.
+
+\step{Provenance.}
+Lidia L\'opez Sanz initiated and directed the project. OpenAI Codex (GPT-6)
+developed the mathematics, software and text. The proof does not depend
+on the finite checks or on the numerical certificate for the general \(5/6\) bound.
+Separate GPT-6 reviewers contributed the triangular rounding and the
+restriction to two earlier edges for each exclusion in \(Z\).
+
+\begin{thebibliography}{3}\small
+\bibitem{almost} Erd\H os Problems research wiki,
+\href{https://erdosproblems.ai/wiki/research/erdos_644/almost_cores}
+{Almost cores}, in particular (13).
+\bibitem{distances} Same project,
+\href{https://erdosproblems.ai/wiki/research/erdos_644/forbidden_distances}
+{Forbidden distances}, (9)--(10).
+\bibitem{moment} Same project,
+\href{https://erdosproblems.ai/wiki/research/erdos_644/incidence_moment_rounding}
+{Incidence moment rounding}, deletion theorem (1).
+\end{thebibliography}
+\end{document}
