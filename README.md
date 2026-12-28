@@ -2,7 +2,7 @@
 
 **Partial result on [Erdős Problem 644](https://www.erdosproblems.com/644) · 28 December 2026**
 
-[Main result (PDF)](cuts/paper.pdf) · [Verification guide](cuts/README.md) · [Numerical statement in Lean](cuts/Statement.lean) · [Eight local edges](eight/paper.pdf) · [Eight prescribed edges](obstruction/paper.pdf) · [First paper](paper.pdf) · [Research notes](RESEARCH.md) · [Problem tracker](https://erdosproblemaday.com/problem/644)
+[Main result (PDF)](cuts/paper.pdf) · [Verification guide](cuts/README.md) · [Numerical statement in Lean](cuts/Statement.lean) · [Eight local edges](eight/paper.pdf) · [Eight prescribed edges](obstruction/paper.pdf) · [Ordered chains](chains/paper.pdf) · [First paper](paper.pdf) · [Research notes](RESEARCH.md) · [Problem tracker](https://erdosproblemaday.com/problem/644)
 
 Suppose every subfamily of at most seven edges in a $k$-uniform hypergraph has a transversal of at most two points. For every integer $k \ge 1$ the third and fourth notes together give
 
@@ -46,6 +46,10 @@ X\times AW,\qquad L\times (E\setminus X),\qquad R\times (B\setminus X).
 $$
 
 Earlier files claimed coverage of $R\times B$ in full. An element of $R\setminus W$ assigned mask 23 and one of $X$ assigned mask 1 need not share a block. This pair misses $W$. Every transversal using $X$ needs a point in $AW$, and the first product covers it. The three current PDFs correct the sentence. The assignments, inequalities, certificates and conclusions are unchanged.
+
+## A limitation of ordered chains
+
+The [ordered-chain paper](chains/paper.pdf) concerns the convergence question. It constructs families with transversal number greater than $n/10000$ on $n$ points in which any nine edges have a two-point transversal. Even after deleting up to $n/3510000$ vertices, closing the surviving family under all moves to earlier positions on at most $n/3510000$ ordered chains creates seven distinct edges with no two-point transversal, for every choice of the chains. The paper extends this to infinitely many sample sizes. The examples need not be nearly extremal. See the [proof outline and finite checks](chains/README.md).
 
 ## Eight local edges
 

@@ -1,0 +1,339 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=23mm,top=23mm,bottom=23mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,xcolor,fancyhdr,microtype}
+\usepackage[unicode,colorlinks,hypertexnames=false]{hyperref}
+\definecolor{ink}{HTML}{143B55}
+\definecolor{sea}{HTML}{0B665D}
+\hypersetup{linkcolor=ink,urlcolor=sea,citecolor=sea,
+ pdftitle={An obstruction to completing local two-cover families along chains},
+ pdfauthor={OpenAI Codex (GPT-6), project directed by Lidia López Sanz}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\textsc{Local two-covers and ordered chains}}
+\fancyhead[R]{\small\color{ink}Erd\H os problem 644}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\FF}{\mathcal F}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\step}[1]{\par\smallskip\noindent\textbf{#1}\enspace}
+\setlength{\emergencystretch}{1.2em}
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\small\color{sea}\sffamily ERD\H OS PROBLEM 644\quad / \quad CONVERGENCE QUESTION\quad / \quad 28 DECEMBER 2026\par}
+\vspace{1em}
+{\LARGE\color{ink}\bfseries An obstruction to completing local\\[3pt] two-cover families along chains\par}
+\vspace{0.9em}
+{\normalsize Project directed by Lidia L\'opez Sanz\par}
+{\small Mathematical work and software by OpenAI Codex (GPT-6)\par}
+\end{center}
+\begin{abstract}
+We construct uniform families with a linear transversal number in which
+every seven edges admit a transversal of at most two points.
+For every partition into a sufficiently small linear number of ordered
+chains, closing the family under moves to earlier positions creates a
+seven-edge obstruction. This holds even after removing a subfamily
+with small linear transversal number. Moreover the family has relative
+density $\exp(-o(n))$ in every uniform layer remaining after deletion
+of a small linear number of vertices. The same construction works for
+infinitely many sample sizes. This limits a possible reduction to
+ordered chains. It leaves the two asymptotic questions open.
+\end{abstract}
+
+\section{Statement}
+
+Write $P_r$ for the property that every subfamily of at most $r$ edges
+can be hit by at most two points, and $\tau$ for the least number of
+points meeting all edges. The second question in Problem 644 \cite{problem}
+asks for convergence, for fixed $r\ge3$, of the maximum of $\tau/k$
+over $k$-uniform families with $P_r$. Convergence is known for
+full profile families on a bounded number of blocks \cite{profiles}
+and for families shifted within a bounded number of ordered chains
+\cite{chains}, with extensions to growing sublinear budgets.
+
+A partition into chains is a partition of the ground set into linearly
+ordered lists. A move replaces a member of an edge by an unused earlier
+point in the same list. The \emph{shifted closure} adds all sets
+obtainable by such moves, keeping the original edges. For $D\subseteq[n]$
+write $\HH(-D)=\{E\in\HH:E\cap D=\varnothing\}$ on $[n]\setminus D$.
+These are the edges left after vertex deletion.
+
+\begin{theorem}\label{main}
+Let $q\ge2$ be a prime power, put $v=q^2+q+1$ and fix a rational $p$ with
+\[
+  1-\frac{q+2}{(q+1)^2}<p<\rho:=\frac{q^2}{v}.
+\]
+There are constants $0<\delta<\nu$ and a sequence of $k$-uniform families
+$\HH$ on $[n]$, where $n\to\infty$ and $k=pn$, such that the following hold.
+\begin{enumerate}
+\item Every $q+1$ edges intersect and $\HH$ has $P_{(q+1)^2}$.
+\item Uniformly for $\abs D\le\nu n$,
+\[
+  \frac{\abs{\HH(-D)}}{\binom{n-\abs D}{k}}\ge \exp(-o(n)).
+\]
+In particular $\tau(\HH)>\nu n$.
+\item For every $D$ with $\abs D\le\delta n$ and every partition of $[n]\setminus D$
+into at most $\delta n$ chains, an edge of $\HH(-D)$ has $v$ distinct images
+under moves, one for each point of a projective plane of order $q$,
+with no transversal of size at most two among them.
+Thus the shifted closure fails $P_v$.
+\end{enumerate}
+\end{theorem}
+
+The interval has length $1/(v(q+1)^2)$. In particular $q=2$ and
+$p=14/25$ work, covering $r=7,8,9$. The same obstruction applies
+to completing all permutations within each part of a partition,
+since these include the chain moves. It also applies if one first
+discards any subfamily with transversal number at most $\delta n$.
+Take $D$ to be a transversal of that subfamily. All edges avoiding $D$
+remain, and restricting the proposed orders to $[n]\setminus D$
+keeps all the moves used in the theorem.
+
+The examples are far from proving a negative answer to either question.
+In fact $\tau(\HH)\le\lceil k/q\rceil$ by partitioning one edge into $q$
+nearly equal parts. If every part could be avoided, that edge and $q$
+avoiding edges would have empty intersection. We make no assertion about
+the possibility of finding \emph{other} near-extremal shifted families,
+or about a compression operation which removes and replaces edges.
+
+\section{Choosing the small sets}
+
+Choose real constants $a,\eta,\nu$ and an integer $L$ as follows.
+Since $p>1-1/q$, choose
+\[
+  1-1/q<a<p,\qquad
+  0<\eta<1/4,\qquad
+  1-2\eta+qa>q,\qquad (1-\eta)(p-\eta)>a .
+\]
+Choose $0<\nu<\eta$ so small that $p/(1-\nu)<\rho$ and
+$e\nu/\eta<e^{-1}$. Take $L$ a multiple of $v$ and of
+the denominator of $p$ with $1/L<\eta$. Set
+$\delta=\nu/(1+2L)$.
+
+Let $m$ be a sufficiently large integer, fixed for now. Take $n$
+a sufficiently large multiple of $mL$ and put $s=n/m$, $d=\lceil 3m/\eta\rceil$.
+Use Theorem 4.4 of Anbalagan, Huang, Lovett, Norin, Vetta and
+Wu \cite{girth}, with parameters $(q+2,d)$. It gives a finite
+digraph on a nonempty set $I$ in which
+\begin{itemize}
+\item every directed cycle has length at least $q+2$, and
+\item for each set of at most $d$ vertices, some vertex sends an arc
+to every member of that set.
+\end{itemize}
+In particular there are no loops. We fix this digraph before choosing $n$.
+Its order may depend on $m$ without any quantitative restriction.
+
+Each $i\in I$ is a type with $n^2$ labels. Write $i(b)$ for the
+type of a label $b$.
+
+\begin{lemma}\label{samples}
+One can attach an $s$-set $G_b\subseteq[n]$ to each label, satisfying
+both of the following properties.
+\begin{enumerate}
+\item For every $U\subseteq[n]$ with $\abs U\le\nu n$, fewer than
+$d$ labels have $\abs{G_b\cap U}>\eta s$.
+\item For every partition of $[n]$ into parts of size at most $L$
+and every type, some label $b$ of that type has at most $\eta s$
+points of $G_b$ in parts containing at least two of its points.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Choose the sets independently and uniformly. For fixed $U$ as in
+the first assertion, put $h=\lceil\eta s\rceil$. For a label to
+violate the threshold, some $h$ positions in its sample without
+replacement must be in $U$. Its probability is bounded by
+\[
+ \binom sh \nu^h\le (e\nu/\eta)^h\le e^{-\eta s}.
+\]
+Thus the probability of failure of the first assertion is bounded by
+$2^n(\abs I n^2)^d e^{-\eta ds}=o(1)$ as $n$ grows with $m$ fixed.
+
+For a fixed partition the expected fraction of points of $G_b$
+sharing a part with another of its points is at most
+$(L-1)(s-1)/(n-1)$ by the union bound. Take $m$ so large that
+this is at most $\eta/2$. Markov's inequality gives probability
+at least $1/2$ of meeting the second threshold for each label.
+A union bound over the types and at most $n^n$ partitions gives
+failure probability at most $\abs I n^n 2^{-n^2}=o(1)$.
+\end{proof}
+
+\section{The family}
+
+Include a $k$-set $E$ if some label $b$ satisfies
+\begin{align}
+  \abs{E\cap G_b}&\ge(1-2\eta)s, \label{heavy}\\
+  \abs{E\cap G_c}&\ge a s
+     \quad\text{for every label $c$ with no arc $i(b)\to i(c)$}.
+     \label{others}
+\end{align}
+In particular the latter test includes the other labels of the same type.
+
+For $q+1$ chosen edges, take witnessing labels. At most $q+1$
+distinct types occur, so they induce an acyclic digraph. Choose
+a type with no incoming arc in this digraph, and one selected
+label $b$ of that type. In $G_b$ the corresponding edge uses at
+least $(1-2\eta)s$ points. Each of the other $q$ edges uses
+at least $as$ points there by \eqref{others}. The sum is more
+than $qs$ by choice of constants. Some point belongs to all $q+1$
+edges. This works also with repetitions.
+
+Among $(q+1)^2$ edges the average point degree is
+$p(q+1)^2>(q+1)^2-(q+2)$. One point therefore leaves at most
+$q+1$ edges to be hit, and those admit a common point.
+This proves part 1 of Theorem~\ref{main}.
+
+\begin{lemma}\label{filling}
+Let $U\subseteq[n]$ have size at most $\nu n$. Call a label $c$ bad if
+$\abs{G_c\cap U}>\eta s$. There is a type $i$ with an arc to the
+type of every bad label. No label of type $i$ is bad.
+
+Take any label $b$ of type $i$. Suppose a random $k$-set $E$ avoiding $U$
+always satisfies \eqref{heavy}. Assume further that for every
+$J\subseteq[n]\setminus U$,
+\begin{equation}
+  \Pr(J\cap E=\varnothing)\le(1-p+\eta)^{\abs J}.
+  \label{avoid}
+\end{equation}
+Then with probability at least $1/2$ it belongs to $\HH$ via label $b$.
+\end{lemma}
+
+\begin{proof}
+The type exists by Lemma~\ref{samples} and the domination property.
+The absence of loops proves the next assertion.
+For a label $c$ tested by \eqref{others}, at least $(1-\eta)s$
+points of $G_c$ remain outside $U$. Write $M=\abs{G_c\setminus U}$
+and let $Z$ count the points of $G_c\setminus U$ missed by $E$.
+For $z>0$, expanding the product of $1+z\mathbf1_{x\notin E}$ over $x\in G_c\setminus U$ gives
+\[
+ \mathbb E(1+z)^Z
+ =\sum_{J\subseteq G_c\setminus U} z^{\abs J}\Pr(J\cap E=\varnothing)
+ \le (1+(1-p+\eta)z)^M.
+\]
+Failure at $c$ requires $Z>M-as\ge (1-a/(1-\eta))M$.
+This last coefficient is strictly larger than $1-p+\eta$.
+Consequently, for some sufficiently small fixed $z>0$,
+\[
+  \frac{1+(1-p+\eta)z}{(1+z)^{1-a/(1-\eta)}}<1 ,
+\]
+as is seen by differentiating at zero. Markov's inequality bounds the
+failure probability by the $M$-th power of this ratio. Its sum
+over at most $\abs I n^2$ labels tends to zero.
+\end{proof}
+
+
+In our applications we force some points and sample uniformly among
+the others to reach the desired counts, independently in each block.
+Condition \eqref{avoid} follows if each unforced point has probability
+at least $p-\eta$ of selection. Indeed, if $J$ contains a forced
+point the probability is zero. Within one block with $u$ available
+unforced points of which $w$ are selected, the probability of missing
+$j$ specified points is at most $(1-w/u)^j$ by sampling without
+replacement. Multiplication over the blocks gives \eqref{avoid}.
+
+\section{Survival and failure of closure}
+
+\step{Many edges remain.}
+Given $\abs D\le\nu n$, take $U=D$ in Lemma~\ref{filling}.
+Choose any label $b$ of the indicated type. Force all points
+of $G_b\setminus D$ and complete uniformly at random to $k$ points
+outside $D$. This is possible since $s<k$ and $k<n-\abs D$.
+Every remaining unforced point is selected with probability at least
+$(k-s)/n=p-1/m\ge p-\eta$. The lemma applies.
+For a uniform $k$-set outside $D$, the probability of containing
+the forced set is at least $(p-1/m)^s$ by testing containment
+of those points one at a time. Thus
+\[
+  \frac{\abs{\HH(-D)}}{\binom{n-\abs D}{k}}
+    \ge \tfrac12(p-1/m)^s .
+\]
+Now take $m\to\infty$ and at each step $n$ sufficiently large
+and divisible by $mL$. This proves part 2 along such a sequence.
+
+\step{Selecting an edge for the chains.}
+Consider an arbitrary ordered partition as in part 3.
+Cut each list into consecutive blocks of length $L$ followed by
+a possible shorter tail. Exclude the first full block of each
+list, if any, and all tails. Together with $D$ these form a set
+$U$ of size at most $(1+2L)\delta n=\nu n$.
+The remaining blocks, called available, partition $[n]\setminus U$.
+
+Choose the type of Lemma~\ref{filling}. Apply the second part of
+Lemma~\ref{samples} with the available blocks and singletons for $U$
+to obtain a label $b$ of this type. Force each point of $G_b$ which
+is the only point of $G_b$ in its available block. The discarded
+points of $G_b$ number at most $\eta s$ in $U$ and at most
+$\eta s$ in blocks with two or more such points. This proves
+\eqref{heavy} for every completion.
+
+Assign each available block an integer count from $pL$ to $\rho L$
+so the total is $k$. The interval has integral endpoints,
+and its combined lower and upper limits are $p(n-\abs U)\le k$
+and $\rho(n-\abs U)> k$. At most one point per block is forced.
+Complete independently to each count. Every unforced point
+in an available block is selected with probability at least
+$(pL-1)/L>p-\eta$. Lemma~\ref{filling} produces the desired edge $E$.
+
+\step{Moving to earlier positions.}
+In each chain, use the full block immediately preceding an available
+block as the destination of its selected points. These destinations
+are distinct. First treat the earliest available block of each chain
+and then proceed in increasing order. The preceding block is empty
+when it is needed.
+
+Index $v$ images by the points of the projective plane over
+$\mathbb F_q$. Its $v$ lines each contain $q+1$ points, $q+1$
+lines pass through a point, and any two lines meet. In every
+destination block label the positions by its lines, using each
+line $L/v$ times. For the image indexed by $x$, allow positions
+whose line avoids $x$. There are $(v-q-1)L/v=\rho L$ such
+positions, enough for that block's count. Move the selected points
+to any of these positions without duplication within the image.
+
+Two positions in destination blocks have lines with a common point
+$x$, including when the lines coincide. Both positions miss the
+image indexed by $x$. Positions outside the destination blocks occur
+in no image. Hence no pair meets all images. For two distinct
+indices, only $(q^2-q)L/v<pL$ positions per block are allowed for both,
+because $2q+1$ lines meet at least one of the indices and $p>1-1/q$.
+Each image uses at least $pL$ positions in every destination block,
+so the images are distinct. This proves part 3 of Theorem~\ref{main}.
+
+\step{Parameters for seven edges.}
+One may take $q=2$, $p=14/25$, $a=53/100$, $\eta=1/100$,
+$\nu=1/10000$, and $L=175$. Each available block then sends
+between 98 and 100 points to the preceding block in each image.
+Here $\delta=1/3510000$. The construction uses only existence of the
+finite digraph for each fixed $m$. No small instance of that digraph
+or effective bound on the size of the first family is needed.
+
+\step{Scope and provenance.}
+This is an obstruction to completing an arbitrary family after removing
+a subfamily of small transversal number. It does not contradict the
+conditional amplification theorem in \cite{chains}. Neither the
+coefficient $3/4$ at $r=7$ nor convergence for general fixed $r$
+is settled here. Lidia L\'opez Sanz initiated and directed the project.
+OpenAI Codex (GPT-6) developed the mathematical argument, text and
+checks.
+
+\begin{thebibliography}{4}\small\setlength{\itemsep}{1pt}
+\bibitem{problem}
+T. F. Bloom, ed., \href{https://www.erdosproblems.com/644}{Erd\H os Problem 644},
+also listed on the \href{https://erdosproblemaday.com/problem/644}{open tracker}.
+\bibitem{profiles}
+Plasma AI, \href{https://erdosproblems.ai/wiki/research/erdos_644/block_profile_convergence}
+{Block profile convergence}, research notes on Problem 644.
+\bibitem{chains}
+F. Moreno Ruiz,
+\href{https://github.com/f3rnandomoreno/erdos-644-transversal-bounds/tree/8fe246f3ae9f563ec87a366e42da72de3b3115da/amplification}
+{Amplification along ordered chains}, research repository (2026).
+\bibitem{girth}
+Y. Anbalagan, H. Huang, S. Lovett, S. Norin, A. Vetta and H. Wu,
+\href{https://arxiv.org/abs/1504.03602}{Large Supports are required
+for Well-Supported Nash Equilibria}, arXiv:1504.03602 (2015),
+Theorem 4.4.
+\end{thebibliography}
+\end{document}

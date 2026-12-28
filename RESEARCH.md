@@ -12,6 +12,15 @@ $$
 
 Only the upper bound is claimed as a contribution. The lower bound comes from the complete family. Both questions remain open in this work.
 
+## Convergence and ordered chains, 28 December 2026
+
+The [chain construction](chains/paper.pdf) addresses a possible approach to the second question. [Moreno Ruiz](https://github.com/f3rnandomoreno/erdos-644-transversal-bounds/tree/8fe246f3ae9f563ec87a366e42da72de3b3115da/amplification) proves a conditional amplification result for nearly extremal families shifted within a sublinear number of chains. Can we always order the points and add all missing shifts to a family with linear transversal number, possibly after removing a subfamily with small transversal number?
+
+* This completion is impossible in general, even with relative density $\exp(-o(n))$ in every uniform layer after a small vertex deletion. A single surviving edge can be shifted in $v=q^2+q+1$ ways to produce a violation of $P_v$, yet the initial family has $P_{(q+1)^2}$. Here $q$ is any fixed prime power. The example for $q=2$ applies to seven, eight and nine edges.
+* Samples attached to vertices of [a digraph of large girth](https://arxiv.org/abs/1504.03602) allow one edge in every short list to have much greater density on its own sample than is required of the other edges there. This ensures a common point. The small number of samples damaged by a prescribed vertex deletion can all be excluded from a single edge's tests. The order of the digraph is fixed while enlarging the ground set. Only then do the relative sample sizes tend to zero.
+* A fresh GPT-6 context reviewed the quantifiers, external graph theorem, sampling estimates and movements. It checked the projective-plane intersection counts independently. The [finite tests](chains/README.md) include all five-block count sequences in the seven-edge example.
+* The examples have $\tau\le\lceil k/q\rceil$. They leave the conditional amplification approach open for nearly extremal families. The next question is whether one can force larger transversals by using several blocks with different required densities, and what restrictions a source in the directed graph imposes on these densities.
+
 ## Fourth note. Two choices of an earlier edge
 
 The [fourth paper](cuts/paper.pdf) lowers the coefficient by $11/5840$. At $k=730$ the new estimate is 612. The third note remains useful for smaller $k$. The remaining gap between the leading coefficients is $25/292$.
