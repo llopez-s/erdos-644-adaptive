@@ -10,6 +10,10 @@ $$
 
 For comparison, the [path estimate of F. Moreno Ruiz](https://github.com/f3rnandomoreno/erdos-644-transversal-bounds/blob/master/addenda/path.pdf) has coefficient $3/4$ on $d$ in this setting. With $a=120000$ and $d=12000$ its divisible case gives 99000. The cycle estimate gives 98077. For small $d$ the path estimate can be better.
 
+## Bounded error for large exterior sets
+
+The [addendum](bounded/paper.pdf) improves the error in the displayed bound to an absolute constant. For $2d\ge10^{26}$ one may use $t\le3a/4+2d/3+5$. The [proof and checks](bounded/README.md) include a sufficient threshold. The finite formula below still applies for every admissible $d$.
+
 ## Exact form
 
 Theorem 1 allows $c$ additional vertices in the core. It also permits a separate exterior set $Z$ whose points do not count against $d$. For every subset of $Z$ of size at most twice the maximum edge size, assume all edges meeting that subset can be hit by $s$ points. Take $s=0$ if $Z$ is empty.

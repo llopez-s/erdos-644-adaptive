@@ -12,6 +12,14 @@ $$
 
 Only the upper bound is claimed as a contribution. The lower bound comes from the complete family. Both questions remain open in this work.
 
+## A bounded error for the cycle argument, 28 December 2026
+
+The [addendum](cycle/bounded/paper.pdf) reduces the square-root error below to an absolute constant. In the anchored case without exceptional points, the additive term is at most 5 for $2d\ge10^{26}$. We retain the [finite formula](cycle/README.md) for smaller inputs. Two separate GPT-6 contexts reviewed the argument, including the explicit threshold.
+
+A second moment alone leaves a square-root error. To localize the residual we use a test function with small Fourier support. Pointwise convergence at a fixed real parameter would leave an uncontrolled sum when the parameter depends on both sign vectors. Uniform estimates on a complex disc, followed by Cauchy's estimate and Parseval for each tensor power, give the needed uniformity. Bounding the second factor directly instead of dividing by the first permits a larger Fourier support. The [checks](cycle/bounded/check.py) separate exact arithmetic from sample quadrature.
+
+The term $2d/3$ still requires control of the exterior of an anchor. The next structural question is whether, in a critical family, one can force an appropriate core or use edges far outside every such core to build a different set of seven witnesses.
+
 ## Two further results, 28 December 2026
 
 **Three blocks.** Allowing all assignments of points to blocks improves on the single assignment tested below. The [proof](replies/paper.pdf) classifies two replies with prescribed trace sizes, including the boundary $a=3D>0$. At $k=59$, $p=23$ and $T=49$, tests I and II cover 84 and 106 triples with 64 in common, hence 126 in total. The [general solver](replies/four.py) gives minimum load 50 for $(u,v,z)=(0,0,7)$ in that model. A fixed choice of four edges can therefore obstruct this approach even when all fractional assignments are allowed.

@@ -1,0 +1,307 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=25mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,xcolor,fancyhdr,microtype}
+\usepackage[unicode,colorlinks,hypertexnames=false]{hyperref}
+\definecolor{ink}{HTML}{143B55}
+\definecolor{sea}{HTML}{0B665D}
+\hypersetup{linkcolor=ink,urlcolor=sea,citecolor=sea,
+ pdftitle={A bounded error for two coupled inner products},
+ pdfauthor={OpenAI Codex (GPT-6), project directed by Lidia López Sanz}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\textsc{Transversals in uniform families}}
+\fancyhead[R]{\small\color{ink}Erd\H os problem 644}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\pos}[1]{(#1)_+}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\UU}{\mathcal U}
+\newcommand{\VV}{\mathcal V}
+\newcommand{\DD}{\mathcal D}
+\newcommand{\XX}{\mathcal X}
+\newcommand{\YY}{\mathcal Y}
+\newcommand{\ZZ}{\mathcal Z}
+\newcommand{\tagn}[1]{\textup{\textsf{#1}}}
+\newcommand{\step}[1]{\par\smallskip\noindent\textbf{#1}\enspace}
+\newcommand{\ip}[1]{\mathsf{#1}}
+\setlength{\emergencystretch}{1.2em}
+\allowdisplaybreaks[2]
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\small\color{sea}\sffamily ERD\H OS PROBLEM 644\quad / \quad CYCLE ADDENDUM\quad / \quad 28 DECEMBER 2026\par}
+\vspace{1em}
+{\LARGE\color{ink}\bfseries A bounded error for two coupled inner products\par}
+\vspace{0.9em}
+{\normalsize Project directed by Lidia L\'opez Sanz\par}
+{\small Mathematical work and software by OpenAI Codex (GPT-6)\par}
+\end{center}
+
+\begin{abstract}
+We sharpen the square-root error in the cycle estimate for almost
+cores to a constant. We localize a positive weight by a function
+with small Fourier support. The resulting coefficients converge
+uniformly on a complex disc. This permits evaluation at an inner
+product depending on the two sign vectors themselves.
+\end{abstract}
+
+\section{Statement}
+
+\begin{theorem}\label{bal}
+For all sufficiently large \(N\), if \(F,G\) map \(\{-1,1\}^N\)
+to the unit ball of a finite dimensional real inner product space,
+there are \(x,y\in\{-1,1\}^N\) with
+\[
+ \left|\langle x,y\rangle+\frac N3\langle F(x),G(y)\rangle\right|<6 .
+\]
+The threshold is independent of the dimension and the maps. In
+particular \(N\ge10^{26}\) suffices by Section~\ref{explicit}.
+\end{theorem}
+
+\begin{corollary}\label{core}
+Let a finite family have transversal number \(t\), and suppose every
+subfamily of at most seven edges has a transversal of at most two points.
+Suppose an edge of size \(a\) lies in a set of \(a+t-1\) points and every
+edge has at most \(d\) points outside that set, for an integer
+\(0\le d\le a/4\). Then
+\[
+ t\le 3a/4+2d/3+O(1)
+\]
+with an absolute constant. For \(2d\ge10^{26}\) the additive
+term can be taken to be \(5\).
+\end{corollary}
+
+\begin{proof}[Deduction from Theorem~\ref{bal}]
+For \(2d\ge10^{26}\) use the cycle argument of \cite{cycle},
+Section 3, with \(N=2d\), \(m=4\lfloor a/4\rfloor\) and \(c=s=0\).
+Here \(m\ge4d\). Run its sign construction on \(m\) points of the
+anchor. On the \(h=a-m\) remaining points give the first \(h\) pairs
+of the list \((+,+),(-,-),(+,-)\). In the three rounds these points
+cost at most \(e_1,e_2,e_3\) per query, respectively, where the triple
+for \(h=0,1,2,3\) is respectively
+\[
+ (0,0,0),\quad (1,1,1),\quad (1,1,2),\quad(2,2,2).
+\]
+The two earlier choices of replies still depend separately on the two
+sign vectors. Theorem~\ref{bal} gives \(\abs{w+\gamma/3}<6\) in
+(4) there, so \(r=\lfloor4d/3+6\rfloor\) suffices for the main slots.
+Subtract \(e_i\) from the capacity for \(U_i\) in that proof. With
+\(E=e_1+e_2+e_3\) this gives
+\[
+ t\le\max\{m/2+r+2,\ \lceil 3m/4+(r+E)/2\rceil\}.
+\]
+Indeed if this fails, all three capacities are nonnegative and sum to
+at least \(t-1\). The same signs and product still exclude a second
+point even among the extra slots. Since \(r+4\le m/2\), the second
+term dominates. Use \(E/2-3h/4\le3/4\) and a rounding cost of at most
+\(1/2\). For the bounded range of \(d\) apply the original estimate
+with its error \(\sqrt{2d+6}\) for \(d>0\) and zero for \(d=0\).
+\end{proof}
+
+\section{A localized weight}
+
+Choose positive \(\delta,\rho\) with
+\[
+ \pi/6<2\delta<\arctan(2/3),\quad
+ 1/3<\rho<1/2,\quad
+ \eta=e^{2\rho\delta}(\rho\cos(2\delta)+\sin(2\delta))<1.
+\]
+At \(2\delta=\pi/6,\ \rho=1/3\) the last expression equals
+\(e^{\pi/18}(1/2+\sqrt 3/6)<(5/4)(4/5)=1\), so use continuity.
+Set \(u(v)=\cos(\pi v/(2\delta))\) for \(\abs v\le\delta\)
+and zero elsewhere. Write \(u'\) for the almost everywhere derivative.
+Put
+\[
+ g(h)=(36-h^2)\left|\int_{\mathbb R} u(v)e^{ivh}\,dv\right|^2
+     =\int_{-2\delta}^{2\delta} p(\theta)e^{i\theta h}\,d\theta ,
+\]
+where
+\[
+ p(\theta)=\int_{\mathbb R}
+ \big[36u(v+\theta)u(v)-u'(v+\theta)u'(v)\big]\,dv .
+\]
+The identity for real \(h\) follows by integration by parts and
+multiplication, since \(u\) vanishes at the endpoints. The function
+\(p\) is continuous by continuity of translations in \(L^2\), and
+\(p(0)=(36-(\pi/(2\delta))^2)\int u^2>0\).
+In particular \(g(h)>0\) implies \(\abs h<6\).
+
+For signs \(r_1,\ldots,r_N\) and real \(\abs b\le1/3\), set
+\[
+ W_b=\prod_i(1+br_i),\quad H_b=\sum_i r_i-Nb,\quad
+ r_J=\prod_{i\in J}r_i .
+\]
+Expanding the product in \(W_b e^{i\theta H_b}\) gives
+\begin{equation}\label{expand}
+ \sqrt N W_b g(H_b)=\sum_{J\subseteq[N]}r_J L_{N,|J|}(b),
+ \qquad
+ L_{N,j}(b)=\sqrt N\int_{-2\delta}^{2\delta}
+ p(\theta) A^{N-j} B^j\,d\theta ,
+\end{equation}
+where, writing \(i=\sqrt{-1}\),
+\[
+ A=e^{-ib\theta}(\cos\theta+i b\sin\theta),\qquad
+ B=e^{-ib\theta}(b\cos\theta+i\sin\theta).
+\]
+Each \(L_{N,j}\) extends to an entire function of \(b\) by this integral.
+
+\begin{lemma}\label{lim}
+With \(C=\sqrt{2\pi}\,p(0)>0\) and square root positive at zero,
+\[
+ \epsilon_N=\max_{0\le j\le N}\ \sup_{|b|\le\rho}
+ \left|L_{N,j}(b)-\frac{C b^j}{\sqrt{1-b^2}}\right|
+ \longrightarrow0
+\]
+where the supremum is over the complex disc.
+\end{lemma}
+
+\begin{proof}
+On this disc and \(\abs\theta\le2\delta\), put \(z=\tan\theta\).
+Then \(A\ne0\) and
+\[
+ |B|\le e^{2\rho\delta}(\rho\cos\theta+\abs{\sin\theta})\le\eta<1 ,
+\]
+since the parenthesis increases with \(\abs\theta\) here. Moreover
+\[
+ \frac{\partial}{\partial\theta}\log|A|
+ =-z\,\Re\frac{1-b^2}{1+i b z}.
+\]
+The real part on the right is bounded below by
+\[
+ \frac{1-\rho^2-(1+\rho^2)\rho |z|}{(1+\rho|z|)^2}
+\]
+which is uniformly positive since \(\rho\le1/2,\ |z|\le2/3\).
+Integration from zero therefore gives \(\abs A\le e^{-c\theta^2}\)
+for an absolute \(c>0\). For \(j\le N/2\) integrate the bound
+\(e^{-cN\theta^2/2}\eta^j\) for the product of powers. For \(j>N/2\)
+use \(\eta^j\) alone and \(\sqrt N<\sqrt{2j}\). Thus
+\(\abs{L_{N,j}(b)}\le C_1\sqrt{j+1}\,\eta^j\) with a fixed constant.
+
+For fixed \(j\), substitute \(\theta=v/\sqrt N\). Uniformly for \(b\)
+on the disc and \(v\) in any bounded interval,
+\[
+ A=1-\frac{(1-b^2)v^2}{2N}+O_v(N^{-3/2}),\qquad B/A\longrightarrow b .
+\]
+Thus \(A^N(B/A)^j\) tends there to
+\(e^{-(1-b^2)v^2/2}b^j\). The tails are bounded uniformly by
+integrating \(\|p\|_\infty e^{-cv^2/2}\) for \(N\ge2j\), so
+\[
+ L_{N,j}(b)\longrightarrow p(0)b^j
+ \int_{\mathbb R}e^{-(1-b^2)v^2/2}\,dv
+ =C b^j/\sqrt{1-b^2}
+\]
+uniformly on the disc. The last identity follows from the real
+Gaussian integral by analytic continuation, as \(\Re(1-b^2)>0\).
+The uniform decay bound for \(L_{N,j}\) and the analogous bound
+with \(\rho^j\) for the limit imply convergence uniformly in \(j\).
+\end{proof}
+
+\section{Substitution of the variable inner product}
+
+\begin{proof}[Proof of Theorem~\ref{bal}]
+Take \(x,y\) independent uniform signs on the cube, put \(r_i=x_i y_i\),
+\(K=\langle F(x),G(y)\rangle\) and \(b=-K/3\).
+For each integer \(q\ge0\), Parseval and Cauchy--Schwarz give
+\begin{equation}\label{walsh}
+ \sum_{J\subseteq[N]}|\mathbb E r_J K^q|\le1 .
+\end{equation}
+Indeed, by independence each expectation is the inner product of
+the Walsh coefficients at \(J\) of \(F^{\otimes q}\) and \(G^{\otimes q}\),
+respectively. Both functions have norm at most one pointwise,
+and for \(q=0\) we use constant functions equal to one.
+
+For \(0\le j\le N\) write
+\[
+ L_{N,j}(b)-C b^j/\sqrt{1-b^2}=\sum_{q\ge0}e_{j,q}b^q .
+\]
+Cauchy's estimate on the circle of radius \(\rho\) gives
+\(\abs{e_{j,q}}\le\epsilon_N\rho^{-q}\).
+Thus after substituting \(b=-K/3\) in \eqref{expand},
+\begin{align*}
+ \left|\mathbb E\!\left[\sqrt N W_b g(H_b)
+          -\frac{C W_b}{\sqrt{1-b^2}}\right]\right|
+ &\le\sum_{q\ge0}3^{-q}
+   \max_{0\le j\le N}\abs{e_{j,q}}\sum_J|\mathbb E r_J K^q|\\
+ &\le\frac{\epsilon_N}{1-1/(3\rho)}=o(1).
+\end{align*}
+The series converge absolutely, and \eqref{walsh} avoids any factor
+depending on the number of subsets. In particular the error bound
+is independent of the two maps.
+
+Finally \(W_b>0\), and expansion of \(W_b\) by subsets followed
+by \eqref{walsh} with \(q=|J|\) on each level yields
+\[
+ \mathbb E W_b\ge1-\sum_{j=1}^N3^{-j}\ge1/2.
+\]
+Consequently \(\sqrt N\,\mathbb E[W_b g(H_b)]\ge C/2-o(1)>0\)
+for large \(N\). Some pair has \(g(H_b)>0\), proving the claim.
+\end{proof}
+
+\section{An explicit, conservative threshold}\label{explicit}
+
+Here are details giving \(N\ge10^{26}\) as one sufficient range in
+Theorem~\ref{bal}. Take \(L=2\delta=27/50,\ \rho=17/50\).
+Then \(\tan L<2/3,\ \eta<0.97\). To check these inequalities,
+bound \(\sin L\) above by its Taylor polynomial through degree five,
+bound \(\cos L\) between its degree two and degree four polynomials,
+and use \(e^y\le 1+y+y^2/2+y^3/6+y^4/(24(1-y))\) for \(y=\rho L\).
+Put \(\alpha=\pi/L\), so \(\alpha^2<34\) by \(\pi<22/7\).
+For \(0\le x=|\theta|\le L\), product-to-sum gives
+\[
+ p(\theta)=\tfrac12(36-\alpha^2)(L-x)\cos(\alpha x)
+          +\tfrac{36+\alpha^2}{2\alpha}\sin(\alpha x).
+\]
+Thus \(C>1\), \(\abs p\le20\) by Cauchy--Schwarz in the
+autocorrelation, and \(|p(\theta)-p(0)|\le200|\theta|\)
+by differentiation. The lower bound on the real part in
+Lemma~\ref{lim} is at least \(3/16\), so take \(c=3/32\).
+
+For \(j\ge2000\) the two ranges of that lemma bound
+\(\abs{L_{N,j}(b)}\) by
+\[
+ (200+32\sqrt{j})\,0.97^j<10^{-10}.
+\]
+Indeed \(20\int_{\mathbb R}e^{-3v^2/64}\,dv<200\) in the first
+range and \(40L\sqrt{2j}<32\sqrt j\) in the second.
+The limit has modulus at most \(100\rho^j\).
+
+For \(j<2000\), on \(|v|\le40\) write \(\theta=v/\sqrt N\) and
+\(D=\exp(-(1-b^2)\theta^2/2)\). Then
+\[
+ |A-D|\le4|\theta|^3,\qquad |B-bD|\le5|\theta|.
+\]
+For instance, \(A,B\) are the sum and difference, respectively,
+of \((1\pm b)e^{i(\pm1-b)\theta}/2\). Use the exponential
+remainder \(e^{|z|}|z|^{m+1}/(m+1)!\) through degree \(m=2\)
+for \(A\), zero for \(B\), and one for \(D\), with
+\(|b|\le1/2,\ |\theta|\le1/100\).
+All factors have modulus at most one. Replacing them one at a time
+by \(D\) or \(bD\) costs at most
+\(4N|\theta|^3+5j|\theta|\le656000/\sqrt N\).
+Thus the integral error on this interval is at most
+\(80(20\cdot656000+200\cdot40)/\sqrt N<1/1000\).
+The two tails together cost at most
+\(80\int_{40}^\infty e^{-3v^2/64}\,dv<10^{-10}\).
+Consequently \(\epsilon_N<1/500\). The error after substitution
+is below \(51/500<C/2\), as required.
+
+\step{Scope.}
+This sharpens the error in a conditional bound. The existence of
+suitable cores for general families in
+\href{https://erdosproblemaday.com/problem/644}{Erd\H os problem 644}
+remains unproved here. Lidia L\'opez Sanz directed this project.
+OpenAI Codex (GPT-6) developed the mathematical argument and text.
+
+\begin{thebibliography}{1}\small
+\bibitem{cycle} L. L\'opez Sanz (project direction) and OpenAI Codex
+(mathematics and software),
+\href{https://github.com/llopez-s/erdos-644-adaptive/blob/780ad032a3ad7b6a19982e46ab27719bf1e29093/cycle/paper.pdf}
+{Balancing exterior intersections for the seven-edge transversal problem},
+28 December 2026.
+\end{thebibliography}
+\end{document}
