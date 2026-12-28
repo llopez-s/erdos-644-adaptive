@@ -1,16 +1,29 @@
 # Research record
 
-**28 December 2026.** This note records a partial answer to [problem 644](https://erdosproblemaday.com/problem/644), listed as open in the [community catalogue](https://github.com/teorth/erdosproblems/blob/main/data/problems.yaml). The main theorem and the complete derivation are in the [fourth note](cuts/paper.pdf).
+**28 December 2026.** This note records a partial answer to [problem 644](https://erdosproblemaday.com/problem/644), listed as open in the [community catalogue](https://github.com/teorth/erdosproblems/blob/main/data/problems.yaml). The main theorem and the complete derivation are in the [fifth note](balances/paper.pdf).
 
 ## Target
 
 Write $f(k,r)$ for the largest possible transversal number of a family of $k$-sets in which every subfamily of at most $r$ edges has a transversal of at most two points. The two questions are whether $f(k,7)=(3/4+o(1))k$ and whether $f(k,r)/k$ has a limit for every fixed $r\ge3$. The theorem here gives
 
 $$
-\lceil 7k/4\rceil-k \le f(k,7) \le \min\{\lceil 61k/73\rceil+2,\lceil 67k/80\rceil+1\}.
+\lceil 7k/4\rceil-k \le f(k,7) \le \lceil 637k/764\rceil+1.
 $$
 
 Only the upper bound is claimed as a contribution. The lower bound comes from the complete family. Both questions remain open in this work.
+
+## A two-sided trace estimate, 28 December 2026
+
+The [fifth note](balances/paper.pdf) gives a self-contained derivation. A graph on the points records which pairs hit the chosen edges. If $s$ edges have empty common intersection, covering all such pairs with $7-s$ small blocks would contradict local two-coverability after taking one reply disjoint from each block. This accounting lets a separate argument use a reply without paying for every edge that helped choose it.
+
+* We keep only two initial replies to a carefully chosen triple. Some earlier computations used many more. Reading the dependencies of the final empty clause removed entire queries, including the opposite orientation. The [certificate](balances/certificate.txt) uses 209 arithmetic conflicts and 65 steps of unit propagation.
+* The first candidate query forced one of the last two loads below its direct threshold. This lost cases where both slightly exceeded it. For the new choice, an earlier edge bounds their simultaneous excesses, with a shared gain for any extra trace removed. Each remaining cut lies in an interval and the two cuts must sum to a prescribed amount. We test both upper endpoints together. The third choice redistributes some mass into a private part.
+* [Crick](https://github.com/Keven-Crick/erdos644-r7-61-73-and-request-barriers) reports a Lean proof of $\lceil61k/73\rceil+1$ building on the [fourth note](cuts/paper.pdf). We adapt his grouped rounding to the new inequalities. Only one private count may be fractional. Rounding two double counts up and reserving the remaining budget for the third controls the sizes of two cuts together. A parity argument converts the three colour balances to an integer assignment even when the target balance is negative.
+* The proof is over all positive integer ranks, including infinite families via finite witnesses. The numerical contradiction alone has been compiled in Lean. Three separate AI reviews examined the set-theoretic argument, the exact translation and the numerical Lean proof. One review found that a draft list of required products for C5 and C6 omitted two products already covered by the proposed masks. The [corrected list](balances/responses.tex) is checked against all allowed incidence types.
+
+**Failure of simple parameter tuning.** A solver produced two rational vectors which [certify a whole interval](balances/BOUNDARY.md) of feasible numerical profiles. Each clause has a fixed literal true at the lower endpoint and true at the upper endpoint after closing strict inequalities. This proves feasibility by interpolation up to the open endpoint, even with the auxiliaries for the minima. The profiles are not known to be realizable by families.
+
+**Next step.** In the pair test for the first colour, bound the part of the earlier trace left inside the next reply by its actual contact with the first double. This can save mass after cancellation. A second difficulty occurs when the lower endpoint of the first cut exceeds the cap needed for the intersection gap. A useful test would use another earlier edge just in this regime. For convergence the next question remains whether nearly extremal families admit a replacement by shifted families preserving their rank and transversal number up to sublinear errors.
 
 ## Convergence and ordered chains, 28 December 2026
 

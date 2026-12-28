@@ -2,20 +2,21 @@
 
 **Partial result on [Erdős Problem 644](https://www.erdosproblems.com/644) · 28 December 2026**
 
-[Main result (PDF)](cuts/paper.pdf) · [Verification guide](cuts/README.md) · [Numerical statement in Lean](cuts/Statement.lean) · [Eight local edges](eight/paper.pdf) · [Eight prescribed edges](obstruction/paper.pdf) · [Ordered chains](chains/paper.pdf) · [First paper](paper.pdf) · [Research notes](RESEARCH.md) · [Problem tracker](https://erdosproblemaday.com/problem/644)
+[Main result (PDF)](balances/paper.pdf) · [Verification guide](balances/README.md) · [Numerical statement in Lean](balances/Statement.lean) · [Eight local edges](eight/paper.pdf) · [Eight prescribed edges](obstruction/paper.pdf) · [Ordered chains](chains/paper.pdf) · [First paper](paper.pdf) · [Research notes](RESEARCH.md) · [Problem tracker](https://erdosproblemaday.com/problem/644)
 
-Suppose every subfamily of at most seven edges in a $k$-uniform hypergraph has a transversal of at most two points. For every integer $k \ge 1$ the third and fourth notes together give
+Suppose every subfamily of at most seven edges in a $k$-uniform hypergraph has a transversal of at most two points. For every integer $k \ge 1$ the fifth note gives
 
 $$
-\tau \le \min\left\{ \left\lceil\frac{61k}{73}\right\rceil+2,\ \left\lceil\frac{67k}{80}\right\rceil+1 \right\}.
+\tau \le \left\lceil\frac{637k}{764}\right\rceil+1.
 $$
 
 The result also applies to infinite families. If the hypothesis is tested only on seven distinct edges, use the maximum of this bound and 6 for families with fewer than seven edges.
 
-The complete family gives a lower leading coefficient of $3/4$. The new upper coefficient is $61/73 = 0.83561643\ldots$. The additive term increases by one, so either estimate can be better at a given $k$. At $k=730$ the new bound gives 612 instead of 613. The conjectured asymptotic and the existence of a limit for every fixed sample size remain open here.
+The complete family gives a lower leading coefficient of $3/4$. The new upper coefficient is $637/764 = 0.83376963\ldots$, exactly $1/2292$ above $5/6$. Compared with [Crick's $61/73$ bound with additive one](https://github.com/Keven-Crick/erdos644-r7-61-73-and-request-barriers), the decrease is $103/55772$. At $k=764$ the upper bound decreases from 640 to 638. The conjectured asymptotic and the existence of a limit for every fixed sample size remain open here.
 
 | Note | Upper bound | Main ingredients |
 | --- | --- | --- |
+| [Fifth](balances/paper.pdf) | $\lceil 637k/764\rceil+1$ | Simultaneous control of two loads, integer colour balances and grouped rounding |
 | [Fourth](cuts/paper.pdf) | $\lceil 61k/73\rceil+2$ | Cutting private regions and using two earlier edges to bound the trace of a reply |
 | [Third](seven/paper.pdf) | $\lceil 67k/80\rceil+1$ | Cutting three intersections while covering a prescribed trace of an earlier reply |
 | [Second](supplement/paper.pdf) | $\lceil 346k/413\rceil+1$ | Two gaps in the intersection sizes and a simultaneous restriction on three contacts |
@@ -23,19 +24,21 @@ The complete family gives a lower leading coefficient of $3/4$. The new upper co
 
 ## Check the main result
 
-The [fourth paper](cuts/paper.pdf) is self-contained. In the directory [cuts](cuts/), run the following with Python 3.12 and its standard library.
+The [fifth paper](balances/paper.pdf) is self-contained. In the directory [balances](balances/), run the following with Python 3.12 and its standard library.
 
 ~~~
 python -IB -S independent_check.py --compare
 python -B -S verify.py
-python -B -S -m unittest -v test_verify test_independent_check
+python -B -S -m unittest -v test_verify test_independent_check test_choices test_rounding
 python -B -S masks.py
-python -IB -S rounding.py
+python -B -S boundary.py
 ~~~
 
-Both implementations check the same proof with 428 integer combinations and 271 propagation steps. The first independently derives the 917 rows and 681 initial clauses. The [verification guide](cuts/README.md) explains how to check the arithmetic contradiction in Lean 4 over the 34 geometric coordinates. The argument from the family to these coordinates is in the paper.
+Both implementations check the same proof with 209 integer combinations and 65 propagation steps. The first independently derives the 294 rows and 192 initial clauses. The [verification guide](balances/README.md) explains how to check the arithmetic contradiction in Lean 4 over the 13 geometric coordinates. The argument from the family to these coordinates is in the paper.
 
-For the [third note](seven/paper.pdf) use the [corresponding guide](seven/README.md).
+The [endpoint certificate](balances/BOUNDARY.md) gives a feasible real profile for every coefficient from $5/6$ up to, but excluding, $637/764$ in precisely the same system. Further improvement in this interval needs different information or a different choice of cuts. The profiles are numerical witnesses only.
+
+The [fourth note](cuts/README.md) and [third note](seven/README.md) have separate verification guides.
 
 ### Correction to the first three notes, 28 December 2026
 
@@ -134,4 +137,4 @@ The recorded environment was CPython 3.12.4 on Windows, Z3 5.5.0.0 and python-sa
 
 The paper builds on [Fon-Der-Flaass, Kostochka and Woodall](https://doi.org/10.1016/S0012-365X(99)00114-4) and recent work by [Xiang](https://github.com/xccElephant/erdos-644-transversal-bounds), [Crick](https://github.com/Keven-Crick/erdos-644-property-7-2-upper-bound), [Moreno Ruiz](https://github.com/f3rnandomoreno/erdos-644-transversal-bounds) and [Lopez](https://github.com/Javilop/erdos-644-local-transversals). [Crick, version 1.0.1](https://github.com/Keven-Crick/erdos-644-r7-499-595-upper-bound) reports $499/595$. Relative to that claim the first note decreases the coefficient by $18/22015$ and the second by $31/35105$. [Osorio Oviedo](https://github.com/osvo/erdos-644-three-blocks/tree/main/offsets) reports $57/68$, exceeding $346/413$ by $13/28084$. The third paper improves on $57/68$ by $1/1360$ and on $346/413$ by $9/33040$. The fourth improves on $67/80$ by $11/5840$. Crick flags a gap in the reported $499/595$ derivation in his [companion repository](https://github.com/Keven-Crick/erdos-644-two-beyond-three-quarters). The proofs here use full avoidance of the specified traces and assume none of those upper bounds. The comparison does not certify priority.
 
-Lidia López Sanz initiated and directed the project. OpenAI Codex (GPT-6) developed the mathematical argument, manuscript, experiments and code. A separate GPT-6 context attempted to refute the argument, independently checked the numerical system and certificate, and contributed the redundancy observation at the end of Section 7 of the first paper. A further context reviewed the second paper and supplied additional checks and the all-size allocation in Lemma 13. Reviewers of the third paper independently reconstructed the inequality system and audited its formal translation. Fresh reviewers of the fourth note independently transcribed its constraints and checked its Lean translation. The companion paper was reviewed in another GPT-6 context, which also supplied the equality example in the weighted lemma. No independent human review is claimed.
+Lidia López Sanz initiated and directed the project. OpenAI Codex (GPT-6) developed the mathematical argument, manuscript, experiments and code. A separate GPT-6 context attempted to refute the argument, independently checked the numerical system and certificate, and contributed the redundancy observation at the end of Section 7 of the first paper. A further context reviewed the second paper and supplied additional checks and the all-size allocation in Lemma 13. Reviewers of the third paper independently reconstructed the inequality system and audited its formal translation. Fresh reviewers of the fourth note independently transcribed its constraints and checked its Lean translation. For the fifth note, separate GPT-6 contexts reviewed the combinatorial proof, reconstructed the 294 rows in dense integer form and audited the numerical Lean translation. The companion paper was reviewed in another GPT-6 context, which also supplied the equality example in the weighted lemma. No independent human review is claimed.
