@@ -80,6 +80,43 @@ python verify.py new-proof.txt
 
 The manuscript can be typeset with **tectonic paper.tex** in this directory. The source includes [pivots.tex](pivots.tex), [responses.tex](responses.tex), [forcing.tex](forcing.tex) and [closing.tex](closing.tex).
 
+## Experiments below the 5/6 bound
+
+These two experiments are independent of the proof above. Run them in this directory with standard Python.
+
+~~~
+python -IB -S -X utf8 check_rescaling.py
+python -IB -S -X utf8 symmetric_replies.py
+~~~
+
+### Changing the numerical parameter
+
+[The rescaling check](check_rescaling.py) compares its source for the constraints to [conditions.py](conditions.py). Apart from naming the function and qualifying its class, the only change makes $K$ a real variable in place of $6$, with $f=1$. The trial ratio is $1-1/K$. The resulting system has 52 coordinates, 300 nonconstant atoms and 193 clauses, including the clauses that define the minima.
+
+[Four rational vectors](rescaling.txt) are given in variable order, starting with $K$. The first two witness $[4,5]$, the last two $[5,6)$. The two witnesses at $5$ may differ. In each clause the checker finds a single literal that holds at both ends of a segment, allowing a strict inequality to become equality only at the omitted right end. Each row is affine in the full vector, so the same literal holds along the linear interpolation. This proves feasibility of this particular numerical system throughout $[4,6)$. As a negative control the checker rejects the second pair for the closed interval.
+
+With the [optional dependencies](requirements-discovery.txt) above, the following command searches for new vectors using Z3, checks them using rational arithmetic and writes only the four vectors to standard output. The search imposes a disjunction of paired endpoint tests for each clause. A timeout is inconclusive, and different runs may find different valid vectors.
+
+~~~
+python check_rescaling.py --search
+~~~
+
+The paper justifies the transfer from set families at $K=6$. One delicate step occurs in the [pair query in the proof of the gap](pivots.tex). Write $\sigma$ for the sum of the three doubles. When they all exceed $Q/2$ and are at most $Q$, test (S) becomes $\sigma>3Q-T=2K-5$ with $Q=K-2$ and $T=K-1$. At $K=6$ this contradicts the query bound $\sigma\le K+1$.
+
+For $5<K<6$ these two inequalities are compatible even if both new doubles strictly exceed the starting one. Take $s=(K+7)/6$ and give each new double the query cap $t=(K+1-s)/2$. Then $Q/2<s<t<2Q/3$ and $s+2t=K+1>2K-5$. This example concerns only that step. Neither the triple nor the interpolated vectors establish the existence of a counterexample family.
+
+### Two symmetric replies
+
+[The incidence test](symmetric_replies.py) uses four sets $A,B,R,S$ of size 59 with $|A\cap B|=23$. Each of $R,S$ avoids $A\cap B$, takes 23 points in each exclusive side and has 13 points outside $A\cup B$. The overlap of $R,S$ in the two sides and the exterior has sizes $x,y,z$, respectively. Both sides have size 36, so $10\le x,y\le23$ and $0\le z\le13$.
+
+Each type of point gets a three-bit mask indicating its assigned blocks. The program checks that whenever two points together hit all four sets, their masks share a block. The loads are
+
+$$
+(23+x+y+z,\ 26+x+y,\ 26+x+y).
+$$
+
+For this assignment a cap of 49 holds exactly when $x+y\le23$ and $x+y+z\le26$. This gives 50 of the 2,744 integer triples. When $x=y=10$, increasing $z$ from 6 to 7 takes the first load from 49 to 50. Other assignments may work where this one fails. This is a local calculation, with no assertion about the transversal number of a family satisfying the seven-edge condition.
+
 ## Attribution
 
 Lidia López Sanz initiated and directed this project. OpenAI Codex (GPT-6) developed the mathematical argument, experiments, code and text. Separate GPT-6 contexts attempted to refute the set-theoretic proof, reconstructed the arithmetic and audited the Lean translation. No independent human review is claimed. The paper explains its use of [Crick's grouped rounding](https://doi.org/10.5281/zenodo.25719385), [Osorio Oviedo's assignment](https://github.com/osvo/erdos-644-three-blocks/tree/main/offsets) and earlier work.

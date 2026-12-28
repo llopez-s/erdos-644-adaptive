@@ -12,6 +12,12 @@ $$
 
 Only the upper bound is claimed as a contribution. The lower bound comes from the complete family. Both questions remain open in this work.
 
+## Testing the 5/6 argument below its threshold, 28 December 2026
+
+Two [reproducible experiments](sixth/README.md#experiments-below-the-56-bound) distinguish the limitations of individual calculations from the open problem. Merely making $K$ a variable in the numerical system gives feasible profiles for every $4\le K<6$. The [checker](sixth/check_rescaling.py) verifies this on two whole intervals by rational interpolation, with separate witnesses allowed at their common endpoint. The manuscript's transfer from families would also need a new argument below 6, as the calculation with test (S) in the linked discussion shows.
+
+For two replies with equal trace sizes on each side, a [fixed three-block assignment](sixth/symmetric_replies.py) covers every hitting pair but stays within the trial load on just 50 of 2,744 overlap triples. For the other triples one can investigate masks chosen after the overlaps are known. Neither experiment gives a lower bound or changes the theorem.
+
 ## Accounting for exterior intersections, 28 December 2026
 
 The [almost-core note](cores/paper.pdf) improves the coefficient of uncontrolled exterior points in [the anchored estimate (13)](https://erdosproblems.ai/wiki/research/erdos_644/almost_cores). We first tried to prescribe all seven Fano templates. The cost of the exterior across those templates was too large. Instead a second edge avoids half of the first core trace and a set $Y$ off the first edge. The third edge avoids the other half. It must also avoid the exterior intersection of the first two edges. Each point in that intersection lowers the size of their union, so one fewer point of $Y$ needs to be excluded. Three edges now suffice to fix the sizes of the last four queries.
