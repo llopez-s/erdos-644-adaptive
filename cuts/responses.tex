@@ -1,0 +1,392 @@
+\section{Three coordinated replies}\label{responses}
+
+Fix a minimizing triple \(B,C,E\) from Lemma~\ref{min}. Denote
+\(BE,BC,CE\) by \(\XX,\YY,\ZZ\) of sizes \(x,y,z\), respectively.
+The parts private to \(B,C,E\) are \(\DD,\UU,\VV\) of sizes
+\(D=K-x-y,\ u=K-y-z,\ v=K-x-z\). Use subscripts for traces,
+so \(\XX_G=\XX\cap G\). Define
+\[
+  g=z+f-x,\qquad g'=z+f-y .
+\]
+A reply \(R\) missing \(\YY\) has parameters
+\[
+  h_R=\abs{BR},\quad c_R=\abs{CR},\quad j_R=\abs{\ZZ_R},
+  \quad a_R=\abs{\VV_R},\quad e_R=K-h_R-c_R-a_R .
+\]
+The last is its size outside \(B\cup C\cup E\). For \(I\) only, these
+definitions are read with \(C,E\) interchanged.
+
+\step{First reply \(G\).}
+Query \(\YY,\DD\) and all but \(\lfloor\pos{g} N_*\rfloor\) points of
+\(\ZZ\). If \(g<0\), add \(\ceil{-gN_*}\) points of \(\UU\).
+Add one point of \(\XX\). The cost fits since \(y+D+z=T+g\).
+Now \(h_G<x,\ c_G\le85-x-y\). The good triple \(B,C,G\)
+has sum \(y+h_G+c_G\le85\).
+If \(c_G<x\), at least one of \(h_G,c_G\) is small. This improves the
+middle or the largest entry, since one double is \(y\) and both other
+sizes are below \(x\). Thus \(c_G\ge x\). By \eqref{S},
+\[
+  h_G<y+c_G-P\le48-x .
+\]
+
+In fact \(g>0\). Otherwise apply \eqref{F} with
+\((p,q,r)=(x,y,z)\) and \((h,a,b,d)=(h_G,c_G,a_G,0)\).
+If \(y+z+h_G\le T\), use row II. We have \(x+c_G\le85-y<T\),
+\(K+x+h_G<121,\ 2y+z+h_G+a_G\le K+y+z\le121\),
+and \(K+x+y+h_G+a_G\le2K+y<3T\), since \(h_G+a_G\le K-x\)
+and \(y+z<48\). Otherwise \(z>13+x-y\). Row III works using
+\(y+a_G\le y+K-x-z<60\), \(z+h_G<48\) and the same bounds.
+Consequently
+\begin{equation}\label{range}
+ x\ge y>25,\qquad 2x+y\le85,\qquad x-f<z<x+y-P .
+\end{equation}
+In particular \(x<30,\ y\le85/3,\ 0<g\le g'<x-25\).
+
+\step{Reply \(F\) with disjoint traces.}
+Take \(\YY\), then \(\max(DN_*+1,h_GN_*)\) points of \(\XX\)
+including \(\XX_G\). Set \(\ell=\pos{h_G-D}<y-25\).
+Take \(\ceil{(z-g-\ell)N_*}\) points of \(\ZZ\) including \(\ZZ_G\).
+Indeed \(D<x,\ 2g+\ell<3(y-25)\le10<z\) and \(y+D+\ell+z-g-\ell=T\).
+In particular \(BF\) and \(BG\) are disjoint, as are \(\ZZ_F,\ZZ_G\).
+For \(i=\abs{\XX_F}\) we have
+\[
+ 0\le i\le h_F<x,\quad h_F-i\le D,\qquad i\le x-\max(h_G,D).
+\]
+Here \(j_F\le g+\ell,\ c_F\le85-x-y+\ell\). Again \(c_F\ge x\),
+since \(c_F<x\) would give \(h_F+c_F+y<2x+y\le85\) and improve
+the choice. Here \(h_F\le x-\ell\), since the cut in
+\(\XX\) covers at least \(D+\ell\). Hence \(y+c_F+h_F\le85\).
+All three doubles are below \(Q\), with \(c_F<60-x\).
+Applying \eqref{S} gives
+\[
+ h_F<y+c_F-P\le48-x+\ell<23+y-x\le23 .
+\]
+
+\step{Reply \(I\) and nesting.}
+Interchange \(C,E\) in the first query. Before taking a reply
+choose the \(\lfloor g'N_*\rfloor\) unqueried points of \(\ZZ\) to
+contain \(\ZZ_G\), then as much of \(\ZZ_F\) as possible.
+This is the only dependence of this query on \(G,F\).
+The resulting \(I\) satisfies \(h_I<y,\ y\le c_I\le85-x-y\)
+and \(h_I<x+c_I-P\). Indeed if \(c_I<y\), the middle of
+\(B,E,I\) is smaller than \(y\), and its sum is at most \(85\)
+in all cases. The following are upper bounds for the sizes
+of the indicated unions.
+\begin{align}
+ \abs{\ZZ_G\cup\ZZ_I}&\le \min(j_G+j_I,g'), \label{span1}\\
+ \abs{\ZZ_I\cup\ZZ_F}&\le \min(j_I+j_F,\max(g',j_G+j_F)).\label{span2}
+\end{align}
+For the latter, either all of \(\ZZ_F\) fits or the entire unqueried
+part lies in \(\ZZ_G\cup\ZZ_F\).
+
+\step{Four further necessary tests.}
+We record the exact loads so the role of disjointness is visible.
+No list of inequalities in this paragraph can hold in full.
+First put \(A=x+u+j_G+j_F,\ B'=y+\min(a_G,a_F)+j_G\).
+For \(B,C,E,G,F\) the two forbidden fits are
+\begin{align}
+ &A\le T,\quad B'\le T,\quad A+B'+h_F-i\le2T, \tag{R1}\label{r1}\\
+ &x+u+j_F\le T,\qquad B'+h_F\le T . \tag{R2}\label{r2}
+\end{align}
+Indeed, every pair lies in one of
+\[
+ \XX\times\UU,\quad \XX_G\times\ZZ_F,\quad
+ (BF)\times\ZZ_G,\quad \YY\times(\VV_G\cap\VV_F).
+\]
+This follows by checking the pairs of \(B,C,E\) against \(G,F\).
+For \eqref{r1} start with
+\(\XX\cup\UU\cup\ZZ_G\cup\ZZ_F\)
+and \(\YY\cup(\VV_G\cap\VV_F)\cup\ZZ_G\),
+then split \(\DD_F\) freely. For \eqref{r2} remove \(\ZZ_G\)
+from the first block and include all of \(BF\) in the second.
+
+For \(B,C,E,F\) alone, another forbidden fit is
+\begin{equation}
+ y+i+j_F+a_F\le T,\quad z+i+D\le T,\quad x+u+j_F\le T .
+ \tag{R3}\label{r3}
+\end{equation}
+Use \(\YY\cup\XX_F\cup\ZZ_F\cup\VV_F\),
+\(\ZZ\cup\XX_F\cup\DD\),
+\(\XX\cup\UU\cup\ZZ_F\).
+The last forbidden fit is
+\begin{equation}
+\begin{gathered}
+ y+a_F+j_F\le T,\quad z+h_F\le T,\quad x+u+j_F\le T,\\
+ K+x+h_F+j_F\le2T,\qquad 2K+i+2j_F+a_F\le3T .
+\end{gathered}\tag{R4}\label{r4}
+\end{equation}
+Start with \(\YY\cup\VV_F\cup\ZZ_F\),
+\(\ZZ\cup\DD_F\cup\XX_F\), \(\XX\cup\UU\cup\ZZ_F\).
+Split an extra copy of \(\YY\) between the last two blocks and
+distribute \(\DD\setminus F\) freely. The last two tests ensure room.
+Both assignments cover
+\(\XX_F\times C,\ \ZZ_F\times B,\ \XX\times\UU_F,\ \ZZ\times\DD_F,\ \YY\times\VV_F\).
+The tests \eqref{r1}, \eqref{r3}, \eqref{r4} use the constructions
+in \cite{lopez} with the actual traces retained.
+
+\subsection{Two additional restrictions}
+
+\begin{lemma}[A second query at either of two pairs]\label{seven}
+In local order \(B,C,E\), let \(l=\abs{BE}, r=\abs{BC}\).
+Use \(l=x,r=y\) for \(G\), and interchange \(C,E\) for \(I\),
+so \(l=y,r=x\). Put \(h=h_R,\ c=c_R\) for the corresponding reply.
+Then
+\[
+ r+z+h>T\qquad\text{or}\qquad c+r+z-25>Q .
+ \tag{J}\label{joint}
+\]
+\end{lemma}
+\begin{proof}
+This refines the comparison in Lemma 7 of \cite{lopez}.
+Suppose both inequalities fail. Query \(BC,CE,BR\), adding points of
+\(B\) until the whole query has \(\ceil{TN_*}\) points. For the reply \(H'\) put
+\(a=\abs{CH'}, b=\abs{BH'}\). Then
+\[
+ a\le K-r-z,\qquad b\le z+f,\qquad r+a+b\le85 .
+\]
+Both \(a,b\) are below \(Q\) by \eqref{range}.
+Exactly one of them is at least \(y\). If both are below \(y\),
+the good triple \(B,C,H'\) improves the middle. If both are
+at least \(y\), its three large doubles contradict \eqref{S}.
+
+If \(a\ge y\), then \(b<r+a-P\le36-z\).
+Use row III of \eqref{F} for \(B,C,E,H'\), with doubles \(l,r,z\).
+In the table's notation \(h_{\rm tab}+d_{\rm tab}=b\),
+\(a_{\rm tab}=a\), \(b_{\rm tab}\le K-l-z\).
+Indeed \(z+b<36,\ l+a\le85-r<T,\ r+K-l-z<T\), and
+\(l+b<48<Q\), using \(z>\max(l,r)-f\).
+
+If \(b\ge y\), then \(b\ge l\). This is immediate when \(l=y\).
+When \(l=x,\ r=y\), the alternative \(b<x\) would improve
+the largest entry of a triple with middle \(y\).
+Now \(a<r+b-P\le r+z-25\). Apply \eqref{F} to
+\(B,C,R,H'\) with doubles \(c,r,h\). Here
+\(h_{\rm tab}+d_{\rm tab}=a,\ a_{\rm tab}=b,\ b_{\rm tab}\le K-a-b\).
+We have \(c+b\le85-l-r+z+f<60\), and \(c+a\le Q\)
+by hypothesis. If \(r+h+a\le T\), row II fits since
+\[
+ 2r+h+K-b\le2T,\qquad 2K+c+r-b\le3T .
+\]
+For the first use \(h\le T-r-z,\ r-z<f,\ b\ge l>2f\).
+For the second use \(c+r-b\le85-2l<P\).
+Otherwise \(a>T-r-h\ge z>r-f\) and
+\(b>a+P-r\), hence \(a+b>r+f\).
+Now \(r+b_{\rm tab}\le T\), and \(h+a<l+r+z-25<52\).
+Row III gives the contradiction.
+\end{proof}
+
+\begin{lemma}[Small trace test]\label{small}
+For the good triple with \(p=c_I,\ q=x,\ r=h_I\) put
+\[
+ \begin{gathered}
+ h_0=\max(2p-Q,p+q+r-T),\qquad j_0=h_0+K-p-q,\\
+ c_0=Q-p,\qquad w_0=\max(y,P-q+c_0),\\
+ a_0=2w_0+\pos{c_0-h_0}.
+ \end{gathered}
+\]
+The following conditions cannot all hold.
+\[
+ \begin{gathered}
+ p,q\ge y,\quad q\le U,\quad j_0<y,\quad p+q\le P+y,\quad
+ 2q+r\le Q+y,\\
+ r+f\le w_0,\qquad q+r+2f\le a_0,\qquad p+3f\le a_0 .
+ \end{gathered}
+\]
+\end{lemma}
+\begin{proof}
+We have \(p\le85-x-y<35\) and \(q+r<48\), the latter since
+\(r+f\le j_0<y\) and \(x+y\le170/3\).
+Use the notation of \eqref{F}. Query \(P_2,P_3\) and cut
+\(p-h_0\) from \(P_1\) and \(\pos{K-q-r-(T-p)}\) from \(Q_1\),
+rounding up. Here \(0\le h_0\le p\). According as the last cut vanishes
+or is positive, the cost before rounding is \(p+q+r-h_0\) or
+\(2p+f-h_0\), both at most \(T\).
+
+For a reply we have \(h\le h_0,\ a\le T-p\) and
+\(C=h+d\le j_0<y\). The new good triple with doubles \(q,a,C\)
+forces \(a\ge y\) by minimality, since \(a<y\) would improve
+the middle. We have \(a<Q\) and \(C\le24\) by \eqref{gap},
+so \eqref{S} gives \(C<q+a-P\).
+If \(C\le c_0\) and \(q+r+C\le T\), row II fits. In particular
+\[
+ 2q+r+C+b\le2q+r+K-a\le2T,\qquad
+ K+p+q+C+b\le2K+p+q-a\le3T .
+\]
+If \(C\le c_0\) and \(q+r+C>T\), then
+\(q+b\le q+K-a-C<2q+r+f-y\le T\).
+Also \(r+C<T\) since \(r<24,\ C\le24\). Thus row III fits.
+In the remaining case \(C>c_0\) we have
+\(a\ge w_0,\ d\ge\pos{c_0-h_0}\).
+Now \(h+b+d\le K-a\), so \(r+h+b+d\le T\)
+and \(2h+2b+d\le2K-a_0\). The last two conditions
+on \(a_0\) give the last two load bounds in row IV.
+\end{proof}
+
+\section{Comparing replies}\label{compare}
+In this section \(B,C,E\) and the named regions refer to the local order
+in each row of the table. Use \(l=\abs{\XX},\ r=\abs{\YY}\).
+The local \(u,v\) are \(K-r-z,K-l-z\), respectively.
+The two earlier replies used in a row are \(R,A\).
+\[
+\begin{array}{c|c|cc|cc|c}
+\text{row}&\text{local order}&l&r&R&A&\text{union bound }s\\ \hline
+GI&B,C,E&x&y&G&I&\eqref{span1}\\
+IG&B,E,C&y&x&I&G&\eqref{span1}\\
+IF&B,E,C&y&x&I&F&\eqref{span2}
+\end{array}
+\]
+Thus \(R\) meets \(B\) only in \(\XX\) and \(A\) avoids \(\XX\).
+In local coordinates denote their data by
+\[
+ (h,c,g_0,a,e)=(h_R,c_R,j_R,a_R,e_R),\qquad
+ (m,n,j,\_,e_A)=(h_A,c_A,j_A,a_A,e_A).
+\]
+In particular \(m=\abs{BA},\ n=\abs{EA},\ a=\abs{\VV_R}\).
+Each row has its own new reply. No local contradiction needs all
+the replies simultaneously.
+
+\step{Reserving a cut in \(\YY\).}
+Define
+\[
+ \mu=r-Q/2,\qquad
+ k_0=T-l-u-\mu=z-l+Q/2-f,\qquad
+ \rho_0=k_0-s .
+\]
+Thus \(k_0=z+f-l+1/2\ge g_0\) and \(k_0<z\).
+Unlike the comparison in \cite{third}, we always reserve the positive
+amount \(\mu\) in \(\YY\). This allows us to apply Lemma~\ref{yard}.
+Set
+\[
+ \omega=\pos{-\rho_0},\quad
+ \lambda=\min\{\pos{\rho_0},Q-h-l,e_A\},\quad
+ \delta=e_A-\lambda .
+\]
+Here \(h+l<48<Q\). Query \(\XX,\UU\), then amounts \(\mu\) of
+\(\YY\), \(k_0-\lambda\) of \(\ZZ\) and \(\lambda\) of \(A\)
+outside \(B\cup C\cup E\), each rounded up. In \(\ZZ\) take all of
+\(\ZZ_R\) and then as much of \(\ZZ_A\) as possible.
+Indeed \(s\ge g_0\), so the allocated amount still covers
+\(g_0\). At most \(\omega\) of \(\ZZ_A\) is left.
+For a disjoint reply \(W\) put
+\[
+ b=\abs{BW},\quad V=\abs{\VV_W},\quad
+ Y=\abs{\YY_W},\quad Z=\abs{\ZZ_W},\quad d=\abs{EW}=V+Z.
+\]
+We have
+\[
+ 0\le Y\le Q/2,\quad Y\le b\le Y+D,\quad 0\le V\le v,\quad
+ 0\le Z\le l+f-Q/2+\lambda,\quad
+ Y+Z\le l+f+\lambda .
+\]
+Write \(J=\abs{\VV_R\cap\VV_W}\) and \(L=\abs{RW\setminus(B\cup C\cup E)}\).
+Then
+\[
+ \max(0,V+a-v)\le J\le\min(a,V),\qquad 0\le L\le\min(e,K-b-d).
+\]
+Since \(W\) misses \(\XX,\UU,\ZZ_R\), we have \(\abs{RW}=J+L\).
+
+\step{Two-block comparisons.}
+For \(B,C,E,R,W\), it suffices to cover
+\[
+ \YY_W\times\VV_R,\quad \YY\times(\VV_R\cap\VV_W),\quad
+ \ZZ_R\times\DD_W,\quad
+ \XX_R\times\YY_W,\quad \ZZ_R\times\YY_W,\quad
+ \XX_R\times\ZZ_W.
+\]
+Indeed, \(R\) misses \(\YY,\DD\) and the traces missed by \(W\)
+are as specified above. The first comparison of \cite{lopez} gives
+\begin{equation}
+ r+a+g_0>T\quad\text{or}\quad
+ r+a+2g_0+h+b+Z>2T. \tag{C1}\label{c1}
+\end{equation}
+Start blocks \(\YY\cup\VV_R\cup\ZZ_R\) and
+\(\YY_W\cup\XX_R\cup\ZZ_W\).
+The second load is at most \(T\) by the definition of \(\lambda\).
+If the first fits, put \(\DD_W\) there if possible. Otherwise add
+\(\ZZ_R\) also to the second block and split \(\DD_W\) freely.
+The total bound in the negation of \eqref{c1} ensures room even for
+this second copy, as the first block with all of \(\DD_W\) overflowed.
+
+For the other comparison, keep \(\DD_W\) and only the common part
+\(\VV_R\cap\VV_W\) of \(\VV_R\) in the first block, with
+\(\YY\cup\ZZ_R\). Use the same initial second block. Both contain
+\(\YY_W\), so \(\VV_R\setminus W\) can be split freely. This gives
+\begin{equation}
+ r+g_0+b-Y+J>T\quad\text{or}\quad
+ r+g_0+b+h+Z+a>2T. \tag{C2}\label{c2}
+\end{equation}
+
+\step{Further tests.}
+For \(B,E,A,W\) the portions \(EAW\) and \(AW\setminus(B\cup E)\)
+have size at most \(\min(n,V+\omega)\) and \(\delta\), respectively.
+The latter uses \(W\cap\UU=\varnothing\).
+Section~\ref{pivots} gives
+\[
+ \neg\ip{Fit}(l,m,n,\min(n,V+\omega),\delta).
+\]
+Apply the static test also to \(B,E,C,W\) with its first two edges
+interchanged. Its five arguments are \(l,z,r,Y,0\).
+If \(r+Y\le Q\), all tests hold since \(z<20,\ l,r\in(25,30)\).
+Consequently
+\begin{equation} r+Y>Q . \tag{C3}\label{c3}\end{equation}
+
+\begin{lemma}[A fifth edge after two replies avoiding \(\XX\)]\label{yard}
+In each comparison row we have
+\begin{equation}
+ d+z>Q\qquad\text{or}\qquad 2(z+V)>2l+25 .
+ \tag{C4}\label{c4}
+\end{equation}
+\end{lemma}
+\begin{proof}
+Suppose both left sides are at most the indicated bounds.
+We will query \(CW=\YY_W\cup\ZZ_W\) and some further points to obtain
+an edge \(H'\). In particular \(CWH'\) is empty. Put
+\[
+ b'=\abs{BH'},\qquad d'=\abs{EH'},\qquad i'=\abs{\XX_{H'}} .
+\]
+For \(B,C,E,W,H'\) start two blocks
+\[
+  \YY_W\cup EH',\qquad \ZZ\cup\VV_W\cup BH' .
+\]
+Their loads are \(Y+d'\) and \(z+V+b'\). Split the two additional parts
+\(\YY\setminus(W\cup H')\) and \(\DD_W\setminus H'\)
+freely between them.
+
+To see the coverage, any transversal pair using \(\XX\) has to use
+\(\XX_{H'}\) and \(CW\). Both parts of \(CW\) are covered with
+\(\XX_{H'}\). Otherwise the pair has a point in each exclusive side
+of \(B,E\). At least one of those points lies in \(\YY\) or \(\ZZ\).
+A point in \(\YY_W\) needs a partner in \(EH'\), and a point in
+\(\YY_{H'}\) needs one in \(EW\). A point in the remaining part of
+\(\YY\) needs \(\VV_W\cap H'\), in both blocks.
+A point in \(\ZZ_W\) needs \(BH'\), and a point in \(\ZZ_{H'}\)
+lies in both blocks and needs \(BW\). Finally a point in
+\(\ZZ\setminus(W\cup H')\) paired outside \(\YY\) needs
+\(\DD_W\cap H'\). This proves the assertion. The total load, including
+the two free parts, is
+\[
+ r+z+V+d'+i'+\abs{\DD_W\cup\DD_{H'}}
+ \ \le\ r+z+V+d'+i'+D .
+\]
+
+First suppose \(l+Y+Z\ge T\). Take \(CW\), which has size at most
+\(Q/2+z<T\), and complete to \(\ceil{TN_*}\) points in \(\XX\).
+Then \(i'\le l+Y+Z-T,\ b'\le f+Z,\ d'\le f+Y\).
+Both initial blocks fit by \(2Y\le Q,\ z+d\le Q\).
+The total load is at most \(2f+z+d+2Y\le2T\).
+
+If \(l+Y+Z<T\), take all of \(\XX\) and \(CW\). Put
+\(\xi=\pos{f+z+V-l-Y}\). Query further amounts \(\xi\) in
+\(B\setminus(\XX\cup CW)\) and \(T-l-Y-Z-\xi\)
+in \(E\setminus(\XX\cup CW)\), rounding up. These amounts fit,
+since \(z+d\le Q\). Now \(i'=0,\ b'\le K-l-Y-\xi\),
+\(d'\le f+Y+\xi\).
+The second block fits by the choice of \(\xi\). For the first block
+and the total, use
+\[
+ 2Y+\xi\le Q,\qquad z+V+Y+\xi\le l+P .
+\]
+Indeed \(z+V\le l+25/2,\ Y\le Q/2\), and \(25/2+Q/2=P\).
+In both cases the free parts can be split as claimed. This gives
+two queries covering the pairs of five edges, a contradiction.
+\end{proof}

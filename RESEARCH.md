@@ -1,16 +1,28 @@
 # Research record
 
-**27 December 2026.** This note records a partial answer to [problem 644](https://erdosproblemaday.com/problem/644), listed as open in the [community catalogue](https://github.com/teorth/erdosproblems/blob/main/data/problems.yaml). The main theorem and the complete derivation are in the [third note](seven/paper.pdf).
+**28 December 2026.** This note records a partial answer to [problem 644](https://erdosproblemaday.com/problem/644), listed as open in the [community catalogue](https://github.com/teorth/erdosproblems/blob/main/data/problems.yaml). The main theorem and the complete derivation are in the [fourth note](cuts/paper.pdf).
 
 ## Target
 
 Write $f(k,r)$ for the largest possible transversal number of a family of $k$-sets in which every subfamily of at most $r$ edges has a transversal of at most two points. The two questions are whether $f(k,7)=(3/4+o(1))k$ and whether $f(k,r)/k$ has a limit for every fixed $r\ge3$. The theorem here gives
 
 $$
-\lceil 7k/4\rceil-k \le f(k,7) \le \lceil 67k/80\rceil+1 .
+\lceil 7k/4\rceil-k \le f(k,7) \le \min\{\lceil 61k/73\rceil+2,\lceil 67k/80\rceil+1\}.
 $$
 
 Only the upper bound is claimed as a contribution. The lower bound comes from the complete family. Both questions remain open in this work.
+
+## Fourth note. Two choices of an earlier edge
+
+The [fourth paper](cuts/paper.pdf) lowers the coefficient by $11/5840$. At $k=730$ the new estimate is 612. The third note remains useful for smaller $k$. The remaining gap between the leading coefficients is $25/292$.
+
+* Restricting the reply on just one pair of the minimizing triple was insufficient. The new choice also spends exactly $r-Q/2$ in a second intersection before rounding. This leaves an upper bound $Q/2$ on the resulting contact. A further query gives a new pair of inequalities in Lemma 11.
+* In Lemma 14 the earlier edge can be either $R$ or $C$. Its intersection with the first anchor is small. A later reply must miss that intersection and use part of its size outside the union of the three anchors. A failure of a colour inequality gives a second use of the same contact. Cutting private regions as well as doubles makes both uses possible.
+* A preliminary search mistranslated $A\lor(B\land C)$ as $B\lor(A\land C)$. Correcting the translation removed an apparent contradiction. The proof here uses a second choice of the earlier edge and both genuine clauses $A\lor B$ and $A\lor C$, beside the independent first alternative in the lemma. For the last two alternatives take $A$ to mean $e_*\le0$. The check against a direct Boolean expression is repeated locally in all twelve cases.
+* Rounding four nonintegral cuts up can overshoot the allowance by one. The correction chooses a double whose index differs from the fractional private region. The [exact check](cuts/rounding.py) includes both choices when the smallest eligible fractional parts agree.
+* The [guide](cuts/README.md) records two reconstructions of the integer proof, two additional SAT runs, a direct formulation with 169 real predicates, a local comparison and the Lean verification of the numerical step. A separate GPT-6 context also caught the scope of the product claim in the earlier static test. The [correction](README.md#correction-to-the-first-three-notes-28-december-2026) restricts it to the relevant pairs. No previous numerical bound changes.
+
+**Next step.** Test which further incidence constraints on a triple and two earlier edges can rule out the real profiles surviving near $5/6$. A feasible profile in this relaxation would not give a family. The general limit problem also requires a way to increase uniformity without losing the two-point condition or a positive fraction of the transversal number.
 
 ## Third note. Retaining the earlier reply
 

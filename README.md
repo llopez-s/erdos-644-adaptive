@@ -1,28 +1,29 @@
 # Small transversals for seven and eight edges
 
-**Partial result on [Erdős Problem 644](https://www.erdosproblems.com/644) · 27 December 2026**
+**Partial result on [Erdős Problem 644](https://www.erdosproblems.com/644) · 28 December 2026**
 
-[Main result (PDF)](seven/paper.pdf) · [Verification guide](seven/README.md) · [Numerical statement in Lean](seven/Statement.lean) · [Eight local edges](eight/paper.pdf) · [Eight prescribed edges](obstruction/paper.pdf) · [First paper](paper.pdf) · [Research notes](RESEARCH.md) · [Problem tracker](https://erdosproblemaday.com/problem/644)
+[Main result (PDF)](cuts/paper.pdf) · [Verification guide](cuts/README.md) · [Numerical statement in Lean](cuts/Statement.lean) · [Eight local edges](eight/paper.pdf) · [Eight prescribed edges](obstruction/paper.pdf) · [First paper](paper.pdf) · [Research notes](RESEARCH.md) · [Problem tracker](https://erdosproblemaday.com/problem/644)
 
-Suppose every subfamily of at most seven edges in a $k$-uniform hypergraph has a transversal of at most two points. For every integer $k \ge 1$ the third note gives
+Suppose every subfamily of at most seven edges in a $k$-uniform hypergraph has a transversal of at most two points. For every integer $k \ge 1$ the third and fourth notes together give
 
 $$
-\tau \le \left\lceil\frac{67k}{80}\right\rceil+1.
+\tau \le \min\left\{ \left\lceil\frac{61k}{73}\right\rceil+2,\ \left\lceil\frac{67k}{80}\right\rceil+1 \right\}.
 $$
 
 The result also applies to infinite families. If the hypothesis is tested only on seven distinct edges, use the maximum of this bound and 6 for families with fewer than seven edges.
 
-The complete family gives a lower leading coefficient of $3/4$. The new upper coefficient is $67/80 = 0.8375$. The conjectured asymptotic and the existence of a limit for every fixed sample size remain open here.
+The complete family gives a lower leading coefficient of $3/4$. The new upper coefficient is $61/73 = 0.83561643\ldots$. The additive term increases by one, so either estimate can be better at a given $k$. At $k=730$ the new bound gives 612 instead of 613. The conjectured asymptotic and the existence of a limit for every fixed sample size remain open here.
 
 | Note | Upper bound | Main ingredients |
 | --- | --- | --- |
+| [Fourth](cuts/paper.pdf) | $\lceil 61k/73\rceil+2$ | Cutting private regions and using two earlier edges to bound the trace of a reply |
 | [Third](seven/paper.pdf) | $\lceil 67k/80\rceil+1$ | Cutting three intersections while covering a prescribed trace of an earlier reply |
 | [Second](supplement/paper.pdf) | $\lceil 346k/413\rceil+1$ | Two gaps in the intersection sizes and a simultaneous restriction on three contacts |
 | [First](paper.pdf) | $\lceil 31k/37\rceil+1$ | Coordinated choices of disjoint and nested traces and a pair of static and adaptive tests |
 
 ## Check the main result
 
-The [third paper](seven/paper.pdf) is self-contained. In the directory [seven](seven/), run the following with Python 3.12 and its standard library.
+The [fourth paper](cuts/paper.pdf) is self-contained. In the directory [cuts](cuts/), run the following with Python 3.12 and its standard library.
 
 ~~~
 python -IB -S independent_check.py --compare
@@ -32,15 +33,27 @@ python -B -S masks.py
 python -IB -S rounding.py
 ~~~
 
-Both implementations check the same proof with 1,158 integer combinations and 469 propagation steps. The first independently derives the 480 rows and 360 initial clauses. The [verification guide](seven/README.md) explains how to check the arithmetic contradiction in Lean 4 over the 34 geometric coordinates. The argument from the family to these coordinates is in the paper.
+Both implementations check the same proof with 428 integer combinations and 271 propagation steps. The first independently derives the 917 rows and 681 initial clauses. The [verification guide](cuts/README.md) explains how to check the arithmetic contradiction in Lean 4 over the 34 geometric coordinates. The argument from the family to these coordinates is in the paper.
+
+For the [third note](seven/paper.pdf) use the [corresponding guide](seven/README.md).
+
+### Correction to the first three notes, 28 December 2026
+
+At the static test on page 5 of the first note and page 6 of the second and third notes, the products covered by the masks are
+
+$$
+X\times AW,\qquad L\times (E\setminus X),\qquad R\times (B\setminus X).
+$$
+
+Earlier files claimed coverage of $R\times B$ in full. An element of $R\setminus W$ assigned mask 23 and one of $X$ assigned mask 1 need not share a block. This pair misses $W$. Every transversal using $X$ needs a point in $AW$, and the first product covers it. The three current PDFs correct the sentence. The assignments, inequalities, certificates and conclusions are unchanged.
 
 ## Eight local edges
 
 The [eight-edge paper](eight/paper.pdf) gives a separate upper bound when each subfamily of **at most eight** edges has a transversal of at most two points.
 
-$
+$$
 f(k,8) \le \lfloor 7k/9 \rfloor + 2.
-$
+$$
 
 This reduces the coefficient by $5/387$ compared with the $34/43$ of [Lopez](https://github.com/Javilop/erdos-644-local-transversals). The argument uses a fourth edge when three initial edges can have a common point. Its final step selects a fifth edge avoiding two specified regions. See the [verification guide](eight/README.md) for the tables, integer tests and independent checks. The stronger sampling hypothesis matters here.
 
@@ -115,6 +128,6 @@ The recorded environment was CPython 3.12.4 on Windows, Z3 5.5.0.0 and python-sa
 
 ## Context and disclosure
 
-The paper builds on [Fon-Der-Flaass, Kostochka and Woodall](https://doi.org/10.1016/S0012-365X(99)00114-4) and recent work by [Xiang](https://github.com/xccElephant/erdos-644-transversal-bounds), [Crick](https://github.com/Keven-Crick/erdos-644-property-7-2-upper-bound), [Moreno Ruiz](https://github.com/f3rnandomoreno/erdos-644-transversal-bounds) and [Lopez](https://github.com/Javilop/erdos-644-local-transversals). [Crick, version 1.0.1](https://github.com/Keven-Crick/erdos-644-r7-499-595-upper-bound) reports $499/595$. Relative to that claim the first note decreases the coefficient by $18/22015$ and the second by $31/35105$. [Osorio Oviedo](https://github.com/osvo/erdos-644-three-blocks/tree/main/offsets) reports $57/68$, exceeding $346/413$ by $13/28084$. The third paper improves on $57/68$ by $1/1360$ and on $346/413$ by $9/33040$. Crick flags a gap in the reported $499/595$ derivation in his [companion repository](https://github.com/Keven-Crick/erdos-644-two-beyond-three-quarters). The proofs here use full avoidance of the specified traces and assume none of those upper bounds. The comparison does not certify priority.
+The paper builds on [Fon-Der-Flaass, Kostochka and Woodall](https://doi.org/10.1016/S0012-365X(99)00114-4) and recent work by [Xiang](https://github.com/xccElephant/erdos-644-transversal-bounds), [Crick](https://github.com/Keven-Crick/erdos-644-property-7-2-upper-bound), [Moreno Ruiz](https://github.com/f3rnandomoreno/erdos-644-transversal-bounds) and [Lopez](https://github.com/Javilop/erdos-644-local-transversals). [Crick, version 1.0.1](https://github.com/Keven-Crick/erdos-644-r7-499-595-upper-bound) reports $499/595$. Relative to that claim the first note decreases the coefficient by $18/22015$ and the second by $31/35105$. [Osorio Oviedo](https://github.com/osvo/erdos-644-three-blocks/tree/main/offsets) reports $57/68$, exceeding $346/413$ by $13/28084$. The third paper improves on $57/68$ by $1/1360$ and on $346/413$ by $9/33040$. The fourth improves on $67/80$ by $11/5840$. Crick flags a gap in the reported $499/595$ derivation in his [companion repository](https://github.com/Keven-Crick/erdos-644-two-beyond-three-quarters). The proofs here use full avoidance of the specified traces and assume none of those upper bounds. The comparison does not certify priority.
 
-Lidia López Sanz initiated and directed the project. OpenAI Codex (GPT-6) developed the mathematical argument, manuscript, experiments and code. A separate GPT-6 context attempted to refute the argument, independently checked the numerical system and certificate, and contributed the redundancy observation at the end of Section 7 of the first paper. A further context reviewed the second paper and supplied additional checks and the all-size allocation in Lemma 13. Reviewers of the third paper independently reconstructed the inequality system and audited its formal translation. The companion paper was reviewed in another GPT-6 context, which also supplied the equality example in the weighted lemma. No independent human review is claimed.
+Lidia López Sanz initiated and directed the project. OpenAI Codex (GPT-6) developed the mathematical argument, manuscript, experiments and code. A separate GPT-6 context attempted to refute the argument, independently checked the numerical system and certificate, and contributed the redundancy observation at the end of Section 7 of the first paper. A further context reviewed the second paper and supplied additional checks and the all-size allocation in Lemma 13. Reviewers of the third paper independently reconstructed the inequality system and audited its formal translation. Fresh reviewers of the fourth note independently transcribed its constraints and checked its Lean translation. The companion paper was reviewed in another GPT-6 context, which also supplied the equality example in the weighted lemma. No independent human review is claimed.
