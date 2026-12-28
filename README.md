@@ -23,6 +23,13 @@ Taking all $k$-subsets on $\lceil7k/4\rceil-1$ points gives a lower leading coef
 | [Second](supplement/paper.pdf) | $\lceil 346k/413\rceil+1$ | Two gaps in the intersection sizes and a simultaneous restriction on three contacts |
 | [First](paper.pdf) | $\lceil 31k/37\rceil+1$ | Coordinated choices of disjoint and nested traces and a pair of static and adaptive tests |
 
+## Two further results for seven edges
+
+* The [cycle argument](cycle/paper.pdf) bounds the transversal number by $3a/4+2d/3+O(\sqrt{d+1})$ when an edge of size $a$ lies in a core of $a+t-1$ points and every edge uses at most $d\le a/4$ exterior points. Here $t$ is the transversal number. The [exact form](cycle/README.md) includes low-degree exterior points and rounding.
+* The [three-block criterion](replies/paper.pdf) determines the minimum block size needed to cover the two-point transversals of four finite sets with empty common intersection. The [solver and worked example](replies/README.md) include a family of configurations with a closed formula. At rank 59 and block size 49 the formula admits 126 of 2,744 overlap triples.
+
+Both results are partial. The general upper bound above is unchanged.
+
 ## Check the main result
 
 The [sixth paper](sixth/paper.pdf) is self-contained. In the directory [sixth](sixth/), run the following with Python 3.12 and its standard library.

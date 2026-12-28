@@ -1,0 +1,276 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=25mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,xcolor,fancyhdr,microtype}
+\usepackage[unicode,colorlinks,hypertexnames=false]{hyperref}
+\definecolor{ink}{HTML}{143B55}
+\definecolor{sea}{HTML}{0B665D}
+\hypersetup{linkcolor=ink,urlcolor=sea,citecolor=sea,
+ pdftitle={Balancing exterior intersections for property (7,2)},
+ pdfauthor={OpenAI Codex (GPT-6), project directed by Lidia López Sanz}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\textsc{Transversals in uniform families}}
+\fancyhead[R]{\small\color{ink}Erd\H os problem 644}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\pos}[1]{(#1)_+}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\UU}{\mathcal U}
+\newcommand{\VV}{\mathcal V}
+\newcommand{\DD}{\mathcal D}
+\newcommand{\XX}{\mathcal X}
+\newcommand{\YY}{\mathcal Y}
+\newcommand{\ZZ}{\mathcal Z}
+\newcommand{\tagn}[1]{\textup{\textsf{#1}}}
+\newcommand{\step}[1]{\par\smallskip\noindent\textbf{#1}\enspace}
+\newcommand{\ip}[1]{\mathsf{#1}}
+\setlength{\emergencystretch}{1.2em}
+\allowdisplaybreaks[2]
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\small\color{sea}\sffamily ERD\H OS PROBLEM 644\quad / \quad ALMOST CORES\quad / \quad 28 DECEMBER 2026\par}
+\vspace{1em}
+{\LARGE\color{ink}\bfseries Balancing exterior intersections\\[3pt]
+for the seven-edge transversal problem\par}
+\vspace{0.9em}
+{\normalsize Project directed by Lidia L\'opez Sanz\par}
+{\small Mathematical work and software by OpenAI Codex (GPT-6)\par}
+\end{center}
+
+\begin{abstract}
+Let \(\tau\) be the transversal number. Take an edge \(A\) of
+size \(a\), and add \(\tau-1\) further
+vertices to it. Suppose every edge has at most \(d\le a/4\)
+points outside this set, and any seven or fewer edges admit a
+transversal of at most two points. We prove
+\(\tau\le 3a/4+2d/3+O(\sqrt{d+1})\).
+The coefficient of \(d\) in the path estimate of Moreno Ruiz is
+\(3/4\). Our argument chooses four replies on a cycle simultaneously
+by balancing an inner product of sign vectors against a second,
+arbitrary inner product depending on the replies. The existence of
+an appropriate core in general is not assumed to be automatic.
+\end{abstract}
+
+\section{An anchored estimate}
+
+Let \(\mathcal H\) be a finite family of nonempty sets of size at most
+\(k\), with transversal number \(t\), and assume \(P_7\) as in the
+abstract. Fix an edge \(A\) of size \(a\). Partition the vertex set into
+\(A,U,R,Z\) with \(\abs U=t-1+c\) and \(c\ge0\). Suppose
+\(\abs{E\cap R}\le d\) for every edge \(E\). For any subset of \(Z\)
+of size at most \(2k\), assume the edges meeting it can be hit by
+\(s\) points. Take \(s=0\) for \(Z=\varnothing\).
+All size parameters are nonnegative integers.
+
+\begin{theorem}\label{main}
+Put \(m=4\ceil{a/4}\) and suppose \(4d\le m\). Define
+\[
+ b_d=\begin{cases}
+ 0&d=0,\\
+ \sqrt{2d+6}&d>0,
+ \end{cases}
+ \qquad
+ r=s+\left\lfloor 4d/3+b_d\right\rfloor .
+\]
+Then
+\begin{equation}\label{bound}
+ t\le\max\left\{m/2+r,\ \ceil{3m/4+c/2+r/2}\right\}.
+\end{equation}
+\end{theorem}
+
+When \(4d/3+s\le m/2+c\) this gives
+\[
+ t\le 3a/4+c/2+2d/3+s/2+b_d+13/4 .
+\]
+Indeed replace \(r\) by \(4d/3+s\) first. The second term before
+rounding then dominates, and restoring \(b_d\) costs at most \(b_d\).
+When \(c=s=0\) and \(4d\le a\), the expansion in the abstract follows.
+For example \(a=120000,\ d=12000,\ c=s=0\) gives \(t\le98077\)
+by \eqref{bound}, against \(99000\) from the divisible case of
+\cite{path}. The smaller leading coefficient need not improve the
+finite estimate at small \(d\).
+
+\section{Balancing two inner products}
+
+\begin{lemma}\label{balance}
+Let \(F,G\) map \(\{-1,1\}^N\) into the unit ball of a finite
+dimensional real inner product space, \(N\ge1\). There exist sign
+vectors \(x,y\) with
+\[
+ \left|\langle x,y\rangle+\frac N3\langle F(x),G(y)\rangle\right|
+ \le\sqrt{N+6} .
+\]
+\end{lemma}
+
+\begin{proof}
+Initially take \(x,y\) independent and uniform. Put \(r_i=x_iy_i\),
+\(r_J=\prod_{i\in J}r_i\), \(K=\langle F(x),G(y)\rangle\).
+For every integer \(q\ge0\),
+\begin{equation}\label{bessel}
+ \sum_{J\subseteq[N]}|\mathbb E r_J K^q|\le1 .
+\end{equation}
+Indeed, use the maps \(F^{\otimes q},G^{\otimes q}\), taking them
+both to be the constant one for \(q=0\). Independence makes the
+expectation the inner product of their Walsh coefficients at \(J\).
+The sum of squared norms of either set of coefficients is at most one
+by Parseval, since the maps take values of norm at most one.
+Apply Cauchy--Schwarz.
+
+Write \(\lambda=1/3,\ b=-\lambda K\), and use the positive weight
+\[
+ W=\prod_{i=1}^{N}(1+b r_i).
+\]
+Here \(b\) depends on both vectors. We never assume independence
+under this weighting. Write \(S_j=\sum_{|J|=j}r_J\) for \(0\le j\le N\)
+and \(S_j=0\) otherwise. Then \(W=\sum_{j=0}^N b^j S_j\).
+
+Let \(H=\sum_i(r_i-b)\). The diagonal terms of \(WH^2\) sum to
+\[
+ (1-b^2)\sum_i(1-br_i)\prod_{l\ne i}(1+br_l)
+ =(1-b^2)\sum_J (N-2|J|) b^{|J|} r_J .
+\]
+This follows from \((r_i-b)^2(1+br_i)=(1-b^2)(1-br_i)\).
+For the off-diagonal terms use \((r_i-b)(1+br_i)=(1-b^2)r_i\).
+Their sum is
+\[
+ (1-b^2)^2\sum_{|J|\ge2}|J|(|J|-1)b^{|J|-2}r_J ,
+\]
+since both ordered indices must belong to \(J\). Regrouping by the power of
+\(b\) gives the pointwise identity
+\begin{align*}
+ (H^2-N-6)W &=-Nb^2W+\sum_{q=0}^{N+2} b^q T_q,\\
+ T_q&=(q+2)(q+1)S_{q+2}-(2q^2+6)S_q
+       +(q-2)(q-1)S_{q-2}.
+\end{align*}
+Indeed after extracting \(N(1-b^2)W\), the diagonal contributes
+\(-2q S_q+2(q-2)S_{q-2}\) at power \(q\).
+Now \(\mathbb E T_0=-6\), since \(\mathbb E S_2=0\).
+For \(q\ge1\) the three levels are disjoint and all coefficients
+are bounded in magnitude by \(2q^2+6\). Applying \eqref{bessel}
+once to all three levels gives
+\(\abs{\mathbb E b^q T_q}\le (2q^2+6)3^{-q}\).
+Thus
+\[
+ \mathbb E[(H^2-N-6)W]\le -6+\sum_{q=1}^\infty(2q^2+6)3^{-q}=0.
+\]
+Since \(W>0\), some pair satisfies \(H^2\le N+6\).
+\end{proof}
+
+\section{Four replies and two final queries}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Let \(B=t-1\) and suppose \eqref{bound} fails. Then
+\[
+ B\ge m/2+r,\qquad 2B\ge 3m/2+c+r .
+\]
+Partition \(U\) into parts \(U_1,U_2,U_3\) of sizes at most
+\(B-m/2,B-m/2,B-m/2-r\), respectively. These capacities
+are nonnegative and sum to at least \(B+c\). Pad \(A\) to \(m\)
+slots with dummy points, which are always omitted from actual queries.
+Every query of at most \(B\) points admits a disjoint edge, called a
+reply.
+
+Use two balanced sign assignments \(\sigma,\pi\) on the \(m\)
+slots. For each sign \(\alpha\), query \(U_1\) together with the
+slots where \(\sigma=\alpha\). For each sign \(\beta\), query \(U_2\)
+with the slots where \(\pi=\beta\). Fix replies to both queries of
+the first kind as functions of \(\sigma\) alone, and to both of
+the second kind as functions of \(\pi\) alone. Write \(P_\alpha\)
+and \(Q_\beta\) for the corresponding traces in \(R\).
+For \(j=\pm1\), put
+\[
+ L_j=\bigcup_{\alpha\beta=j}(P_\alpha\cap Q_\beta),
+ \qquad l_j=\abs{L_j},\qquad \gamma=l_+-l_- .
+\]
+Then
+\begin{equation}\label{four}
+ \gamma=\left\langle \mathbf1_{P_+}-\mathbf1_{P_-},
+             \mathbf1_{Q_+}-\mathbf1_{Q_-}\right\rangle,\qquad
+ 2l_j+l_{-j}\le 4d .
+\end{equation}
+For a point in one set of each kind its signed contribution is
+the product of the signs. In both sets of one kind and at least
+one of the other it contributes to both unions and cancels. All
+other points contribute zero. For the inequality, a point in just
+one union costs at most two and has at least two incidences, and a
+point in both costs three and has at least three. In particular
+\(l_j\le (4d+j\gamma)/3\).
+
+We choose the assignments so the slots with \(\sigma\pi=j\)
+number \(m/2+jw\), with
+\begin{equation}\label{target}
+ |w+\gamma/3|\le b_d .
+\end{equation}
+If \(d=0\), use all four sign pairs equally. Otherwise let
+\(N=2d\). On \(2N\) slots use \(N\) pairs, giving pair \(i\)
+the signs \(x_i,-x_i\) under \(\sigma\) and \(y_i,-y_i\)
+under \(\pi\). On the remaining \(m-2N\) slots fix all four sign
+pairs equally. Thus \(w=\langle x,y\rangle\). Use
+Lemma~\ref{balance} on
+\[
+ F(x)=\frac{\mathbf1_{P_+}-\mathbf1_{P_-}}{\sqrt{2d}},
+ \qquad
+ G(y)=\frac{\mathbf1_{Q_+}-\mathbf1_{Q_-}}{\sqrt{2d}} .
+\]
+Their norms are at most one by the exterior bound, and
+\eqref{four} now gives \eqref{target}.
+
+For each \(j\) query the slots with \(\sigma\pi=j\), the part
+\(U_3\), and \(L_j\). Make the analogous union to \(L_j\) in
+\(Z\) using the same four replies. It has at most \(2k\) points,
+being contained in the first two replies together. Add a transversal
+of all edges meeting that union. This ensures that the new reply
+also avoids that union. Each query fits, since
+\[
+ m/2+jw+l_j\le m/2+4d/3+b_d
+\]
+and the left side is integral. We have selected six replies.
+
+A transversal pair of \(A\) and the replies needs a point in \(A\),
+say with signs \((\alpha,\beta)\). It misses the replies indexed
+by \(\alpha,\beta,\alpha\beta\) in the three rounds. Another point
+in \(A\) misses at least one of the same three replies, since reversing
+both signs preserves the product. A point of \(U\) misses the
+corresponding reply in its own round. Any point of \(R\) or \(Z\)
+in both earlier replies was excluded from the final reply of sign
+\(\alpha\beta\). No second point suffices, contradicting \(P_7\).
+\end{proof}
+
+\section{Scope and sources}
+The allocation uses the three perfect matchings of the complete
+graph on four vertices, as in Moreno Ruiz's path estimate
+\cite{path}. The first four rows here form a cycle. Balancing
+the two final costs uses the freedom to compare replies to many
+possible partitions. Only six replies enter the final contradiction.
+
+The low-degree estimate of \cite{core} applies directly to \(Z\).
+In particular, if its points have degree at most \(D\ge1\), one can
+take \(s=\lfloor20k/q^2\rfloor+\ceil{q\log(2kD)}+1\)
+for any real \(q>1\), with natural logarithms. As before, in an edge-critical family one can
+take \(c=0\) by using a minimum transversal of the other edges.
+The argument does not guarantee small \(d\) or \(s\) for such a
+choice. Both questions of \href{https://erdosproblemaday.com/problem/644}
+{Erd\H os problem 644} remain open in this work.
+
+\step{Provenance.}
+Lidia L\'opez Sanz initiated and directed this project. OpenAI Codex
+(GPT-6) developed this argument, software and text.
+The proof is independent of the finite checks.
+
+\begin{thebibliography}{2}\small
+\bibitem{path} F. Moreno Ruiz, project lead,
+\href{https://github.com/f3rnandomoreno/erdos-644-transversal-bounds/blob/master/addenda/path.pdf}
+{A path bound for anchored almost-cores}, 22 December 2026.
+\bibitem{core} L. L\'opez Sanz (project direction) and OpenAI Codex
+(mathematics and software),
+\href{https://github.com/llopez-s/erdos-644-adaptive/blob/e5d22de84036304c062937c54a5c58381f9fe8de/cores/paper.pdf}
+{Three initial edges and an almost-core bound for property \((7,2)\)},
+28 December 2026, Section 3.
+\end{thebibliography}
+\end{document}

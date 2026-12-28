@@ -12,6 +12,18 @@ $$
 
 Only the upper bound is claimed as a contribution. The lower bound comes from the complete family. Both questions remain open in this work.
 
+## Two further results, 28 December 2026
+
+**Three blocks.** Allowing all assignments of points to blocks improves on the single assignment tested below. The [proof](replies/paper.pdf) classifies two replies with prescribed trace sizes, including the boundary $a=3D>0$. At $k=59$, $p=23$ and $T=49$, tests I and II cover 84 and 106 triples with 64 in common, hence 126 in total. The [general solver](replies/four.py) gives minimum load 50 for $(u,v,z)=(0,0,7)$ in that model. A fixed choice of four edges can therefore obstruct this approach even when all fractional assignments are allowed.
+
+For arbitrary replies to disjoint cuts at these parameters, Corollary 2 forces at least seven common points outside the two initial edges if $\tau>49$. A next step is to use this condition for many different choices of the cuts. A single observed overlap does not imply the simultaneous constraints needed to reduce the general bound.
+
+**Almost cores.** The [path argument of F. Moreno Ruiz](https://github.com/f3rnandomoreno/erdos-644-transversal-bounds/blob/master/addenda/path.pdf), dated 22 December, already has exterior coefficient $3/4$ in the anchored case without exceptional points. This is stronger asymptotically in $d$ than the earlier comparison in the core section below. In the [cycle argument](cycle/paper.pdf), fixing both partitions without inspecting the replies can leave the two final unions unbalanced. The signed difference of their sizes is an inner product. A second inner product encodes the difference in slot counts. Choosing both partitions jointly gives coefficient $2/3$ for $d\le a/4$ with a square-root error. During review, collecting the terms of a fixed power before applying Parseval reduced the squared error in the sign lemma to $N+6$.
+
+The [finite checks](cycle/check.py) include a pattern where both final unions have size $4d/3$. A better estimate from this scheme needs additional control of the four replies or a different way of excluding common exterior points. It remains to derive suitable cores in general or to use their failure to choose a stronger initial configuration.
+
+Each paper was challenged in separate GPT-6 contexts. The written proofs stand independently of the computations. Neither paper settles the two questions above.
+
 ## Testing the 5/6 argument below its threshold, 28 December 2026
 
 Two [reproducible experiments](sixth/README.md#experiments-below-the-56-bound) distinguish the limitations of individual calculations from the open problem. Merely making $K$ a variable in the numerical system gives feasible profiles for every $4\le K<6$. The [checker](sixth/check_rescaling.py) verifies this on two whole intervals by rational interpolation, with separate witnesses allowed at their common endpoint. The manuscript's transfer from families would also need a new argument below 6, as the calculation with test (S) in the linked discussion shows.

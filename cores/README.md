@@ -14,6 +14,10 @@ The leading cost for uncontrolled exterior vertices in the resulting bound on $t
 
 For instance, take $a=k=1200$, $c=0$, $d=12$ and $Z$ empty. The corollary gives $t\le913$, compared to 936 from the earlier estimate and 1001 from the general $5/6$ bound. This comparison concerns upper bounds, without asserting an example attaining any of them.
 
+## Comparison with other anchored estimates
+
+For a core containing the anchor edge and $Z$ empty, the [path argument of F. Moreno Ruiz](https://github.com/f3rnandomoreno/erdos-644-transversal-bounds/blob/master/addenda/path.pdf) gives coefficient $3/4$ on $d$ when $d\le a$. Our [cycle argument](../cycle/paper.pdf) gives $2/3$ on $d$ with a square-root error when $d\le a/4$. The [exact formula](../cycle/README.md) includes rounding. The examples above compare the elementary estimate on this page with its two stated baselines.
+
 ## Checking the argument
 
 The proof is self-contained and does not require software. To repeat the diagnostics, run the following in this directory with Python 3.12 and its standard library.

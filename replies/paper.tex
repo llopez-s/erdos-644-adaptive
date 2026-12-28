@@ -1,0 +1,547 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=25mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,xcolor,fancyhdr,microtype}
+\usepackage[unicode,colorlinks,hypertexnames=false]{hyperref}
+\definecolor{ink}{HTML}{143B55}
+\definecolor{sea}{HTML}{0B665D}
+\hypersetup{linkcolor=ink,urlcolor=sea,citecolor=sea,
+ pdftitle={Three-block covers for replies to two edges, Erdos problem 644},
+ pdfauthor={OpenAI Codex (GPT-6), project directed by Lidia López Sanz}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\textsc{Transversals in uniform families}}
+\fancyhead[R]{\small\color{ink}Erd\H os problem 644}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\pos}[1]{(#1)_+}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\UU}{\mathcal U}
+\newcommand{\VV}{\mathcal V}
+\newcommand{\DD}{\mathcal D}
+\newcommand{\XX}{\mathcal X}
+\newcommand{\YY}{\mathcal Y}
+\newcommand{\ZZ}{\mathcal Z}
+\newcommand{\tagn}[1]{\textup{\textsf{#1}}}
+\newcommand{\step}[1]{\par\smallskip\noindent\textbf{#1}\enspace}
+\newcommand{\ip}[1]{\mathsf{#1}}
+\setlength{\emergencystretch}{1.2em}
+\allowdisplaybreaks[2]
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\small\color{sea}\sffamily ERD\H OS PROBLEM 644\quad / \quad PAIRS OF REPLIES\quad / \quad 28 DECEMBER 2026\par}
+\vspace{1em}
+{\LARGE\color{ink}\bfseries When do three blocks cover the transversal pairs\\[3pt]
+of four edges?\par}
+\vspace{0.9em}
+{\normalsize Project directed by Lidia L\'opez Sanz\par}
+{\small Mathematical work and software by OpenAI Codex (GPT-6)\par}
+\end{center}
+
+\begin{abstract}
+For two edges and two replies avoiding their intersection we determine
+when three more queries can cover all transversal pairs, under specified
+trace sizes and a range of load limits. Two explicit assignments suffice
+throughout this range. We give the boundary cases and a separate
+minimax formula for four finite sets with empty common intersection. Splitting a point fractionally gives no further
+feasible integer instances. At rank \(59\) and load \(49\) the criterion
+gives \(126\) of \(2744\) overlap triples, compared with \(50\) for the
+fixed assignment of \cite{test}. The sufficient direction also gives
+a necessary exterior intersection for replies in arbitrary families
+with property \((7,2)\). The general asymptotic questions remain open.
+\end{abstract}
+
+\section{The four sets and the criterion}
+
+A family has \(P_7\) if any subfamily of at most seven edges has a
+transversal of at most two points. Its transversal number \(\tau\)
+is the least size of a set meeting all edges. A \emph{block} covers
+a pair if it contains both points. If all transversal pairs of four
+edges are covered by three blocks of size at most \(T\), then
+\(\tau\le T\) in any \(P_7\) family containing the edges, provided
+no one point hits all four. Indeed, otherwise take one edge disjoint
+from each block. A pair hitting the first four would miss one of the
+last three. This observation is used in adaptive proofs such as
+\cite{sixth,osorio}. It applies even with repeated edges.
+
+Take nonnegative integers \(a,g,\delta,e\), and set
+\begin{equation}\label{parameters}
+ f=a-g,\qquad p=a+f+\delta,\qquad k=p+2a+f,\qquad
+ T=p+2a+e,\qquad D=g+\delta+e .
+\end{equation}
+Assume \(a>3D\). In particular \(f>2D\), \(k>T\) and
+\(T=2a+2f+D\). Let \(A,B\) be \(k\)-sets with
+\(\abs{A\cap B}=p\). Write \(P=A\cap B\) and call \(A\setminus B\)
+and \(B\setminus A\) the two sides. Each has \(2a+f\) points.
+
+Two further \(k\)-sets \(R,S\) avoid \(P\).
+On each side each of them omits exactly \(a\) points.
+Write \(u,v\) for the sizes of the intersections of the two omitted
+sets on the first and second sides, respectively. Put
+\[
+ z=\abs{(R\cap S)\setminus(A\cup B)},\qquad
+ s=u+v+z,\qquad h=\max(0,s-2g-e).
+\]
+In particular \(0\le u,v\le a\), \(0\le z\le a+\delta\).
+The question is whether three blocks of size at most \(T\) cover
+every pair meeting \(A,B,R,S\).
+
+\begin{theorem}\label{test}
+Such a cover exists if and only if at least one of the following tests holds.
+\begin{align}
+ s+2h &\le 2D , \tag{I}\label{first}\\
+ h &\le \min(u,v)+D-g
+ \quad\text{and}\quad
+ 2h+z \le u+v+2(D-g). \tag{II}\label{second}
+\end{align}
+The criterion is unchanged if points can be split fractionally among
+block assignments with all positive parts respecting the required pairs.
+\end{theorem}
+
+\section{Two constructions}
+
+Assign each point a mask giving the indices of its blocks. A mask
+\(13\) assigns it to blocks 1 and 3. Two points are covered together
+exactly when their masks intersect. In the fractional version each point
+can be divided into finitely many pieces of total mass one. For each required pair,
+every combination of positive pieces must have intersecting masks.
+The load of a block counts the mass assigned to it.
+
+Write \(X,Y\) for the points of \(R\cap S\) in the two sides,
+of sizes \(x=f+u,\ y=f+v\). In the first side write \(A_R,A_S\)
+for points in just the indicated reply, and \(A_0\) for points in
+neither. Use \(B_R,B_S,B_0\) in the second side. Put
+\(Z=(R\cap S)\setminus(A\cup B)\).
+The following list gives all required pairs.
+\begin{itemize}
+\item Every point in \(P\) pairs with all of \(X,Y,Z\).
+\item Every point in \(X\) pairs with all of \(B\), and every point
+in \(Y\) with all of \(A\).
+\item The remaining pairs are \(A_R\times B_S\) and \(A_S\times B_R\).
+\end{itemize}
+Indeed a pair missing \(P\) needs one point in each side. If neither
+is in both replies they must be in opposite replies. Points outside
+the listed regions can be left unassigned.
+
+Use the following table, with a slash allowing a split of the region.
+In both columns put \(h\) points of \(P\) on \(23\) and the rest on \(1\).
+\[
+\begin{array}{c|c|c|c}
+\text{region}&\text{size}&\text{I}&\text{II}\\\hline
+P&p&1/23&1/23\\
+X&f+u&123&12\\
+Y&f+v&123&13\\
+A_R,\ A_S&a-u\text{ each}&2,\ 3&23,\ 3\\
+B_R,\ B_S&a-v\text{ each}&3,\ 2&23,\ 2\\
+A_0,\ B_0&u,\ v&2/3,\ 2/3&3,\ 2\\
+Z&z&12/13&12/13
+\end{array}
+\]
+The two products in the last item are covered in both columns, and
+the first two items follow directly from the masks of \(P,X,Y,Z\).
+The first load is \(p-h+x+y+z\le T\).
+In I the other two loads are \(2a+2f+h\) before distributing
+\(A_0,B_0\) and the second copies of \(Z\). This leaves \(D-h\)
+places apiece for mass \(s\). In II the other loads, before the
+second copies of \(Z\), are \(3a+f-v+h\) and \(3a+f-u+h\).
+The available places are \(D-g+v-h\) and \(D-g+u-h\).
+Thus the respective tests suffice. They imply \(h\le p\), and
+all capacities are integral, so splitting the regions requires no
+division of an individual point.
+
+\section{Why no other cover improves the tests}
+
+Work with fractional pieces throughout. Each of the ten regions in the
+table has a partner region of positive size whenever it is nonempty,
+so all its pieces must be assigned. The total size of these regions is
+\(p+4a+2f+z\). Count each piece once and charge each further occurrence
+as an extra copy. No piece of \(X\) or \(Y\) can have a singleton mask,
+since its partners in \(B\) or \(A\) have size \(k>T\).
+After paying for one extra copy each of \(X,Y\), at most
+\begin{equation}\label{budget}
+ 3T-(p+4a+2f+z)-x-y = 2a+2D+e-s
+\end{equation}
+extra copies remain. We may suppose \(h>0\), since \(s\le2g+e\)
+implies \eqref{first}. Hence \(s=2g+e+h\).
+
+\step{A singleton in \(P\).}
+If there were none, a further \(p\) copies would be needed. The remainder
+in \eqref{budget} would be \(3D-2\delta-s\), which is strictly less
+than each of \(a-u,a-v\). Each of the four regions in the two products
+must therefore have a positive piece with a singleton mask. In each
+product the two singletons must agree, forcing the entire product's two
+regions into that block. Both \(X,Y\) must belong to this block as well.
+If both products use the same singleton its load is at least
+\(4a+2f-u-v>T\), since \(u+v\le3D\). If the two singletons differ,
+each of their blocks contains at least \(2a+2f\), leaving at most
+\(2D\) places between them. Every piece of \(P\) must use one of these
+two blocks, but \(p>2D\). This proves the assertion.
+
+\step{Two or more singleton masks in \(P\).}
+Suppose both \(1\) and \(2\) occur there. All of \(X,Y,Z\) are
+in both blocks. Each of these blocks has \(p-h\) places left.
+
+First suppose some piece in \(X\) or \(Y\), say \(Y\), has mask \(12\).
+Thus the mask \(3\) cannot occur in \(P\), and all of the first side
+apart from \(X\) uses block 1 or 2. After accounting for \(P\)
+and those \(2a-u\) points, blocks 1 and 2 have at most
+\[
+ c=p-2h-2a+u=D-h-v-z
+\]
+places left together. Since \(c< a-v\), neither \(B_R\) nor \(B_S\)
+can lie entirely in their union. Both therefore use singleton \(3\).
+It follows that block 3 contains \(X,A_R,A_S\) and mass at least
+\(2a-v-c\) from the second side outside \(Y\). Its load is at least
+\[
+ x+2(a-u)+2a-v-c=4a+f-u-v-c>T ,
+\]
+where \(u+v+c\le 2g+e+D\) and \(a>3D\). This is impossible.
+
+Thus all of \(X,Y\) have mask \(123\). After one extra copy each
+of \(X,Y,Z\) beyond \eqref{budget}, the remainder is
+\[
+ \alpha=2\delta+e-2h .
+\]
+In particular \(h\le D-g\), and since \(s=2g+e+h\), test II now
+requires only \(h+2z\le 2D+e\).
+If \(3\) occurs as a singleton in \(P\), then \(Z\) needs a third
+copy, so \(z\le\alpha\). If I fails then \(3h>2\delta+e\), giving
+\(h+2z\le4\delta+2e-3h<2\delta+e\) as required.
+
+Otherwise \(P\) uses at least \(p\) places in blocks 1 and 2 together.
+Since \(\alpha+u+v\le 2D-h<a\), each region in the two products
+has a singleton. As before each product goes into a common block.
+Both cannot go into block 3, since
+\(x+y+2(2a-u-v)=4a+2f-u-v>T\) by \(u+v\le2D\).
+One product uses block 1 or 2, so \(2a-u-v\le p-2h\).
+This gives \(z+h\le D\), sufficient for II.
+
+\step{Only one singleton mask in \(P\).}
+Suppose this mask is \(1\). All of \(X,Y,Z\) is in block 1.
+At least \(p+x+y+z-T=h\) of \(P\) must be outside it.
+Write this amount as \(h+\ell\), where \(\ell\ge0\). Those pieces
+have mask \(23\). Thus every piece of \(Z\) has at least two indices.
+Block 1 has at most \(\ell\) places for the two sides outside \(X,Y\).
+After paying \(h+\ell+z\) from \eqref{budget}, there remain at most
+\begin{equation}\label{left}
+ 2f+2D-2h-z-\ell
+\end{equation}
+extra copies. If \(X,Y\) both use only \(123\), this must cover
+\(x+y\), yielding I.
+
+Suppose exactly one of \(X,Y\), say \(X\), uses only \(123\).
+By symmetry \(Y\) has a piece with mask \(12\). Outside block 1
+the first side apart from \(X\) is forced into block 2. This
+block already contains at least
+\[
+ h+\ell+x+2a-u-\ell=h+f+2a
+\]
+from \(P,X\) and that side. If \(Y\) also has a piece with mask
+\(13\), then the same part of the first side outside block 1 and \(X\),
+of mass at least \(2a-u-\ell\), also uses block 3.
+This mass and the third copies of \(X\) would cost at least
+\(2a-u-\ell+x=2a+f-\ell\), exceeding \eqref{left}.
+Otherwise all \(Y\) uses block 2. This leaves at most \(D-v-h\)
+places there, fewer than \(a-v\). Neither \(A_R\) nor \(A_S\)
+can have a singleton \(2\), as this would put its whole opposite
+region in block 2. Their parts outside block 1 therefore use both
+other blocks. Together with the third copies of \(X\), the extra
+cost is at least
+\[
+ 2(a-u)-\ell+x=2a+f-u-\ell>2f+2D-2h-z-\ell ,
+\]
+using \(u\le 2g+e+h\) and \(a>3D\). This too is impossible.
+
+\step{Two distinct double masks.}
+It remains that both \(X,Y\) have double masks. If both have
+\(12\), the two sides outside \(X,Y\) are in blocks 1 and 2.
+Block 2 contains at least \(4a-u-v-\ell+h+\ell\)
+from these parts and \(P\). Its remaining capacity is at most
+\(D+e-z\le2D\), smaller than either \(x\) or \(y\).
+Thus both \(X,Y\) have \(13\) as well. The same argument applies
+to block 3, leaving in total at most \(4D<x+y\) for \(X,Y\)
+in these two blocks. This is impossible, and likewise for a shared
+mask \(13\). Hence we can take \(X\) entirely in block 2 and \(Y\)
+entirely in block 3.
+
+Outside block 1, every point of the first side apart from \(X\)
+uses block 3, and every point of the second apart from \(Y\)
+uses block 2. For each of the two products, either its first-side
+part outside block 1 uses block 2 in full, or its second-side part
+outside block 1 uses block 3 in full. Otherwise a singleton \(3\)
+and a singleton \(2\) would be paired.
+
+Both products cannot give the same choice. For example, putting
+both first-side parts outside block 1 into block 2 would load it
+by at least
+\[
+ h+\ell+x+(2a-v)+2(a-u)-\ell
+ =4a+f-2g-e+z>T .
+\]
+Here and below only \(\ell\) is deducted, since all the parts
+counted outside block 1 are disjoint. The other choice is symmetric.
+Thus one product gives each choice. If \(z_i\) is the amount of \(Z\)
+using block \(i\), then \(z_2+z_3\ge z\). Block 2 has load at least
+\[
+ h+\ell+x+(2a-v)+(a-u)-\ell+z_2
+ =3a+f-v+h+z_2 ,
+\]
+and block 3 has load at least \(3a+f-u+h+z_3\).
+The two individual bounds and their sum imply II. This completes
+the proof of Theorem~\ref{test}.
+
+\step{A boundary example.}
+The strict size restriction cannot in general be replaced by \(a\ge3D\).
+Take \(a=3,\ g=1,\ \delta=e=0,\ (u,v,z)=(3,0,0)\).
+Then \(p=5,\ k=13,\ T=11\), and both tests fail.
+Give \(X\) mask \(123\), \(Y\) mask \(12\), and \(B_R,B_S\)
+mask \(3\). Split the eight points of \(P\cup A_0\) equally
+between singleton masks \(1,2\). All loads are eleven and the list
+of pairs above verifies coverage. This example concerns only the
+block problem.
+
+\section{An exterior intersection in arbitrary families}
+
+The sufficient direction needs much less symmetry. In particular
+the following corollary has no requirement that the replies have
+prescribed trace sizes.
+
+\begin{corollary}\label{outside}
+Let \(A,B\) be edges of a \(k\)-uniform \(P_7\) family with
+\(\abs{A\cap B}=p\) and \(\tau>T\), with parameters as in
+\eqref{parameters} and \(a>3D\). In each side choose two \(a\)-sets
+with intersection sizes \(u,v\) on the respective sides.
+Take an edge \(R\) avoiding \(P\) and the first cut on each side,
+and \(S\) avoiding \(P\) and the second cut on each side.
+Such replies always exist. For \(z=\abs{(R\cap S)\setminus(A\cup B)}\),
+one has
+\begin{align}
+ 3(u+v+z)&>6g+2\delta+4e,\label{force1}\\
+ \max(u,v)+z &>2g+\delta+2e
+ \quad\text{or}\quad
+ u+v+3z>4g+2\delta+4e .\label{force2}
+\end{align}
+\end{corollary}
+\begin{proof}
+Each query costs \(p+2a\le T\). Enlarge the two traces on each
+side to the complements of their cuts, keeping the exterior
+parts unchanged. This may increase the sizes of the replies,
+but can only add required pairs. The constructions in Section 2
+still cover this larger graph when I or II holds, as they use
+only the common exterior part. No point lies in all four edges.
+Thus both tests fail. The failure of I forces \(h>0\), since
+\(2g+e\le2D\). Substituting \(h=u+v+z-2g-e\) gives the assertions.
+\end{proof}
+
+For disjoint cuts on each side, \eqref{force1} gives
+\(z>2g+2\delta/3+4e/3\).
+When \(\delta=e=0\) and \((a,g)=(13,3)\), the hypothesis \(\tau>49\) thus forces \(z\ge7\)
+at \(k=59,\ p=23,\ T=49\).
+In that exact-trace model the two tests together admit \(126\) of the
+\(14^3\) possible overlap triples. The earlier assignment \cite{test}
+admits \(50\). For instance \((u,v,z)=(6,6,0)\) passes II and fails I.
+The accompanying \texttt{check.py} verifies the counts independently.
+A failure of the two tests concerns the three blocks alone.
+Other choices of initial edges and adaptive arguments remain possible.
+Neither the \(3/4\) asymptotic nor existence of the normalized limits
+in \href{https://erdosproblemaday.com/problem/644}{problem 644}
+is proved here.
+
+
+\section{The boundary \texorpdfstring{\(a=3D\)}{a = 3D}}\label{boundary}
+
+\begin{theorem}
+Retain \eqref{parameters} and the four sets of Section 1 but let
+\(a=3D>0\). The complete criterion, for either integral or fractional
+assignments, is I, II, or the following additional case, allowing
+an exchange of the two sides.
+\begin{equation}\label{third}
+ \delta=v=z=0,\qquad
+ 2D<u\le a-e\ \text{ or }\ u=a .
+ \tag{III}
+\end{equation}
+The three vanishing conditions in III are required in both alternatives.
+\end{theorem}
+
+\begin{proof}
+Here \(f=2D+\delta+e\). Two strict estimates in the necessity proof
+need reconsideration. To verify that the others persist, note that
+the comparison \(D+e<f\) still holds. In the shared-mask case use
+\(2(D+e)<2f\le x+y\) in place of \(4D<x+y\). In the case of one singleton
+mask in \(P\), the lower bound \(2a+f-\ell\) exceeds \eqref{left}
+by \(a+g-2D+2h+z>0\). The bound \(2a+f-u-\ell\)
+exceeds it by at least \(a-3D+\delta+h+z>0\).
+The estimate for both products going the same way has excess at
+least \(a-2D>0\).
+
+Suppose both tests fail, so \(h>0\). With two singleton masks
+in \(P\) and a piece of \(Y\) on \(12\), the lower bound on
+block 3 has excess precisely \(a-3D+\delta+v+2z\).
+Thus \(\delta=v=z=0\) and \(c=a-e-u\ge0\).
+
+With no singleton in \(P\), the remainder \(3D-2\delta-s\)
+can reach \(a-u\) only for \(\delta=v=z=0\), and similarly
+with the two sides exchanged. Assume this equality.
+If \(u<a\), write \(b=a-u>0\) for the remaining budget.
+Both \(B_R,B_S\) have singleton pieces since each has size \(a>b\)
+(the failure of I gives \(u>0\)). At least one of \(A_R,A_S\)
+has a singleton. If both do, the earlier common-block argument
+applies. Otherwise the one without a singleton consumes all \(b\)
+extra copies. Thus \(X,Y,P\) use only double masks, and \(B_R,B_S\)
+only singleton masks. If the latter use just one index in total,
+its block contains \(X,Y\), the two second-side regions and the
+first-side region with a singleton. Its load is at least
+\(x+y+2a+b=3a+2f>T\).
+Hence these singleton masks use at least two indices. They force
+\(X\) into both blocks, so there are exactly two. Together these
+blocks contain \(X\) twice, \(Y\) at least once by the first-side
+singleton, and \(P\) at least once by its double masks. All four
+product regions also appear there because each first-side region
+must share a block with its paired second-side singleton. This gives
+\[
+ 2x+y+p+2b+2a=5a+4f>2T ,
+\]
+again impossible. This leaves \(u=a\) in the no-singleton case.
+For \(\delta=v=z=0\), simultaneous failure of I and II is equivalent
+to \(u>2D\). This proves necessity.
+
+For the converse, first take \(2D<u\le a-e\) and set \(c=a-e-u\).
+Use \(123\) for \(X\), \(12\) for \(Y\), \(13\) for \(A_R\),
+\(23\) for \(A_S\), and \(3\) for \(B_R\). Put \(c\) points of
+\(B_S\) on \(1\), the rest on \(3\). Split \(P\cup A_0\)
+between \(1,2\) in amounts \(a+D-c,a+D\).
+For \(u=a\), give \(e\) points of \(P\) mask \(12\), the rest \(23\).
+Give \(D\) points of \(X\) mask \(12\), the rest \(13\).
+Use \(23\) for \(Y\), \(2\) for \(A_0\) and \(1\) for \(B_R,B_S\).
+In both constructions the list of required pairs is covered and all
+loads equal \(T=11D+2e\).
+\end{proof}
+
+\newpage
+\section{An exact test for arbitrary four sets}\label{general}
+
+The closed formula above is special to its parameter range. Here
+is a finite minimax formula without any assumptions on the four
+sizes or their overlaps except empty common intersection. The
+calculation uses the ten prices of \cite[Lemma 2]{osorio} and the
+sparse rounding idea in \cite{sixth}. We give the rounding argument
+for three blocks because the absence of an additive loss is important.
+
+Given four finite sets, let \(n_J\) count the points belonging to
+precisely the sets indexed by \(J\subseteq[4]\). Ignore the empty
+type and put \(n_J=0\) for any type with no partner of positive size.
+Here two types are partners when their union is \([4]\). No type is
+its own partner, since the four sets have empty common intersection.
+The ten prices form the set
+\[
+ \mathcal W=\{\text{permutations of }(1,0,0),(1,1,0),(1,1,1),(2,1,1)\}.
+\]
+An option list is a nonempty upward-closed family of nonempty masks
+on \([3]\). Two lists are compatible if every mask of one intersects
+every mask of the other. Construct a finite set \(\mathcal L\) of
+systems \((L_J)\), one list for each of the fourteen nonempty proper types.
+
+\begin{enumerate}
+\item Choose pairwise compatible lists for the four types of size three.
+\item For each type of size one or two, start with all masks meeting
+every mask of each of its size-three partners. Use this list unchanged
+for each singleton type.
+\item The six types of size two form three complementary pairs.
+For each pair enumerate all inclusion-maximal compatible pairs of sublists
+of their two starting lists. Maximality is under enlargement of
+either list with the other fixed.
+\end{enumerate}
+
+\begin{theorem}\label{arbitrary}
+The minimum possible maximum load of three blocks covering the
+transversal pairs of these four sets is
+\begin{equation}\label{minimax}
+ \min_{L\in\mathcal L}\max_{w\in\mathcal W}
+ \left\lceil
+ \frac{\displaystyle\sum_J n_J
+       \min_{M\in L_J}\sum_{i\in M}w_i}
+      {\displaystyle\sum_iw_i}
+ \right\rceil .
+\end{equation}
+Omitting the ceiling gives the fractional optimum.
+\end{theorem}
+\begin{proof}
+Every point of a positive remaining type needs a nonempty mask.
+For any two partner types all combinations in use must intersect.
+Closing upwards preserves this condition. Types with zero count can
+start with the sole option \(123\). After fixing the four triple
+types, the only compatibility requirements still to impose among
+smaller types are the three independent complementary pairs.
+The lists can always be extended to maximal ones, and enlarging
+the options never costs more. Conversely every system in the
+enumeration covers the pairs under any of its permitted choices.
+
+For a fixed system the set of attainable fractional loads is compact
+and convex. Add the nonnegative orthant. The point \((b,b,b)\)
+belongs to this closed convex set precisely when its price at every
+nonnegative vector \(w\) is at least the minimum price of a load.
+This follows from strict separation, since a separating lower bound
+must have nonnegative coefficients. For a fixed price minimize
+separately in each type as in the numerator of \eqref{minimax}.
+After sorting \(w_1\ge w_2\ge w_3\ge0\), only the comparison of
+\(w_1\) with \(w_2+w_3\) is needed to order all subset sums.
+On either side the cost is linear. The two cones are generated by
+\[
+ \{(1,0,0),(1,1,0),(2,1,1)\},
+ \qquad
+ \{(1,1,0),(1,1,1),(2,1,1)\}
+\]
+respectively. This proves the fractional formula.
+
+Take a feasible fractional assignment with loads at most an integer
+\(b\), grouping points by type. Preserve the totals of the \(m\)
+positive types and the two differences of loads from the first.
+If more than \(m+2\) type-mask amounts are positive, there is a
+nonzero null direction on their support. Choose its sign so the
+common load change is nonpositive. Move until a positive amount
+vanishes, possible since each type has fixed total. Repeat.
+Now round each amount down. The sum of fractional remainders in a
+type with \(j\) positive amounts is an integer at most \(j-1\).
+Thus at most two points remain. A block already at \(b\) has
+no fractional remainder. If two points remain, decompose the
+remainders within each type into unit masses, splitting them if
+necessary. Independently draw one mask per point with these probabilities.
+A block at \(b-1\) overflows only if both draws use it. Their two
+inclusion probabilities sum to at most one, so the probability is
+at most \(1/4\). Over all three blocks the failure probability is
+at most \(3/4\). With fewer points any allowed rounding from the
+remainders works. Thus the ceiling always suffices.
+\end{proof}
+
+The accompanying \texttt{four.py} computes \eqref{minimax}. It
+enumerates \(6071\) ordered choices in step 1 and \(296951\) systems
+after step 3, independent of the fourteen input sizes. This test answers
+the question for three fixed covering blocks. In the original problem
+one may also choose a fifth edge and let the two remaining blocks depend
+on the reply. The formula does not exclude that possibility.
+
+\step{Provenance.}
+Lidia L\'opez Sanz initiated and directed this project. OpenAI Codex
+(GPT-6) developed the mathematical argument, text and programs.
+The proof is independent of the finite computations. Separate GPT-6
+contexts checked the strict range, suggested the boundary classification
+and tested the counts by independent mask enumerations.
+
+\begin{thebibliography}{3}\small
+\bibitem{sixth} L. L\'opez Sanz (project direction) and OpenAI Codex (mathematics and software),
+\href{https://github.com/llopez-s/erdos-644-adaptive/tree/e5d22de84036304c062937c54a5c58381f9fe8de/sixth}
+{The \(5/6\) upper bound}, especially the two replies to a pair of edges
+in the proof of the intersection band.
+\bibitem{test} Same project,
+\href{https://github.com/llopez-s/erdos-644-adaptive/blob/e5d22de84036304c062937c54a5c58381f9fe8de/sixth/symmetric_replies.py}
+{Fixed assignment for symmetric replies}, 28 December 2026.
+\bibitem{osorio} J. C. Osorio Oviedo,
+\href{https://github.com/osvo/erdos-644-three-blocks/tree/main/offsets}
+{A 57/68 bound for seven-edge transversals}.
+\end{thebibliography}
+\end{document}
