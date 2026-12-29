@@ -1,0 +1,443 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=22mm,bottom=22mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,xcolor,fancyhdr,microtype}
+\usepackage[unicode,colorlinks,hypertexnames=false]{hyperref}
+\definecolor{ink}{HTML}{143B55}
+\definecolor{sea}{HTML}{0B665D}
+\hypersetup{linkcolor=ink,urlcolor=sea,citecolor=sea,
+ pdftitle={Changing the cell counts of covering triples},
+ pdfauthor={OpenAI Codex (GPT-6), project directed by Lidia López Sanz}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\textsc{Covering triples}}
+\fancyhead[R]{\small\color{ink}Erd\H os problem 644}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\newcommand{\pos}[1]{(#1)_+}
+\newcommand{\step}[1]{\par\smallskip\noindent\textbf{#1}\enspace}
+\newcommand{\HH}{\mathcal H}
+\DeclareMathOperator{\supp}{supp}
+\setlength{\emergencystretch}{1.2em}
+\allowdisplaybreaks[2]
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\small\color{sea}\sffamily ERD\H OS PROBLEM 644\quad / \quad TRANSVERSALS\quad / \quad 29 DECEMBER 2026\par}
+\vspace{1em}
+{\LARGE\color{ink}\bfseries Changing the cell counts\\[3pt]
+of covering triples\par}
+\vspace{0.9em}
+{\normalsize Project directed by Lidia L\'opez Sanz\par}
+{\small Mathematical work and software by OpenAI Codex (GPT-6)\par}
+\end{center}
+
+
+\begin{abstract}
+Let every seven members of a family of \(k\)-sets on \(n\) points
+have a two-point transversal. Near \(n=7k/4\) we improve the
+coefficient of \(n-7k/4\) in the upper bound for the transversal
+number from \(1/9+o(1)\) to \(1/13+o(1)\).
+Our main step is a restriction on triples with a prescribed
+union. If enough triples have given cell counts, we can change
+those counts while keeping the union fixed.
+We apply the Frankl--R\"odl theorem for two partitions to a
+\(2\times3\) table after fixing one cell. This leaves enough
+freedom to balance four requests with integer sizes.
+\end{abstract}
+
+\section{Results}
+Write \(P_7\) for the condition in the abstract, with repetitions
+allowed. Let \(\HH\subseteq\binom Vk\), \(\abs V=n\), and let
+\(\tau\) be the least number of points meeting every member.
+\begin{theorem}\label{main}
+For every \(\varepsilon>0\) there exist \(\eta>0\) and \(k_0\)
+such that, under \(P_7\), if \(k\ge k_0,\ n\le (7/4+\eta)k\), then
+\[
+ \tau\le \max\left\{
+   \floor{\frac{3k+5}{4}},\
+   1+\floor{\frac{3k}4+
+           \left(\frac1{13}+\varepsilon\right)(n-7k/4)}
+ \right\}.
+\]
+\end{theorem}
+Testing seven distinct members suffices as well because a family
+with at most six members has \(\tau\le6\).
+The leading \(3/4\) is sharp. For the complete family on
+\(\ceil{7k/4}-1\) points, some point lies in at least five of
+any seven members by incidence counting, and any remaining two
+members intersect.
+
+The neighbourhood in Theorem~\ref{main} is unspecified.
+For \(k=4a,\ n=7a+10\) and large \(a\), take
+\(\varepsilon=1/100\) to obtain \(\tau\le3a+1\).
+The \(1/9+\varepsilon\) estimate of~\cite{it} gives \(3a+2\)
+for small positive \(\varepsilon\). Section 6 below handles even
+\(n=7a+15\) by a separate argument with parities. This is a partial result on
+Erd\H os problem 644~\cite{ep}. We leave both the asymptotic
+question for arbitrary ground sets and the existence of the
+limits for general sample sizes unresolved.
+
+\newpage
+\section{A restriction on triples}
+Let \(b<\tau\) be an integer. Put
+\[
+ q=k-b,\qquad g=4b-3k,\qquad r=n-k-b.
+\]
+Every set of size at most \(b\) has a \emph{reply}, a member
+disjoint from it. Thus \(r\ge0\). We have \(k=4q+g,\ b=3q+g\).
+For Sections 2--4 we take \(k\to\infty\), \(g\ge2,\ b\le5k/6\).
+A density \(e^{-o(k)}\) means its negative logarithm is \(o(k)\).
+
+For a fixed \(W\subseteq V\), \(\abs W=N=n-z\), consider ordered
+triples \(A,B,C\) of \(k\)-sets with union exactly \(W\). The seven
+cell counts record how many points have each nonempty membership.
+A table of such counts is \emph{abundant on \(W\)} if a fraction
+\(e^{-o(k)}\) of the triples with these counts on \(W\) belong to
+\(\HH^3\). All abundance statements concern sequences of feasible
+tables and sets and apply also along subsequences.
+
+\begin{theorem}\label{rare}
+Assume \(P_7\) and \(3k/2\le N\le (2-\delta)k\)
+for a fixed \(\delta>0\). If some table is abundant on \(W\),
+then eventually
+\[
+            z\ge g,\qquad z>g\ \text{if }r-z\text{ is even}.
+\]
+\end{theorem}
+In particular, for each fixed \(\delta\) in this range there is
+\(c>0\) such that, under these assumptions and for large \(k\),
+every table on every such \(W\) with \(z<g\) has density
+at most \(e^{-ck}\).
+Indeed if this failed, take \(c=1/i\) and
+counterexamples with \(k\ge i\), contradicting the theorem.
+Here the restriction on \(N\) concerns the union of the triple.
+
+\step{Coordinates.}
+Let \(s_A,s_B,s_C\) be the numbers of points in \(A\) only,
+\(B\) only, \(C\) only. Let \(d_A\) count the points in \(B,C\)
+but not \(A\), cyclically for \(d_B,d_C\), and let \(w\)
+count the points in all three. Then
+\begin{equation}\label{vars}
+ d_A=N-k-s_B-s_C,\qquad
+ w=3k-2N+s_A+s_B+s_C.
+\end{equation}
+These equations and their cyclic versions determine the table.
+In particular, changing \(s_B,s_C\) while retaining \(s_A\)
+preserves the cell counts of the pair \(B,C\) on \(W\).
+
+\step{The intersection theorem.}
+We use Frankl--R\"odl in the form of~\cite[Theorem 6.5]{kl}.
+On \(m=\Theta(k)\) points take two families of ordered partitions
+with fixed part sizes and fixed numbers of parts. Suppose each has
+density \(e^{-o(k)}\) in its own space. For any consistent matrix
+of intersection counts with every entry \(\Omega(k)\), the fraction
+of all pairs with that matrix lying in the two families is
+\(e^{-o(k)}\). We use the row and column sums given by the
+partition sizes, as in the definition by pairs on p.~720 of~\cite{kl}.
+This follows by applying the theorem for each
+sufficiently small fixed error. The conclusion is uniform for a
+given lower bound on the cell proportions and prescribed
+subexponential density bounds, by passing to a subsequence
+of exceptions otherwise.
+
+\newpage
+\section{Changing two coordinates at a time}
+
+\begin{lemma}\label{move}
+Start from an abundant table on \(W\), in the range of Theorem~\ref{rare}.
+Change \(s_B,s_C\) while retaining \(s_A\). If the six resulting
+counts other than \(s_A\) are all \(\Omega(k)\), the new table
+is abundant on \(W\).
+\end{lemma}
+\begin{proof}
+For a uniform triple with the original counts, let \(L\) be
+the cell of points in \(A\) only. It is a uniform \(s_A\)-subset
+of \(W\). Conditional on \(L\), the triple is a pair of partitions
+of \(W\setminus L\) with the following table.
+\[
+\begin{array}{c|ccc}
+ & B\setminus C & C\setminus B & B\cap C\\ \hline
+ \text{in }A &d_C&d_B&w\\
+ \text{outside }A &s_B&s_C&d_A
+\end{array}
+\]
+The two partitions separately are uniform at the indicated margins,
+by permutation invariance. The row partition and \(L\) determine
+\(A\), the column partition determines \(B,C\).
+
+Write \(\alpha=e^{-o(k)}\) for the original density.
+For a fraction at least \(\alpha/2\) of the \(L\)'s the conditional
+density is at least \(\alpha/2\). For each such \(L\), both the
+family of row partitions giving \(A\in\HH\) and that of column
+partitions giving \(B,C\in\HH\) have density at least \(\alpha/2\).
+The margins are unchanged by \eqref{vars}. Apply the intersection
+theorem to these two families with the new six entries.
+The new conditional density is \(e^{-o(k)}\) uniformly for
+these \(L\)'s. Averaging over \(L\) proves the lemma.
+In particular the original six entries may include zeros.
+\end{proof}
+
+\begin{corollary}\label{target}
+Under the size conditions of Theorem~\ref{rare}, if some table
+on \(W\) is abundant, every feasible table with
+\(d_i=b/3+O(1)\) for \(i=A,B,C\) is abundant.
+\end{corollary}
+\begin{proof}
+Write \(a=N-k\). The target singleton counts are
+\(a/2-b/6+O(1)\) by \eqref{vars}, and the target triple
+count is \(k-(a+b)/2+O(1)\), all linear and positive.
+
+Relabel so \(s_A\) is a smallest singleton.
+From \(3k\le 3N-2(s_A+s_B+s_C)\) we have
+\(s_A\le a/2\). Keep \(s_A\) and put
+\(s_B=s_C=\floor{(3a-k)/4}\ge k/8-1\).
+The new double counts are at least \((k-a)/4\), and
+\(w\ge(k-a)/2-2\).
+
+Now keep \(s_B\), setting \(s_A,s_C\) to their targets.
+Then \(d_B=b/3+O(1)\), while \(d_A,d_C\) are
+\((k-a)/4+b/6+O(1)\).
+The triple count is \((3k-a)/4-b/3+O(1)\), also linear and positive.
+Finally keep \(s_A\) and set \(s_B,s_C\) to their targets.
+Each step uses Lemma~\ref{move}, possibly permuting the roles.
+Permute back at the end.
+\end{proof}
+
+\newpage
+\section{Balancing four requests}
+\begin{proof}[Proof of Theorem~\ref{rare}]
+Suppose \(z<g\), or \(z=g\) with \(r-z\) even, along a
+subsequence. We specify a target table using
+\(d_A,d_B,d_C\) and \(D=d_A+d_B+d_C\). The other entries are
+\[
+           w=(3k-N-D)/2,\qquad
+           s_A=(N-k-D)/2+d_A
+\]
+and its cyclic versions. We take \(d_i=b/3+O(1)\), with
+\(D\equiv N-k\bmod 2\). Thus every entry is integral
+and positive for large \(k\) by the estimates above, and Corollary~\ref{target} supplies members
+\(A,B,C\) realizing the table.
+
+Use four new labels \(X_A,X_B,X_C,T\).
+For each point of \(W\), require the following new members
+to omit it, permuting \(A,B,C\) as appropriate, as in~\cite{pa}.
+\[
+\begin{array}{c|ccc}
+\text{exact membership}& A& BC & ABC\\\hline
+\text{required omissions}& X_A & X_A,T & X_A,X_B,X_C
+\end{array}
+\]
+Each point outside \(W\) need only be omitted by one of the
+three \(X\)'s. Indeed these choices make the omitted labels
+contain a line of the Fano plane with lines
+\(BCX_A,\ AX_AT\), their cyclic images and \(X_AX_BX_C\).
+Any two lines intersect, so no two points can hit the seven
+members. The requests on \(W\) have sizes
+\[
+      s_A+d_A+w=k+2d_A-D\quad\text{for }X_A,\qquad D\quad\text{for }T,
+\]
+and cyclically.
+
+Let \(e\in\{0,1\}\) be the parity of \(r-z\), and \(v=g-e\).
+Then \(v\ge z\). If \(v\ge2\), split \(v\) as evenly as
+possible into nonnegative integers \(a_A,a_B,a_C\).
+Each satisfies \(2a_i\le v\). Choose \(d_i=q+a_i\).
+Then \(D=b-e\equiv N-k\bmod 2\), and the capacities left for
+the three \(X_i\)'s are \(v-2a_i\), of sum \(v\).
+Distribute the \(z\) exterior points within these capacities.
+
+If \(v=1\), then \(g=2,\ e=1,\ z\le1\). Choose all
+\(d_i=q+1\), so \(D=b+1\equiv N-k\bmod 2\).
+Each \(X_i\) request has size \(b-1\).
+At one \(BC\)-only point replace \(X_A,T\) by all
+three \(X\)'s, still omitting a line. This reduces \(T\)'s
+load by one and leaves a unit for \(X_A\) outside \(W\).
+In both cases take replies to the four requests of size at
+most \(b\). This contradicts \(P_7\).
+\end{proof}
+
+\newpage
+\section{Combining a pair with a third member}
+
+From now on \(b=\tau-1,\ g\ge2,\ n/k\to7/4\) and \(k\to\infty\).
+Thus \(r,g=o(k)\) and eventually \(b\le5k/6\).
+For two \(k\)-sets with intersection size \(j=q-t\) let
+\(Z\) be the complement of their union, so \(\abs Z=h=r-t\).
+Call \(t\in[0,r]\) abundant for pairs if, among all ordered pairs
+of \(k\)-sets with this intersection size, a fraction \(e^{-o(k)}\)
+belong to \(\HH^2\).
+
+\begin{lemma}\label{join}
+Suppose for a fixed \(Z\) of size \(0\le h\le r\) that a fraction
+\(e^{-o(k)}\) of all ordered pairs of \(k\)-sets with union
+\(V\setminus Z\) lie in \(\HH^2\).
+Suppose also that for a fixed \(U\subseteq Z\) a fraction
+\(e^{-o(k)}\) of the \(k\)-sets with trace \(U\) on \(Z\)
+lie in \(\HH\). Under \(P_7\) we have
+\(h-\abs U\ge g\) eventually.
+\end{lemma}
+\begin{proof}
+Independently sample the pair and the third set, uniformly in
+the two indicated spaces. The probability that all three are
+members is \(e^{-o(k)}\). Their union is \(W=(V\setminus Z)\cup U\).
+To compare with unrestricted tables on \(W\), apply a uniform
+permutation of \(W\) to the sampled triple. The distribution
+before this permutation is invariant under permutations preserving
+\(U\). Thus the probability of membership after the permutation
+is at least the previous probability times
+\(1/\binom{\abs W}{\abs U}=e^{-o(k)}\), by restricting to
+permutations preserving \(U\). The permuted law is a mixture
+of uniform laws on tables on \(W\), so some table is abundant.
+Apply Theorem~\ref{rare}, which also gives strict inequality
+when \(r-h+\abs U\) is even.
+\end{proof}
+
+\step{Input from repeated coverage.}
+We spell out the distribution information used from~\cite{it}.
+In the present regime an abundant \(t\) exists, by Section 2
+there. By Lemma 4 there, for each fixed positive integer \(d\),
+any abundant \(t\) gives another abundant \(t'\) with
+\begin{equation}\label{iterate}
+                 (4d+2)t'\ge d(g+2t).
+\end{equation}
+The proof of that lemma also supplies the following random objects
+for the \emph{input} \(t\).
+\begin{itemize}
+\item A partition \(J,L,Z\) of sizes \(j,2(k-j),h\), with law
+bounded pointwise by \(e^{o(k)}\) times uniform. Among half-sets
+\(Y\) of \(L\), a fraction at least \(e^{-o(k)}\) have both
+\(J\cup Y,J\cup(L\setminus Y)\) in \(\HH\).
+\item A set \(S\) of size \(b\) and its prescribed reply \(F\),
+with \(\abs{F\cap Z}\ge g+t\). The law of \(S\) is bounded
+pointwise by \(e^{o(k)}\) times uniform.
+\end{itemize}
+
+\newpage
+The partition is the one conditioned at half the mean density
+in~\cite[Lemma 4]{it}, with \(L\) denoted there by \(N\).
+The lower bound there is \(g+t+1-e_t\), where
+\(e_t\) is the parity of \(b-j=2q+g+t\). The bound on \(S\) follows by
+projecting the bound for the nested pair \((E,S)\) at the end
+of that proof. These inputs hold for any fixed \(d\).
+The proof in~\cite{it} assumes no lower bound on
+\(g/(g+4r)\) in these steps.
+
+\begin{lemma}\label{double}
+Every abundant value for pairs satisfies \(r\ge2g+2t\)
+eventually.
+\end{lemma}
+\begin{proof}
+The law of \(F\) is bounded by \(e^{o(k)}\) times uniform on
+\(k\)-sets. Indeed, given \(S\), prescribing its reply costs
+a factor at most \(\binom{k+r}{k}=e^{o(k)}\) relative to a
+uniform \(k\)-set disjoint from \(S\), whose marginal for
+uniform \(S\) is uniform.
+
+Fix a most probable value of \((Z,U)\), where \(U=F\cap Z\).
+It has probability \(e^{-o(k)}\) since
+\(\binom nh 2^h=e^{o(k)}\). After conditioning on that value
+the pointwise bounds on the partition and on \(F\) still hold
+up to factors \(e^{o(k)}\). Thus an \(e^{-o(k)}\) fraction
+of possible \(J\)'s for that \(Z\) have the indicated density
+of successful half-sets. Choosing \(J\) and then a half-set
+uniformly gives the first density of Lemma~\ref{join}.
+Likewise the support of \(F\) gives the second density, since
+even as a fraction of all \(k\)-sets it has size \(e^{-o(k)}\).
+Hence \(r-t=h\ge g+\abs U\ge 2g+t\).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Failure for fixed \(\varepsilon>0\) gives a sequence with \(k\to\infty\),
+\(n\le(7/4+o(1))k,\ b\ge\floor{(3k+5)/4}\), and
+\[
+             g>(1/13+\varepsilon)(g+4r).
+\]
+Thus \(g\ge2\) and \(n/k\to7/4\). Starting at an abundant
+\(t_0\), use \eqref{iterate} a fixed \(i\) times, then
+Lemma~\ref{double}, to get
+\[
+ t_i\ge c_i g,\qquad
+ c_i=\frac d{2d+2}\left(1-\left(\frac{2d}{4d+2}\right)^i\right),
+ \qquad
+ \frac{g}{g+4r}\le\frac1{9+8c_i}.
+\]
+The right hand side tends to \(1/13\) on taking first
+\(i\to\infty\) and then \(d\to\infty\). Choose \(d\) and then
+\(i\) sufficiently large, both before \(k\), for a contradiction.
+\end{proof}
+\newpage
+\section{An integer consequence at bounded excess}
+\begin{corollary}\label{bounded}
+Suppose \(P_7,\ n/k\to7/4,\ b=\tau-1\) and \(g\ge2\) is bounded.
+For large \(k\),
+\[
+ r\ge
+ \begin{cases}
+ 3g+3 & g\equiv0,1\pmod4,\\
+ 3g+1 & g\equiv2,3\pmod4 .
+ \end{cases}
+\]
+In particular, for all large \(a\), a family of \(4a\)-sets
+on at most \(7a+15\) points satisfying \(P_7\) has
+\(\tau\le3a+1\).
+\end{corollary}
+\begin{proof}
+Suppose the first assertion fails along a subsequence.
+Then \(r\) is bounded. Pass to constant \(r,g\).
+Take the largest \(t\) that is abundant along some further
+subsequence, then work on that subsequence.
+Write \(e_t\in\{0,1\}\) for the parity of \(g+t\).
+Using \(\abs{F\cap Z}\ge g+t+1-e_t\) instead of \(g+t\)
+in~\cite[Lemma 4]{it} gives
+\[
+           (4d+2)t'\ge d(g+2t+1-e_t).
+\]
+Indeed the deletion set there meets the symmetric difference in
+\(t+\abs{F\cap Z}\) points, and each occurs at least \(d\)
+times among the \(4d+2\) orientations. The same choice of an
+index and then of a most probable next value works.
+For each fixed \(d\) some constant such \(t'\) is abundant
+on a further subsequence, so \(t'\le t\).
+Taking arbitrarily large fixed \(d\) gives \(2t\ge g+1-e_t\).
+
+Lemma~\ref{join} as applied in Lemma~\ref{double} also gives
+\[
+ r\ge 2g+2t+1-e_t+\mathbf 1_{\{r-g\ \mathrm{even}\}},
+\]
+since \(z=g\) is excluded if \(r-g\) is even.
+In particular \(r\ge3g+1\). If \(4\mid g\), equality
+\(2t=g\) would give \(e_t=0\), impossible. Thus \(2t\ge g+2\).
+If \(g\equiv1\bmod4\), then \(2t\ge g+1\), with
+\(e_t=0\) in case of equality. In both residue classes
+\(r\ge3g+2\) and parity excludes equality.
+
+For \(k=4a\), failure of the stated bound gives \(b\ge3a+1\),
+so \(g\ge4\) and \(r\le14\), with \(g\) bounded by \(60\)
+since \(b\le n-k\). This contradicts the first assertion.
+\end{proof}
+
+\step{Remaining difficulty.}
+The change of counts preserves the union. Our proof joins a pair
+to a third set on a possibly different probability space and
+bounds the points left outside. It does not show how to generate
+an abundant triple with fewer than \(g\) such points in general.
+Nor is subexponential density of the initial pairs guaranteed
+by the same counting argument far from \(7k/4\).
+
+\begin{thebibliography}{4}\small
+\bibitem{ep} T.~F. Bloom, \href{https://www.erdosproblems.com/644}{Erd\H os problem 644}.
+\bibitem{kl} P. Keevash and E. Long, \href{https://doi.org/10.1112/plms.12338}{Forbidden vector-valued intersections},
+Proc. London Math. Soc. 121 (2020), 702--742,
+\href{https://people.maths.ox.ac.uk/keevash/papers/fvvi-journal.pdf}{Theorem 6.5, p. 721}.
+\bibitem{it} L. L\'opez Sanz (project direction) and OpenAI Codex,
+\href{https://github.com/llopez-s/erdos-644-adaptive/tree/46401d3cc3d6c2a9232520038db3d2b9eba14d92/iteration}{Repeated coverage in the seven-edge transversal problem}.
+\bibitem{pa} Same authors,
+\href{https://github.com/llopez-s/erdos-644-adaptive/tree/ab6a1e3613a4bd46d4d0613e0c572b54be8c5457/parity}{An exact transversal bound for layers defined by parity equations}, Section 2.
+\end{thebibliography}
+\end{document}

@@ -12,6 +12,18 @@ $$
 
 Only the upper bound is claimed as a contribution. The lower bound comes from the complete family. Both questions remain open in this work.
 
+## Changing the cell counts of covering triples, 29 December 2026
+
+[Proof](triples/paper.pdf) · [Guide and code](triples/README.md)
+
+**Problem.** The average coverage in the [preceding paper](iteration/paper.pdf) prevents improving the recurrence just by taking a longer list. The reply used in the recurrence also has a large trace on the complement of the union. We used this information a second time.
+
+**New argument.** Fix the set of points of a triple that belong only to one designated member. This leaves an ordinary two-by-three matrix. The [intersection theorem for two partitions](https://people.maths.ox.ac.uk/keevash/papers/fvvi-journal.pdf#page=20) gives enough triples with new counts, even when some old cells were empty. Three such changes balance the four subsequent requests. Conditioning on the exterior and on the trace of the reply gives two separate dense families. Recombining them gives a triple that can be used in the new argument.
+
+**Checks and revisions.** The first move with fixed singleton counts near $3k/10$ was too rigid in tests beyond the original neighbourhood. The new choice depends on the union size and covers $3k/2\le N\le(2-\delta)k$ for the triple restriction. The slope result has a smaller, unspecified neighbourhood. Adversarial AI reviews checked the original argument, the extended interval, the marginal conventions in the intersection theorem and the integer case. The latter uses maximality on subsequences when the excess is bounded.
+
+**Next step.** The changes preserve the union. To go further, find a way of obtaining triples covering more points or handling points missed by the triple using the restrictions on possible replies. The general upper bound and the limit question are unresolved.
+
 ## Repeated coverage near seven quarters, 29 December 2026
 
 [Proof](iteration/paper.pdf) · [Finite checks and guide](iteration/README.md)
