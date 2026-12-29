@@ -12,6 +12,16 @@ $$
 
 Only the upper bound is claimed as a contribution. The lower bound comes from the complete family. Both questions remain open in this work.
 
+## Pairs with a fixed union, 29 December 2026
+
+[Proof](sections/paper.pdf) · [Reproduction](sections/README.md)
+
+Let $\lfloor(3k+5)/4\rfloor\le b<\tau$, $g=4b-3k$ and $r=n-k-b$. For $r\le\eta k$ and large $k$, choose a uniform member $A$ and then a uniform $b$-subset of $A$. With exponentially small exception every member $B$ missing the subset has $h=|V\setminus(A\cup B)|>(r+g)/2$. The exterior $Z$ also satisfies $\tau(\mathcal H[-Z])\le b-(r-h+g)+2$. Taking $b=\tau-1$ gives the rounding improvement in Corollary 2.
+
+**Method.** Arbitrary subfamilies can lose the exchanges of the parity proof. Instead, fix both the intersection and union of a pair and count the ways to orient the symmetric difference. First find many pairs of orientations differing on the right number of points. Fix both the differing positions and the common trace, then find two choices inside those positions at a second prescribed distance. This uses [Frankl–Rödl supersaturation](https://people.maths.ox.ac.uk/keevash/papers/fvvi-journal.pdf) twice. Four members now have just three types of double memberships outside their common intersection. The final count projects exceptional triples onto requests, allowing answers to depend on both random choices.
+
+**Boundary.** The conclusion concerns the joint sample and need not hold for every fixed first member. The three exterior traces must meet for each admissible triple, with a possibly different point each time. Abstract traces on $\Delta+1$ points show why the remaining allowances alone cannot finish the argument. They need not arise from a common family. The next question is how the required traces for different pairs constrain one another.
+
 ## Exact bound for parity layers, 29 December 2026
 
 [Proof](parity/paper.pdf) · [Reproduction](parity/README.md)

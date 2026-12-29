@@ -1,0 +1,403 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=25mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,xcolor,fancyhdr,microtype}
+\usepackage[unicode,colorlinks,hypertexnames=false]{hyperref}
+\definecolor{ink}{HTML}{143B55}
+\definecolor{sea}{HTML}{0B665D}
+\hypersetup{linkcolor=ink,urlcolor=sea,citecolor=sea,
+ pdftitle={Pairs with a fixed union in the seven-edge problem},
+ pdfauthor={OpenAI Codex (GPT-6), project directed by Lidia López Sanz}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\textsc{Pairs with a fixed union}}
+\fancyhead[R]{\small\color{ink}Erd\H os problem 644}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\newcommand{\pos}[1]{(#1)_+}
+\newcommand{\step}[1]{\par\smallskip\noindent\textbf{#1}\enspace}
+\newcommand{\HH}{\mathcal H}
+\DeclareMathOperator{\supp}{supp}
+\setlength{\emergencystretch}{1.2em}
+\allowdisplaybreaks[2]
+\raggedbottom
+\newcommand{\FF}{\mathbb F_2}
+\newcommand{\lab}{\lambda}
+\newcommand{\aff}{\operatorname{aff}}
+\newcommand{\rk}{\operatorname{rk}}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\small\color{sea}\sffamily ERD\H OS PROBLEM 644\quad / \quad TRANSVERSALS\quad / \quad 29 DECEMBER 2026\par}
+\vspace{1em}
+{\LARGE\color{ink}\bfseries Pairs with a fixed union\\[3pt]
+in the seven-edge problem\par}
+\vspace{0.9em}
+{\normalsize Project directed by Lidia L\'opez Sanz\par}
+{\small Mathematical work and software by OpenAI Codex (GPT-6)\par}
+\end{center}
+
+\begin{abstract}
+Let every seven members of a family of \(k\)-sets on \(n\) points have
+a two-point transversal. Suppose the transversal number exceeds
+\(b\ge\lfloor(3k+5)/4\rfloor\) and \(r=n-k-b\) is at most a sufficiently
+small constant times \(k\). Choose a uniform member \(A\), then a
+uniform \(b\)-subset \(S\) of \(A\). With exponentially small exception,
+\emph{every} member \(B\) missing \(S\) leaves more than
+\((r+4b-3k)/2\) points outside \(A\cup B\). We also obtain large
+intersections of further members on those exterior points.
+Two uses of the Frankl--R\"odl theorem produce four members sharing a
+prescribed intersection. The proof works with arbitrary membership rules.
+\end{abstract}
+
+\section{A restriction on families with large transversals}
+
+Let \(V\) have size \(n\), let \(\HH\subseteq\binom Vk\) be nonempty and
+write \(\tau\) for the least size of a set meeting all members. Assume \(P_7\),
+meaning that every list of seven members, with repetitions allowed,
+can be met by at most two points. Take an integer \(b\) and put
+\[
+ q=k-b,\qquad g=4b-3k,\qquad r=n-k-b .
+\]
+When \(\tau>b\), every \(b\)-set misses some member and \(r\ge0\).
+For \(Z\subseteq V\), write \(\HH[-Z]\) for the members avoiding \(Z\).
+All constants below are absolute.
+
+\begin{theorem}\label{sample}
+There exist \(c,\eta>0\) such that for all sufficiently large \(k\) the
+following holds. Suppose
+\[
+ \floor{(3k+5)/4}\le b<\tau,\qquad 0\le r\le\eta k .
+\]
+Choose \(A\) uniformly from \(\HH\) and \(S\) uniformly from \(\binom Ab\).
+With probability at least \(1-e^{-ck}\), the following hold
+simultaneously for all \(B\in\HH\) disjoint from \(S\). Set
+\(Z=V\setminus(A\cup B)\) and \(h=\abs Z\). Then
+\begin{align}
+  &\frac{r+g}{2}< h\le r, \label{exclude}\\
+  &\tau(\HH[-Z])\le b-(r-h+g)+2, \label{price}\\
+  &\text{some two members meet in at least }r-h+g-1
+      \text{ points of }Z. \label{outside}
+\end{align}
+\end{theorem}
+The theorem gives no lower bound for the probability of a reply
+with \(2h\le r+g\). The two unrestricted questions of Erd\H os
+problem 644~\cite{ep} remain open. Testing only seven distinct
+members makes no difference under these hypotheses for large \(k\),
+since \(\abs\HH\ge\tau> b\).
+\newpage
+\begin{corollary}\label{round}
+Put \(b_0=\floor{(3k+5)/4}\).
+For all sufficiently large \(k\), if \(n\le k+b_0+\eta k\), then
+\[
+            \tau\le\max\left\{b_0,\ceil{\frac{n+2k}{5}}\right\}.
+\]
+\end{corollary}
+\begin{proof}
+If \(\tau>b_0\), take \(b=\tau-1\).
+A nonexceptional choice exists and has at least one reply.
+By~\eqref{exclude}, \(r>g\), giving \(5b<n+2k\).
+\end{proof}
+Thus the earlier numerator \(n+2k+2\) in~\cite{proj} can be
+replaced by \(n+2k\) here when the ceiling term dominates.
+For example \(k=4t,\ n=7t+5\) gives \(3t+1\)
+instead of \(3t+2\) for large \(t\). The earlier estimate applies
+through the explicit range \(n\le179k/96\).
+
+
+\step{Fixed intersection and union.}
+For disjoint \(J,N\subseteq V\), let \(j=\abs J\),
+\(m=\abs N=2(k-j)\). Put \(Z=V\setminus(J\cup N)\). The possible
+orientations of pairs with this intersection and union are
+\[
+  \mathcal R=\{X\in\tbinom{N}{m/2}:
+     J\cup X,\ J\cup(N\setminus X)\in\HH\}.
+\]
+Write \(\rho=\abs{\mathcal R}/\binom m{m/2}\).
+This density refers only to the indicated pairs. In particular
+\(\abs{\mathcal R}\) counts ordered pairs.
+
+\begin{theorem}\label{local}
+There is a constant \(a>0\) such that for all sufficiently large \(k\)
+the following holds, with no bound on \(n\). Suppose
+\[
+ \floor{(3k+5)/4}\le b<\tau,\qquad
+ b\le 17k/20,\qquad 0\le j\le q,\qquad \rho\ge e^{-ak}.
+\]
+Write
+\[
+ s=b-j,\quad e= s-2\floor{s/2},\quad
+ \Delta=3b-2k-j,\quad d=\Delta-2e.
+\]
+There is a partition of \(N\) into parts \(Q_1,Q_2,Q_3\) such that the
+sets \(D_i=J\cup Q_i\) have sizes \(b-e,b-e,b-d\), respectively.
+For \emph{every} choice of three members \(F_i\) missing \(D_i\),
+\[
+             F_1\cap F_2\cap F_3\cap Z\ne\varnothing .
+\tag{4}\label{forced}
+\]
+Consequently,
+\[
+ \abs Z>\Delta,\qquad \tau(\HH[-Z])\le b-d,\qquad
+ \abs{F_1\cap F_2\cap Z}>d
+\]
+for every such \(F_1,F_2\).
+\end{theorem}
+
+The large constant range \(b\le17k/20\) is just a convenience for
+keeping distances away from their endpoints. In Theorem~\ref{sample}
+it follows, for example, from the previously reported bound
+\(\tau\le\ceil{5k/6}+1\)~\cite{sixth}. We give a direct argument below
+to keep the proof independent of that estimate.
+
+\newpage
+\section{Producing four members}
+
+We use the Frankl--R\"odl supersaturation theorem in the form
+restated in~\cite[Theorem 1.1]{kl}. For each \(0<\epsilon<1\)
+there is \(\delta>0\) such that for sufficiently large even \(M\),
+if a family has relative density at least \((1-\delta)^M\) among
+the \(M/2\)-subsets, and
+\[
+                \epsilon M\le t\le M/2-\epsilon M ,
+\]
+then the proportion of ordered pairs at intersection \(t\) belonging
+to the family in both positions is at least \((1-\epsilon)^M\).
+The denominator counts all ordered pairs at that intersection on
+the layer.
+
+\begin{lemma}\label{partition}
+For some \(a>0\) and all sufficiently large \(k\), suppose
+\(k\le m\le 2k\) and \(\rho\ge e^{-ak}\).
+Let positive even integers \(l_1,l_2,l_3\) sum to \(m\), each at least
+\(k/4\). There is a partition \(N=Q_1\dot\cup Q_2\dot\cup Q_3\)
+with \(\abs{Q_i}=l_i\) and four members \(A,B,C,D\) containing \(J\),
+avoiding \(Z\) and with the following exact memberships on \(N\).
+\[
+\begin{array}{c|c|c}
+\text{part} & \text{two possible memberships}
+                       &\text{number of points of each}\\\hline
+Q_1 & AB,\ CD & l_1/2\\
+Q_2 & AC,\ BD & l_2/2\\
+Q_3 & AD,\ BC & l_3/2
+\end{array}
+\]
+\end{lemma}
+\begin{proof}
+Put \(L=l_2+l_3\). Take the constant \(\delta_2\) for the
+supersaturation theorem with \(\epsilon_2=1/32\).
+Then take \(0<\epsilon_1\le 1/32\) so small that
+\((1-\epsilon_1)^4\ge1-\delta_2\).
+Use the corresponding \(\delta_1\) and choose \(a>0\) with
+\(e^{-a}\ge 1-\delta_1\). Since \(m\ge k\),
+\(\rho\ge(1-\delta_1)^m\).
+
+Apply the theorem first to \(\mathcal R\) with intersection \(l_1/2\).
+Its distances from the endpoints are \(l_1/2,L/2\), both at least
+\(m/16\). Parameterize the ordered pairs in the full layer at this
+intersection by their symmetric difference \(P\) of size \(L\),
+their common part \(u\) of size \(l_1/2\) in \(N\setminus P\),
+and a set \(x\) of size \(L/2\) in \(P\). The two entries are
+\(u\cup x\) and \(u\cup(P\setminus x)\).
+Every fixed \(P,u\) has the same number of possible \(x\).
+By averaging there are \(P,u\) for which the proportion of \(x\)
+giving two entries in \(\mathcal R\) is at least
+\[
+             (1-\epsilon_1)^m\ge (1-\delta_2)^L,
+\]
+since \(m\le4L\). The second use of the theorem gives two such
+sets \(x,y\subset P\) meeting in \(l_2/2\) points. Indeed the
+distances from the endpoints are \(l_2/2,l_3/2\ge L/16\).
+
+Put \(Q_1=N\setminus P\), let \(Q_2\) be the points of \(P\)
+on which \(x\) and \(y\) agree, and put \(Q_3=x\triangle y\).
+Use the four sets obtained by adjoining \(J\) to
+\[
+ u\cup x,\quad u\cup(P\setminus x),\quad
+ (Q_1\setminus u)\cup y,\quad
+ (Q_1\setminus u)\cup(P\setminus y).
+\]
+The last two use closure of \(\mathcal R\) under complementation
+in \(N\). All four sets are members of \(\HH\). Equal sizes of
+\(x,y\) and their complements in \(P\) give the asserted counts.
+\end{proof}
+
+\newpage
+\section{The three remaining members}
+
+\begin{proof}[Proof of Theorem~\ref{local}]
+Since \(j\le q\), we have
+\(\Delta=g+q-j\ge g\ge2\).
+In fact \(\Delta\ge3e\). If \(\Delta=2\), then \(j=q\)
+and \(g=2\), giving even \(k\) and even \(b-j=2b-k\).
+Thus \(d\ge e\). Set
+\[
+ l_1=l_2=s-e,\qquad l_3=m-2(s-e)=2(k-b)+2e=s-d .
+\]
+All three are even and at least \(k/4\), by the upper bound on
+\(b\) and \(s\ge 2b-k\). Also \(m\ge k\).
+Take the four members of Lemma~\ref{partition}.
+Then the following three sets are precisely the specified \(D_i\):
+\[
+ (A\cap B)\cup(C\cap D),\quad
+ (A\cap C)\cup(B\cap D),\quad
+ (A\cap D)\cup(B\cap C).
+\]
+
+Suppose \(F_i\) miss \(D_i\) and have no common point in \(Z\).
+They cannot have a common point anywhere else, since the \(D_i\)
+cover \(J\cup N\).
+No point belongs to all three sets on any of the seven lines
+\[
+ ABF_1,\ CDF_1,\ ACF_2,\ BDF_2,\ ADF_3,\ BCF_3,\ F_1F_2F_3.
+\]
+Every pair of labels lies on one line. If two points met the seven
+sets, assigning each label to a point meeting it would give a
+two-colouring with no monochromatic line. Each line would contribute
+one same-colour pair, for seven in all. But two colour classes on
+seven labels give at least nine such pairs. This contradicts \(P_7\)
+and proves~\eqref{forced}. The argument uses the Fano criterion,
+as in~\cite{sr,block}.
+
+If \(\abs Z\le2e+d=\Delta\), assign its points to \(D_1,D_2,D_3\)
+within the unused allowances \(e,e,d\). Each enlarged set still
+misses a member, contradicting~\eqref{forced}. Likewise, if a member
+of \(\HH[-Z]\) missed \(D_3\), the two other choices, available
+by \(\tau>b\), would contradict~\eqref{forced}.
+Hence \(D_3\) covers \(\HH[-Z]\). More generally, put
+\((c_1,c_2,c_3)=(e,e,d)\). For any nonempty
+\(I\subseteq\{1,2,3\}\) and choices \(F_i\) for \(i\in I\),
+\[
+          \left|Z\cap\bigcap_{i\in I} F_i\right|>
+                         \sum_{i\notin I}c_i .
+\]
+Otherwise distribute that intersection among the remaining requests
+within their allowances and apply~\eqref{forced}.
+Taking \(I=\{1,2\}\) proves the stated inequality.
+\end{proof}
+
+\newpage
+\section{From one section to almost every request}
+
+\step{A preliminary estimate.}
+For completeness, we show that \(b\le17k/20\) in
+Theorem~\ref{sample} when \(r\le k/100\) and \(k\) is large.
+Assume otherwise and fix a member \(X\). Choose \(k+r\) points with
+exactly \(i=\floor{(k-r)/2}\) in \(X\). This is possible since
+\(b\ge k-i\). They contain some member \(Y\), as the complementary
+\(b\)-set misses one. Thus \(i-r\le\abs{X\cap Y}\le i\).
+The symmetric difference has at least \(k+r\) points, so it contains
+a member \(W\). The three members have empty common intersection
+and their union has size at most \(2k-i+r\).
+
+Assign each point of the union to one of the three members omitting
+it, splitting each resulting group into two halves differing in size
+by at most one. Every pair meeting the three members lies inside
+the union and uses two different groups. The four choices of halves
+with bit patterns \(000,011,101,110\) cover every such pair.
+Each choice has size at most
+\((2k-i+r+3)/2\le b\). Each misses some member. These four members
+with the first three contradict \(P_7\).
+This is the light triple argument of~\cite{sr}.
+
+\begin{proof}[Proof of Theorem~\ref{sample}]
+For a pair \(A,B\) with \(B\cap S=\varnothing\),
+\[
+ j=\abs{A\cap B}\le k-b=q,\qquad
+ h=n-2k+j=r-q+j,\qquad \Delta=g+r-h .
+\]
+Apply Theorem~\ref{local} to \(J=A\cap B,\ N=A\triangle B\)
+whenever \(\rho\ge e^{-ak}\).
+Then \(h>\Delta\), giving~\eqref{exclude}. The two remaining
+conclusions follow since \(d\ge\Delta-2\). The relevant members
+\(F_1,F_2\) exist since \(\abs{D_i}\le b\). They are distinct in
+this application, as
+\(\abs{D_1\cup D_2}=2b-j-2e>b+r=n-k\).
+
+\step{Exceptional requests.}
+Consider all triples \((A,S,B)\) from the full layer, with
+\(S\in\binom Ab\) and \(B\cap S=\varnothing\).
+There are precisely
+\[
+            \binom nk\binom kb\binom{k+r}{k}
+\]
+such triples. For fixed \(J,N\) the number of choices of \(S\)
+per ordered pair is always \(\binom{k-j}{b}\).
+Hence in all sections with \(\rho<e^{-ak}\) together, the number
+of triples with both members in \(\HH\) is at most \(e^{-ak}\)
+times this full count. This also bounds the number of choices
+\((A,S)\) admitting even one such exceptional reply.
+
+Every \((k+r)\)-set contains a member, so double counting gives
+\[
+ \abs\HH\ge\frac{\binom nk}{\binom{k+r}{k}} .
+\]
+Dividing by \(\abs\HH\binom kb\), the probability of an exceptional
+choice is at most
+\[
+                   e^{-ak}\binom{k+r}{r}^{\!2}.
+\]
+Choose \(0<\eta\le1/100\) so small that
+\(2\eta\log(\mathrm e(1+\eta)/\eta)<a/2\), using natural logarithms.
+The bound \(\binom{k+r}r\le(\mathrm e(k+r)/r)^r\) for \(r>0\)
+and monotonicity of \(x\log(\mathrm e(1+x)/x)\) give the result
+with \(c=a/2\), also for \(r=0\).
+\end{proof}
+\newpage
+
+\section{What the conclusion costs}
+
+A way to state~\eqref{exclude} is in terms of deleted points. To
+choose \(B\) disjoint from \(S\), delete \(r\) points of \(V\setminus S\).
+For a nonexceptional choice \((A,S)\), strictly fewer than
+\((r-g)/2\) of those deletions may be in \(A\setminus S\).
+This holds for every possible answer, even when it depends on
+both \(A\) and \(S\). In particular \(r>g\) is necessary. This gives Corollary~\ref{round}.
+The point here is the location of the deletions and the extra
+restrictions~\eqref{price}--\eqref{outside}.
+
+There is also a test requiring no smallness assumption on \(r\).
+Under the hypotheses of Theorem~\ref{local} on \(k,b,\tau\), fix
+any feasible \(j\le q\) with
+\[
+                     n+2j\le3b .
+\]
+Among all ordered pairs of \(k\)-sets on \(V\) meeting in \(j\)
+points, the proportion lying in \(\HH\times\HH\) is less than
+\(e^{-ak}\). Indeed \(h=n-2k+j\le\Delta\), so this holds in
+each section separately.
+
+\step{Remaining obstacle.}
+The proof does not rule out sections with \(h>\Delta\).
+Every admissible \(F_3\) must meet each admissible
+\(F_1\cap F_2\cap Z\). The point of intersection may depend on
+the triple. For instance take \(\abs Z=\Delta+1\) and let the
+abstract options for trace \(i\) be all subsets of size \(\abs Z-c_i\).
+Each family can avoid any \(c_i\) points and every triple intersects,
+since at most \(\Delta\) points are omitted in total.
+When \(e=1\), no fixed point belongs to every first trace.
+This is only a model for the trace restrictions. It does not construct
+a family \(\HH\) satisfying the hypotheses.
+The constant \(\eta\) depends on two applications of a qualitative
+supersaturation theorem. No numerical interval for it is claimed.
+
+\begin{thebibliography}{9}\small
+\bibitem{ep} T. Bloom, \href{https://www.erdosproblems.com/644}{Erd\H os problem 644}.
+\bibitem{kl} P. Keevash and E. Long,
+\href{https://doi.org/10.1112/plms.12338}{Forbidden vector-valued intersections},
+Proc. London Math. Soc. 121 (2020), 702--742,
+\href{https://people.maths.ox.ac.uk/keevash/papers/fvvi-journal.pdf}{Theorem 1.1}.
+\bibitem{sr} erdos644 project,
+\href{https://github.com/cartiyoungercousin/erdos644/blob/17918477a813cf1ef76d862fb677d8a5fee18fc8/notes/NESTED_DUMP.md}{Two upper bounds from a nested dump}, Section 1.
+\bibitem{sixth} L. L\'opez Sanz (project direction) and OpenAI Codex,
+\href{https://github.com/llopez-s/erdos-644-adaptive/blob/2649eb660a882a528660681a225b5865b407803a/sixth/paper.pdf}{Small transversals, sixth note}.
+\bibitem{block} Same project,
+\href{https://github.com/llopez-s/erdos-644-adaptive/blob/d5f0a9e3d2a74949c7ebac54439621e9f35bae1d/density/paper.pdf}{Dense blocks in the seven-edge transversal problem}.
+\bibitem{proj} Same project,
+\href{https://github.com/llopez-s/erdos-644-adaptive/blob/2649eb660a882a528660681a225b5865b407803a/projection/paper.pdf}{Projected traces in the seven-edge problem}.
+\end{thebibliography}
+\end{document}
