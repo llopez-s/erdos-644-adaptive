@@ -12,6 +12,16 @@ $$
 
 Only the upper bound is claimed as a contribution. The lower bound comes from the complete family. Both questions remain open in this work.
 
+## Six exact lines, 29 December 2026
+
+[Proof](six-lines/paper.pdf) · [Reproduction](six-lines/README.md)
+
+The [request barrier](https://github.com/cartiyoungercousin/erdos644/blob/17918477a813cf1ef76d862fb677d8a5fee18fc8/notes/BARRIER.md) explains why a short strategy based solely on asking for a member missing a small set cannot prove the conjecture. Checking the underlying classification led to a direct question about the triples among the omission sets. Replacing the whole maximal family by these triples initially loses control of the larger sets. The proof restores this through the incidence budget, including the contribution of triples entirely on the four high labels.
+
+A first version counted only the three colours, giving $n<13k/7$. Keeping all triples and assigning weights $2,0,1,1$ in the one-matching case gives $n<15k/8$. The two adversarial reviewers found direct weight proofs and the boundary example at $n=15$, $k=8$. Both checked the revised paper. The separate integer test covers all 1,278,686 intersecting systems of triples on seven labels and all 5,832 compatible colour assignments.
+
+At $11k/6$ equality in the weight bound determines the remaining types. The first example above that threshold has six exact lines and one exceptional high triple. Asking only whether six lines occur therefore loses information. A next step is to force enough control of the exceptional points simultaneously across choices of seven members. The global asymptotic and the general limit remain open here.
+
 ## Reallocating three queries, 29 December 2026
 
 [Paper](reallocation/paper.pdf) · [Verification guide](reallocation/README.md)

@@ -1,0 +1,290 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=25mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,xcolor,fancyhdr,microtype}
+\usepackage[unicode,colorlinks,hypertexnames=false]{hyperref}
+\definecolor{ink}{HTML}{143B55}
+\definecolor{sea}{HTML}{0B665D}
+\hypersetup{linkcolor=ink,urlcolor=sea,citecolor=sea,
+ pdftitle={Six lines in a seven-set obstruction},
+ pdfauthor={OpenAI Codex (GPT-6), project directed by Lidia López Sanz}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\textsc{Six lines}}
+\fancyhead[R]{\small\color{ink}Erd\H os problem 644}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\newcommand{\pos}[1]{(#1)_+}
+\newcommand{\step}[1]{\par\smallskip\noindent\textbf{#1}\enspace}
+\newcommand{\HH}{\mathcal H}
+\DeclareMathOperator{\supp}{supp}
+\setlength{\emergencystretch}{1.2em}
+\allowdisplaybreaks[2]
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\small\color{sea}\sffamily ERD\H OS PROBLEM 644\quad / \quad TRANSVERSALS\quad / \quad 29 DECEMBER 2026\par}
+\vspace{1em}
+{\LARGE\color{ink}\bfseries Six lines in a\\[3pt] seven-set obstruction\par}
+\vspace{0.9em}
+{\normalsize Project directed by Lidia L\'opez Sanz\par}
+{\small Mathematical work and software by OpenAI Codex (GPT-6)\par}
+\end{center}
+
+\begin{abstract}
+Let seven sets of size at least \(k\) have no two-point transversal.
+We give an elementary proof that if their union has size at most
+\(11k/6\) they are of Fano type. This includes equality in the
+computer-assisted result of Srivastava for the strict inequality.
+More generally, below \(15k/8\) six lines of one Fano plane must
+actually occur as omission sets. A construction attains the first
+possible integer excess \(6n-11k=1\) for infinitely many ranks.
+\end{abstract}
+
+\section{Statements}
+
+Let \(B_1,\ldots,B_7\) be finite sets, possibly repeated, each of
+size at least \(k\ge1\). Put \(V=\bigcup_i B_i\), \(n=\abs V\), and
+\[
+             I_x=\{i:x\notin B_i\}\qquad (x\in V).
+\]
+Call the list bad if no set of at most two points meets all seven
+members. Equivalently, \(I_x\cap I_y\ne\varnothing\) for all \(x,y\),
+including \(x=y\). A Fano plane here is a system of seven triples
+on the seven indices covering each pair exactly once. The list
+is of Fano type if each \(I_x\) contains a line of one such plane.
+
+\begin{theorem}\label{main}
+For every bad list the following hold.
+\begin{enumerate}
+\item If \(n<15k/8\), some Fano plane has at least six of its lines
+occurring as exact values of \(I_x\).
+\item If \(n\le11k/6\), the list is of Fano type.
+\end{enumerate}
+At \(n=15k/8\) the first assertion may fail. For every integer
+\(m\ge1\) there is a bad list of seven
+\((6m+1)\)-sets on \(11m+2\) points which is not of Fano type.
+\end{theorem}
+
+The strict case \(n<11k/6\) of the second assertion is
+Theorem 3.1 of Srivastava~\cite{sr}, proved there using a classification
+of maximal intersecting families. We use a short argument about
+pairs in triples, followed by counting on four indices. The result
+concerns obstructions to the local hypothesis of Erd\H os problem
+644~\cite{ep}. It does not settle either general question in that problem.
+No part of the proof requires a computer.
+
+\newpage
+\section{An intersecting triple system}
+
+Let \(\mathcal L\) be a pairwise intersecting system of distinct
+triples on seven labels. A set of labels is independent here if no
+two of them occur together in a triple of \(\mathcal L\).
+Degrees count distinct triples.
+
+\begin{lemma}\label{system}
+If every degree is at least two, no label belongs to every triple,
+and there is no independent set of three labels, then
+\(\mathcal L\) is a Fano plane.
+\end{lemma}
+
+\begin{proof}
+\step{A pair meeting every triple.}
+Suppose \(1,2\) meet all triples. On the other five labels let
+\(R,S\) be the pairs occurring in triples with \(1\) alone or
+\(2\) alone, respectively. Both systems are nonempty. Every pair
+of \(R\) meets every pair of \(S\). If their union is intersecting
+it lies in a star or triangle, leaving an independent three-set
+in the graph of pairs. These labels are also independent in
+\(\mathcal L\).
+
+Otherwise assume \(R\) contains two disjoint pairs. Every pair
+in \(S\) joins their two supports. If \(S\) also contains disjoint
+pairs, both systems are on the same four labels and the fifth
+has degree at most one in \(\mathcal L\). If \(S\) consists of
+one pair, its complement among the five is independent. In the
+remaining case \(S\) consists of two incident pairs in a four-cycle.
+Every pair in \(R\) contains their centre or joins their other ends.
+Deleting the centre and one end leaves three independent labels.
+
+\step{Two triples sharing a pair.}
+We may now assume no pair meets every triple. Suppose \(12a,12b\)
+are triples, with the three other labels denoted by \(W\). We write
+a string of labels for their set. The triples missing \(1,2\) are
+precisely \(abz\) for \(z\) in some nonempty \(C\subseteq W\).
+
+First let \(C=\{c\}\), and write \(W=\{c,d,e\}\).
+Every triple containing \(d\) or \(e\) must use exactly one of
+\(1,2\) and one of \(a,b,c\), since it must meet \(abc\).
+View the triples through \(d\) and \(e\) as two lists of pairs
+\((i,z)\) in \(\{1,2\}\times\{a,b,c\}\).
+Pairs from opposite lists with different first entries must
+have equal second entries. If one list uses only one first entry,
+it has at least two second entries, so the other list uses only
+that same first entry. The unused first entry with \(d,e\) then
+forms an independent three-set. If both lists use both first
+entries, the cross comparisons allow at most two different second
+entries in total. The unused second entry with \(d,e\) works.
+
+\step{At least two choices in \(C\).}
+Some triple uses two labels of \(W\), since \(W\) is not independent.
+It must have the form \(1cd\) after relabelling. To meet every
+\(abz\) we must have \(C=\{c,d\}\). Put \(W=\{c,d,e\}\).
+No \(12z\) with \(z\in W\) can meet both \(abc,abd\).
+A triple through \(e\) must meet \(12a,12b,abc,abd,1cd\).
+The only possibilities are \(1ea,1eb\), so both occur.
+A triple through \(2\) missing \(1\) would have to contain
+\(c\) or \(d\) to meet \(1cd\) and also \(e\) to meet \(1ea,1eb\).
+It would miss one of \(abc,abd\). Thus \(2,e,c\) are independent.
+
+\step{Linear case.}
+All pairs now occur at most once, so degrees are two or three.
+If \(q\) labels have degree two and \(l\) is the number of triples,
+then \(3l=21-q\) and \(\binom l2=21-2q\), by counting intersections
+of triples. Hence \(l=6\) or \(7\). At six triples the three
+degree-two labels are independent, since the four degree-three
+labels already pair with everyone. At seven we have the plane.
+\end{proof}
+
+\newpage
+\section{Proof of Theorem~\ref{main}}
+
+Assume \(n<15k/8\) and put \(D=n-k\). Each label occurs in at
+most \(D\) omission sets counted with multiplicity. For weights
+of sum \(A>0\) on the seven labels, all nonnegative, the total
+weight of the omission sets is at most \(AD\).
+No omission set has size at most two, because every omission
+set must meet it and \(2D<n\). Let \(\mathcal L\) consist of
+the distinct omission sets of size three.
+
+\step{Weights.}
+If a label has degree zero in \(\mathcal L\), give it weight
+zero and the rest one. Each omission set has weight at least
+three out of six, impossible since \(D/n<1/2\).
+If all triples contain one label, give it weight two and the
+others one. Each omission set has at least four out of eight.
+If a label occurs only in a single triple, give it weight one,
+its two partners three each and the others two each.
+Every other triple meets one of the partners. All omission sets
+therefore have at least seven out of fifteen, again impossible
+since \(D/n<7/15\).
+
+By Lemma~\ref{system}, either we have all seven lines or there
+is an independent three-set \(L\). In the former case every
+omission set meets every line and hence contains one. Indeed
+any three noncollinear points have a disjoint line, by counting
+the lines meeting them. A four-set containing no line has
+a line as its complement, since a noncollinear triple misses
+a line. Every set of size at least five contains a line, since
+two points cannot meet all seven lines.
+
+\step{Three low labels.}
+Let \(H\) be the four labels outside \(L\). For \(i\in L\)
+consider the triples \(iuv\) with \(u,v\in H\), regarding the
+pair \(uv\) as coloured \(i\). A pair may have multiple colours.
+Let \(t_i\) count these triples with multiplicity. There are at most
+\(7D-3n\) omission sets of size at least four. More precisely,
+if \(d_i\) is the number of omission sets containing \(i\), then
+that number of large sets is at most \(6D+d_i-3n\).
+Independence gives
+\[
+                 t_i\ge 3n-6D=:h,\qquad T\ge4n-7D
+\]
+where \(T\) counts \emph{all} triples with multiplicity, including those
+entirely in \(H\). As \(15D<7n\), we have
+\[
+           3h>D,\qquad 2T>3D,\qquad T+h>2D .
+\]
+Indeed the respective differences are bounded below by \(9n-19D\),
+\(8n-17D\) and \(7n-15D\).
+
+\step{Three perfect matchings.}
+Split the six pairs of \(H\) into the three pairs of opposite
+edges. Call a matching full if both its edges occur with colours.
+In a full matching both edges have just one and the same colour,
+since opposite edges of different colours would give disjoint triples.
+\begin{itemize}
+\item If none is full, the used edges are intersecting, hence
+contained in a star or triangle. A centre would occur at least
+\(3h>D\) times. A triangle would receive at least \(2T>3D\)
+incidences, since every triple entirely in \(H\) meets it twice
+or more.
+\item With one full matching \(ab,cd\), the two other colours
+use at most two edges, one in each remaining matching. Those
+edges meet if both are present. Relabel so that they lie in
+\(\{ac,ad\}\). Assign weights \(2,0,1,1\) to \(a,b,c,d\)
+and zero to \(L\). Every triple has weight at least two,
+including triples entirely in \(H\). Each of the two other
+colours contributes an extra unit per occurrence, giving total
+weight at least \(2T+2h>4D\), impossible.
+\item With two full matchings some colour is confined to the one
+remaining used edge. Its endpoints together receive at least
+\(T+h>2D\) incidences. Every used edge meets that edge, as does
+every triple entirely in \(H\).
+\end{itemize}
+Thus all matchings are full, and they use the three different
+colours. These six triples together with \(L\) cover every pair
+once. This proves the first assertion.
+
+\step{Equality.}
+Give the labels of \(L\) weight one and those of \(H\) weight two.
+Every omission set has weight at least five out of eleven.
+Thus \(5n\le11D\), or \(6n\ge11k\). If \(n\le11k/6\), every
+omission set in this case has weight exactly five. The only options
+are a coloured triple or \(L\) together with one other label.
+All contain a line of the plane just constructed.
+
+\newpage
+\section{Examples at the two boundaries}
+
+\step{At most four lines at \(15k/8\).}
+Use labels \(1,2,3,a,b,c,d\). For any integer \(m\ge1\)
+take the following omission sets, with all counts multiplied by \(m\).
+\[
+\begin{array}{c|rrrrrrrr}
+ I_x & 1ab & 1cd & 2ac & 2ad & 3ac & 3ad & bcd & 123b\\ \hline
+ \text{copies before scaling} & 1&2&1&2&2&1&2&4
+\end{array}
+\]
+Use one point for each copy and recover \(B_i\) by including exactly
+the points whose omission sets avoid \(i\). These omission sets
+intersect pairwise. There are \(15m\) points and each label occurs
+\(7m\) times, so all seven sets have size \(8m\).
+A plane can take at most one triple from each of
+\[
+           \{1cd,bcd\},\quad\{2ac,3ac\},\quad\{2ad,3ad\}
+\]
+because no pair can be repeated. Only \(1ab\) remains, so even
+five exact lines are impossible.
+
+\step{The first excess above \(11k/6\).}
+
+Use low labels \(1,2,3\) and high labels \(a,b,c,d\).
+Introduce one new point per copy of each listed omission set.
+\[
+\begin{array}{c|rrrrrr}
+ I_x & 1ab & 1cd & 2ac & 2bd & 3ad & 3bc\\ \hline
+ \text{copies} & m+1 & 2m-1 & 2m & m & 2m & m
+\end{array}
+\]
+Also use \(2m-1\) copies of \(123b\), one each of \(123c,123d\),
+and one of \(bcd\).
+All omission sets intersect pairwise. The total is \(11m+2\)
+and every label occurs \(5m+1\) times, so all seven sets have
+size \(6m+1\). A plane witnessing Fano type would have to
+include all six displayed triples. The only possible seventh
+line would be \(123\), which leaves \(bcd\) without a line.
+Thus the second assertion cannot include \(6n-11k=1\).
+
+\begin{thebibliography}{9}
+\bibitem{sr} A. Srivastava,
+\emph{Transversals of uniform families with property \((7,2)\)},
+\href{https://github.com/cartiyoungercousin/erdos644/blob/17918477a813cf1ef76d862fb677d8a5fee18fc8/reports/PAPER.tex}{Theorem 3.1}.
+\bibitem{ep} T. Bloom, \href{https://www.erdosproblems.com/644}{Erd\H os problem 644}.
+\end{thebibliography}
+\end{document}
