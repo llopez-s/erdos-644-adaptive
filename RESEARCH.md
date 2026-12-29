@@ -12,6 +12,18 @@ $$
 
 Only the upper bound is claimed as a contribution. The lower bound comes from the complete family. Both questions remain open in this work.
 
+## Simultaneous traces and the excess over seven quarters, 29 December 2026
+
+[Proof](outer/paper.pdf) · [Guide and code](outer/README.md)
+
+**Idea.** For a set $M$ with $o(k)$ points, keep the traces of many triples on $M$. A single request tests all these traces at once. As long as $r/g$ is bounded, the number of times we need to enlarge $M$ and restart is bounded for any fixed accuracy. In the successful run each new round must supply sets avoiding every pair of earlier choices.
+
+**What changed.** Comparing each round against a single fixed one loses information about the order of the other rounds. Averages over successive halves of intervals preserve the order. The sum of the increases in squared norm gives two halves with nearby averages, yielding the factor $1+\sqrt{2}$. Repetition gives a stronger factor of three for bounded sizes. The paper derives different coefficients for these two regimes.
+
+**Checks.** Adversarial AI reviews examined the passage to subsequences, the earlier pair restriction, the unequal margins in the partition argument, the strict parity case and the consecutive interval argument. The source spells out both margins and the dependence of the restart threshold on $k$. The finite checks include unequal margins, the exceptional request repair and a seeded instance of Section 9.
+
+**Boundary and next step.** Section 9 proves that extra rounds alone cannot improve the limiting factor for the trimmed sets. Preserving the discarded parts of the traces may help. To address unrestricted support, a different argument is needed where a uniform request can have exponentially many possible replies. Neither the general $3/4$ estimate nor the existence of the general limits has been established here.
+
 ## Changing the cell counts of covering triples, 29 December 2026
 
 [Proof](triples/paper.pdf) · [Guide and code](triples/README.md)

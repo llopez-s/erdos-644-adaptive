@@ -1,0 +1,606 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=22mm,bottom=22mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,xcolor,fancyhdr,microtype}
+\usepackage[unicode,colorlinks,hypertexnames=false]{hyperref}
+\definecolor{ink}{HTML}{143B55}
+\definecolor{sea}{HTML}{0B665D}
+\hypersetup{linkcolor=ink,urlcolor=sea,citecolor=sea,
+ pdftitle={Simultaneous traces and the excess over seven quarters},
+ pdfauthor={OpenAI Codex (GPT-6), project directed by Lidia López Sanz}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\textsc{Simultaneous traces}}
+\fancyhead[R]{\small\color{ink}Erd\H os problem 644}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\newcommand{\pos}[1]{(#1)_+}
+\newcommand{\step}[1]{\par\smallskip\noindent\textbf{#1}\enspace}
+\newcommand{\HH}{\mathcal H}
+\DeclareMathOperator{\supp}{supp}
+\setlength{\emergencystretch}{1.2em}
+\allowdisplaybreaks[2]
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\small\color{sea}\sffamily ERD\H OS PROBLEM 644\quad / \quad TRANSVERSALS\quad / \quad 29 DECEMBER 2026\par}
+\vspace{1em}
+{\LARGE\color{ink}\bfseries Simultaneous traces and the\\[3pt]
+excess over seven quarters\par}
+\vspace{0.9em}
+{\normalsize Project directed by Lidia L\'opez Sanz\par}
+{\small Mathematical work and software by OpenAI Codex (GPT-6)\par}
+\end{center}
+
+
+\begin{abstract}
+Suppose every seven members of a family of \(k\)-sets on \(n\)
+points admit a transversal of at most two points. We give an
+upper bound on the transversal number near \(n=7k/4\) with
+coefficient \(1/(9+4\sqrt2)+\varepsilon\) on the excess \(n-7k/4\),
+improving \(1/13+\varepsilon\). For bounded excess we obtain
+\(1/15\). We keep traces on a small set while changing a
+covering triple outside it. A common request then bounds all
+the traces we have constructed. A comparison of averages on consecutive intervals gives
+the new bound. We also show that the limiting constant of the
+abstract set argument is best possible for a fixed number of
+rounds as the set sizes grow.
+\end{abstract}
+
+\section{Results}
+Write \(P_7\) for the condition in the abstract, with repetitions
+allowed. Let \(\HH\subseteq\binom Vk\), \(\abs V=n\), and let
+\(\tau\) be the least number of points meeting every member.
+\begin{theorem}\label{main}
+For every \(\varepsilon>0\) there exist \(\eta>0\) and \(k_0\)
+such that, under \(P_7\), if \(k\ge k_0,\ n\le (7/4+\eta)k\), then
+\[
+ \tau\le \max\left\{
+   \floor{\frac{3k+5}{4}},\
+   1+\floor{\frac{3k}4+
+           \left(\frac{1}{9+4\sqrt2}+\varepsilon\right)(n-7k/4)}
+ \right\}.
+\]
+For each fixed \(K>0\), if \(n\le7k/4+K\) and \(k\) is
+sufficiently large in terms of \(K\), the same bound holds
+with \(1/15\) in place of \(1/(9+4\sqrt2)+\varepsilon\).
+\end{theorem}
+Testing seven distinct members suffices as well because a family
+with at most six members has \(\tau\le6\).
+The leading \(3/4\) is sharp. For the complete family on
+\(\ceil{7k/4}-1\) points, some point lies in at least five of
+any seven members by incidence counting and the remaining two
+members intersect.
+
+The neighbourhood in Theorem~\ref{main} is unspecified.
+For \(k=4a+3,\ n=7a+16\) and large \(a\), the bounded excess
+estimate gives \(\tau\le3a+3\), improving the \(3a+4\)
+from~\cite{tr}. The unrestricted asymptotic question in
+Erd\H os problem 644~\cite{ep} and the general question of
+limits remain open here.
+
+\newpage
+\section{Densities and the input about pairs}
+
+We work along sequences with \(k\to\infty\),
+\(n/k\to7/4\), \(P_7\), and
+\[
+ b=\tau-1,\qquad q=k-b,\qquad
+ g=4b-3k\ge2,\qquad r=n-k-b.
+\]
+Every set of size at most \(b\) has a \emph{reply}, a member
+disjoint from it. Thus \(r\ge0\), and \(r,g=o(k)\).
+Unless specified otherwise we may pass to subsequences.
+A density \(e^{-o(k)}\) means its negative logarithm is \(o(k)\).
+
+For a small set \(M\subseteq V\), meaning \(\abs M=o(k)\),
+call \(A\subseteq M\) an \emph{available trace} if the members
+with trace \(A\) on \(M\) form a fraction \(e^{-o(k)}\) of
+\emph{all} \(k\)-sets. This is equivalent to using the \(k\)-sets
+with that trace as denominator. Prescribing a trace on a small
+set costs a factor \(e^{o(k)}\) because the layer has both densities
+bounded away from zero. There are \(e^{o(k)}\) possible small
+sets of any specified size \(o(k)\) by the binomial bound.
+Changing a subset on \(o(k)\) points also gives \(e^{o(k)}\)
+possibilities.
+
+\step{Laws.}
+We repeatedly bound a law pointwise by \(e^{o(k)}\) times a
+reference probability law. Such bounds pass to images with the
+corresponding reference law. They persist under conditioning on
+an event of probability \(e^{-o(k)}\), allowing a new \(o(k)\).
+If a random object has \(e^{o(k)}\) possible values we may thus
+fix a most probable one. We use only fixed finite numbers of steps.
+
+For a uniform \(b\)-set, any prescribed reply has law bounded
+by \(e^{o(k)}\) times uniform on \(k\)-sets. Indeed, compare
+with a uniform disjoint \(k\)-set, at cost at most
+\(\binom{k+r}{k}=e^{o(k)}\). In particular \(\HH\) has density
+\(e^{-o(k)}\). For any small \(M\) there is an available trace
+missing at most \(r\) points of \(M\), by restricting the
+\(b\)-set to avoid \(M\) before taking the reply.
+
+\step{The earlier pair restriction.}
+Put
+\[
+                         L=(r-2g)/2 .
+\]
+If a fraction \(e^{-o(k)}\) of all ordered pairs of \(k\)-sets
+with intersection \(q-t\), \(0\le t\le r\), are in \(\HH^2\),
+then eventually \(t\le L\), by~\cite[Lemma 6]{tr}.
+We will also use that \(t<L\) when \(r-g\) is even.
+Indeed in that proof a set of size \(h=r-t\) and a trace
+of size \(u\ge g+t\) give \(h-u\ge g\).
+Equality \(t=L\) would force \(h-u=g\), excluded by
+\cite[Theorem 2 and Lemma 5]{tr} in this parity.
+The same input and existence of such pairs give \(r\ge2g\).
+
+\newpage
+\section{One request testing many traces}
+\begin{lemma}\label{test}
+Given a fixed finite nonempty list of available traces on
+a small \(M\), there is an available trace \(F\) on \(M\) with
+\[
+  \abs{M\setminus F}\le r,\qquad
+  \abs{A\setminus F}\le L\quad\text{for every listed }A .
+\]
+\end{lemma}
+\begin{proof}
+A uniform \(k\)-set has distance \(o(k)\) in symmetric
+difference, with probability tending to one, from any family
+of density \(e^{-o(k)}\). Indeed the distance is 2-Lipschitz
+under transpositions in permutation sampling. The permutation
+martingale has increments bounded by 2, giving two one-sided
+tails bounded by \(e^{-u^2/(8n)}\) at distance \(u\) from
+the mean. The probability of distance zero forces the mean
+to be \(o(k)\), and Markov's inequality suffices.
+We may use a deterministic \(o(k)\) bound simultaneously for
+any fixed finite list.
+
+Take a uniform \(k\)-set \(Y\) and for each listed trace \(A\)
+choose a member \(E_A\) with this trace differing from \(Y\)
+on \(o(k)\) points, conditioning on success. Choose a uniform
+\(b\)-set \(S\) in
+\[
+           (Y\setminus M)\cap\bigcap_A E_A .
+\]
+This removes only \(o(k)\) points from \(Y\), so for each \(A\)
+the law of \((E_A,S)\) is bounded by \(e^{o(k)}\) times uniform
+on nested pairs. Indeed the restriction in choosing \(S\)
+costs \(\binom kb/\binom{k-o(k)}b=e^{o(k)}\), and replacing
+\(Y\) by \(E_A\) has \(e^{o(k)}\) possible predecessors.
+Here and below the \(o(k)\) in binomial arguments stands for
+an integer bound.
+
+Take the same prescribed reply \(B\) to \(S\) for the whole
+list. Fix a most probable joint value of its trace \(F\)
+on \(M\) and of the numbers \(t_A=q-\abs{E_A\cap B}\).
+These numbers lie in \([0,r]\) since
+\[
+ t_A=\abs{E_A\cap(V\setminus(S\cup B))}.
+\]
+Thus \(F\) is available, misses at most \(r\) points of \(M\)
+and satisfies \(\abs{A\setminus F}\le t_A\), since \(S\) avoids \(M\).
+
+For each \(A\), the reference experiment choosing uniform nested
+sets followed by a uniform reply among all disjoint \(k\)-sets
+dominates the actual law up to \(e^{o(k)}\), even after fixing
+the joint value. Under the reference law the pair of \(k\)-sets,
+conditioned on its intersection size, is uniform by symmetry.
+Thus the fraction in \(\HH^2\) at that intersection size is
+\(e^{-o(k)}\), giving \(t_A\le L\) by Section 2.
+\end{proof}
+
+\newpage
+\section{Preparing triples for many pairs}
+\begin{lemma}\label{holes}
+Let \(A,B\) be available traces on \(M\), possibly equal.
+There is a small \(T\subseteq V\setminus M\) such that, among
+all pairs of \(k\)-sets having those traces and missing together
+exactly \(T\) outside \(M\), a fraction \(e^{-o(k)}\) are
+pairs of members.
+\end{lemma}
+\begin{proof}
+Start with a uniform ordered pair of \(k\)-sets covering \(V\).
+Each set separately is uniform. As in Lemma~\ref{test}, condition
+on the event that we can change \(o(k)\) points in each to get
+members with the required traces. The new pair leaves only
+\(o(k)\) points uncovered. Fix a most probable set \(T\) of
+uncovered points outside \(M\).
+
+To see the density claim, the number of ordered pairs covering
+\(V\) is
+\[
+             \frac{n!}{(n-k)!^2(2k-n)!}.
+\]
+The three nonempty cell sizes change by only \(o(k)\) and
+the fourth is \(o(k)\). Hence the number of possible new pairs
+even in the full layer at these new cell sizes is at most
+\(e^{o(k)}\) times the displayed number, by Stirling's formula
+and continuity of entropy at zero. Each new pair has \(e^{o(k)}\)
+possible predecessors. This proves the lemma.
+\end{proof}
+
+Take a fixed finite list of pairs and let \(T_*\) be the union
+of the resulting \(T\)'s. Suppose \(C_*\) is an available
+trace on \(M\cup T_*\), and write \(C=C_*\cap M\).
+For a particular pair put \(Z=T\setminus C_*\).
+Then we obtain a triple with traces \(A,B,C\) on \(M\) and
+exactly \(Z\) uncovered outside \(M\).
+In fact on
+\[
+                         R=V\setminus(M\cup Z)
+\]
+we obtain some table of the seven nonempty memberships with
+a fraction \(e^{-o(k)}\) of its realizations giving three
+members after adjoining \(A,B,C\), respectively.
+Call such a table abundant.
+
+Indeed sample from the full pair space of Lemma~\ref{holes}
+and independently sample a uniform \(k\)-set with trace \(C_*\).
+All three are members with probability \(e^{-o(k)}\).
+Randomly permuting \(R\) gives a mixture of uniform table laws.
+The event that the permutation fixes \(T_*\setminus Z\)
+\emph{setwise within each prescribed class}, namely \(T\setminus Z\)
+and each of the two trace classes on \(T_*\setminus T\),
+has probability \(e^{-o(k)}\) by the multinomial estimate.
+On this event the original law is preserved, proving the claim.
+The third member may be resampled separately for each pair.
+
+\newpage
+\section{Counting a reply on the uncovered points}
+Here are the changes of counts needed on \(R\).
+Write \(k_A,k_B,k_C\) for the three sizes there, each
+\(k+o(k)\), and \(N=\abs R=(7/4+o(1))k\).
+Let \(s_A\) count points only in the first member on \(R\),
+\(d_A^R\) points in the other two only and \(w\) points in
+all three. Use cyclic subscripts. Then
+\[
+ d_A^R=N-k_A-s_B-s_C,\qquad
+ w=k_A+k_B+k_C-2N+s_A+s_B+s_C .
+\]
+As in~\cite[Lemma 3]{tr}, retaining \(s_A\) and changing the
+other two singleton counts preserves abundance whenever all
+six new entries other than \(s_A\) have linear size.
+For clarity, fix the actual set of \(s_A\) points.
+The remaining table is
+\[
+\begin{array}{c|ccc}
+ &B\text{ only among }B,C&C\text{ only among }B,C&BC\\ \hline
+ \text{in first}&d_C^R&d_B^R&w\\
+ \text{outside first}&s_B&s_C&d_A^R
+\end{array}
+\]
+where the labels denote membership on \(R\).
+The row sums are \(k_A-s_A,N-k_A\), the column sums
+\(N-s_A-k_C,N-s_A-k_B,k_B+k_C-N+s_A\). We follow the
+definition by pairs of partitions in~\cite{kl}, as in~\cite{tr}.
+Both margins are unchanged. For a fraction \(e^{-o(k)}\)
+of the fixed cells, the old conditional density is \(e^{-o(k)}\)
+by averaging. For each of these cells the family of row partitions
+giving a valid first member and the family of column partitions
+giving two valid members each have at least this density, since
+each marginal is uniform. The Frankl--R\"odl theorem for two
+partitions~\cite[Theorem 6.5]{kl} gives density \(e^{-o(k)}\)
+at the new matrix, uniformly by using each fixed positive error.
+Averaging proves the assertion. This argument allows unequal
+sizes and different families in the three positions.
+
+Consequently any feasible target with all seven entries
+\((1/4+o(1))k\) is abundant. First keep a smallest singleton,
+say \(s_A\le(3/8+o(1))k\) by counting incidences.
+Set both others to \(\floor{3k/10}\), giving doubles at least
+\((3/40-o(1))k\) and triple at least \((1/10-o(1))k\).
+Then keep \(s_B\), setting \(s_A,s_C\) to their targets.
+Every entry is at least \((1/5-o(1))k\).
+Finally keep \(s_A\) and set the others to their targets.
+
+\begin{lemma}\label{force}
+Set \(G=g\) for \(g=2\) or \(g\) odd and \(G=g-1\)
+otherwise. In the setting of Section 4, for each listed pair
+there is an available trace \(Q\) on \(M\) with
+\[
+                \abs{Q\setminus(A\cup B\cup C)}
+                       \ge G-\abs Z .
+\]
+\end{lemma}
+
+\newpage
+\begin{proof}
+Write \(z=\abs Z+\abs{M\setminus(A\cup B\cup C)}\) and
+\(e\in\{0,1\}\) for the parity of \(r-z\).
+We prescribe the double counts \(d_i\) on the \emph{whole}
+union, including \(M\), with sum \(D\equiv n-z-k\bmod 2\).
+For \(d_i=q+o(k)\) such a target has integral triple count
+\((3k-n+z-D)/2\) and singleton counts
+\((n-z-k-D)/2+d_i\). All seven counts are \((1/4+o(1))k\).
+Subtracting the fixed contributions on \(M\) leaves a feasible
+target on \(R\), hence an abundant one.
+
+Use four further members \(X_A,X_B,X_C,H\).
+The following requests specify the labels required to omit each
+point of the union, with cyclic changes as necessary.
+\[
+\begin{array}{c|ccc}
+ \text{exact membership}&A&BC&ABC\\\hline
+ \text{required omissions}&X_A& X_A,H & X_A,X_B,X_C
+\end{array}
+\]
+On each uncovered point we need only one of the \(X_i\)'s to omit it.
+Then the omitted labels contain a line of the Fano plane with lines
+\(BCX_A,\ AX_AH\), their cyclic images and \(X_AX_BX_C\).
+Two lines always meet. This would contradict \(P_7\).
+The initial loads on \(X_i,H\) are \(k+2d_i-D,D\), respectively.
+
+Put \(v=g-e\). For \(v\ge2\) choose
+\(a_C=\floor{v/2},\ a_B=\floor{v/2},\ a_A=v-2\floor{v/2}\)
+and \(d_i=q+a_i\). Then \(D=b-e\), and the capacities left
+on the three \(X_i\)'s are \(v-2a_i\), nonnegative.
+Those on \(X_A,X_B\) sum to \(2\floor{v/2}\ge G-1\).
+For \(v=1\) we have \(g=2,e=1\). Take all \(d_i=q+1\),
+so \(D=b+1\) and each \(X_i\) has a spare unit.
+At a uniformly chosen \(BC\)-only point of \(R\) replace
+\(X_A,H\) by all three \(X\)'s, still omitting a line.
+This reduces the load on \(H\) to \(b\), leaving one unit
+on \(X_A\). Both choices have the required parity.
+
+Take a reply to the \(X_C\) request first.
+It must contain at least \(G\) uncovered points. Otherwise
+split those contained between the \(X_A,X_B\) requests and
+take the three remaining replies, a contradiction as above.
+
+It remains to ensure availability. Choose the initial triple
+uniformly among the successful realizations of the target.
+Before conditioning on success, the \(X_C\) request on \(R\)
+is uniform at its size by symmetry, including in the repair case.
+Extend the request uniformly to size \(b\). Its law is bounded
+by \(e^{o(k)}\) times uniform because imposing membership conditions
+on \(M\cup Z\) and adding \(o(k)\) points cost only such factors.
+Conditioning on success costs another such factor. The reply law
+thus satisfies the same bound on the \(k\)-layer.
+Taking a most probable trace on \(M\) gives the result.
+\end{proof}
+
+\newpage
+\section{Building a finite sequence of traces}
+
+\begin{lemma}\label{game}
+Suppose \(r/g\) is bounded. Fix an integer \(m\ge3\) and a
+real \(\lambda>0\). Put \(a=\floor{\lambda g}\).
+After passage to a subsequence, for large indices there is a
+finite ground set \(B_0\) with subsets \(W_1,\ldots,W_m\),
+each of size at most \(L+a\). At round \(i\) start with a
+list of sets consisting of the empty set and all sets
+added at earlier rounds. For every two sets \(U,V'\) of the list,
+allowing equality, one can add a set contained in
+\(W_i\setminus(U\cup V')\) of size at least \(G-a-L\).
+Also add \(B_0\setminus W_i\) at the end of the round.
+\end{lemma}
+\begin{proof}
+Maintain a small \(M\) and a nonnegative integer \(d=d(k)\) such that
+every available trace on \(M\) misses at least \(d\) of its
+points eventually, also along further subsequences. Initially
+\(M=\varnothing,\ d=0\). Always \(d\le r\) eventually by
+Section 2.
+
+Start the rounds with an empty trace on \(M\), which is
+available by taking replies to uniform \(b\)-sets containing
+\(M\). At round \(i\) use every pair of previous traces,
+including the empty one and repetitions, in Section 4.
+Seek an available trace \(C_*\) on \(M\cup T_*\) missing at most
+\(d+a\) points there. If such a sequence exists along a
+subsequence, pass to it. Otherwise replace \(M\) by
+\(M\cup T_*\), increase \(d\) by \(a+1\), discard the rounds
+so far and restart. The invariant holds by the failure of the
+test on every subsequence. There are only boundedly many
+restarts since \(a+1>\lambda g\). Thus a full run exists.
+The number of traces, although potentially large, stays bounded
+independently of \(k\).
+
+In a successful round put \(C_i=C_*\cap M\).
+It misses at least \(d\) and at most \(d+a\) points on \(M\),
+so \(\abs{T_*\setminus C_*}\le a\). Record \(C_i\) and all
+traces \(Q\) from Lemma~\ref{force}.
+At the end apply Lemma~\ref{test} to the complete list.
+Write \(T=M\setminus F\) for the resulting set, so that
+\(\abs T\ge d\) and \(T\) meets every recorded trace
+in at most \(L\) points. Take
+\[
+        B_0=M\setminus T,\qquad W_i=B_0\setminus C_i .
+\]
+Then \(\abs{W_i}\le d+a-(\abs T-L)\le a+L\).
+For each trace \(Q\) for the earlier pair \(A,B\), retain
+\((Q\cap W_i)\setminus(A\cup B)\), of size at least \(G-a-L\).
+For \(C_i\) retain \(C_i\cap B_0\).
+The retained sets are subsets of the original traces, so
+avoiding the originals suffices for all later rounds.
+\end{proof}
+
+\newpage
+\section{Counting the remaining sets}
+
+Suppose the conclusion of Lemma~\ref{game} holds with
+\(\abs{W_i}\le l\) and with at least \(p>0\) points in each
+new set obtained for a pair.
+We may trim each such new set to a subset of size \(p\),
+assumed integral. Future avoidance requirements still hold.
+
+Choose a \(p\)-set \(P\subseteq W_1\) from round 1 and put
+\(B=W_1\setminus P,\ s=\abs B\le l-p\). At each later round
+\(i\), using \(P\) and \(B_0\setminus W_1\), obtain a \(p\)-set
+\(P_i\subseteq W_i\cap B\). Write \(Y_i=B\setminus W_i\) and
+\(y_i=\abs{Y_i}\).
+For \(2\le i<j\) use the pairs
+\((P_i,P)\) and \((P_i,B_0\setminus W_1)\) at round \(j\).
+Consequently both
+\(\abs{W_j\setminus W_1}\) and \(\abs{W_j\cap P}\)
+are at least \(p-\abs{W_j\cap(B\setminus P_i)}\).
+Put \(A_i=B\setminus P_i\).
+Adding the three counts in \(W_j\) gives
+\[
+  l\ge s-y_j+2p-2(s-p-\abs{A_i\cap Y_j}).
+\]
+
+\step{Many rounds.}
+Use \(u_i,v_i\) for the indicators
+on \(B\) of \(A_i,Y_i\), respectively.
+We have \(0\le v_i\le u_i\le1\).
+Rearrange the last inequality as
+\[
+  \langle v_j,2u_i-1\rangle\le l+s-4p
+       \qquad(2\le i<j)
+\]
+with counting measure on \(B\). For any fixed integer \(h>0\),
+use \(2^h\) consecutive indices after round 1. Subscripts on
+vectors will also denote averages over intervals of indices.
+
+Bisect the interval repeatedly into halves. Some pair of halves
+\(I,J\), with \(I\) first, satisfies
+\(\|u_I-u_J\|_2^2\le4l/h\).
+Indeed the increase from the squared norm of the parent average
+to the mean squared norm of the two child averages is
+\(\|u_I-u_J\|_2^2/4\). The sum of the mean increases over
+the \(h\) levels is at most \(s\le l\).
+Thus the ordered inequalities above imply
+\[
+ l+s-4p\ge\langle v_J,2u_I-1\rangle
+       \ge\langle v_J,2u_J-1\rangle-4l/\sqrt h .
+\]
+For \(0\le v\le u\le1\), put \(\gamma=3-2\sqrt2\).
+Then \(v(2u-1)\ge-\gamma(1-u)\), by minimizing in \(v\)
+and using \(u(2u-1)+\gamma(1-u)=2(u-1+1/\sqrt2)^2\).
+As \(\sum_B(1-u_J)=p\) and \(s\le l-p\),
+\begin{equation}\label{fraction}
+              (1+\sqrt2)p\le (1+2/\sqrt h)l .
+\end{equation}
+
+\step{Bounded sizes.}
+If \(l\) is bounded, take enough rounds for three indices
+\(2\le i<j<h\) with identical \(W_i\cap W_1,W_j\cap W_1,W_h\cap W_1\).
+This needs only \(2\cdot 2^{\floor l}+2\) rounds.
+At round \(j\) the pair \(P_i,B_0\setminus W_1\) gives a
+\(p\)-set in \(W_j\cap W_1\) disjoint from \(P_i\).
+Both disjoint sets persist inside \(W_h\). Using them as a pair
+at round \(h\) gives
+\begin{equation}\label{integer}
+                            l\ge3p.
+\end{equation}
+
+\newpage
+\section{Conclusion}
+\begin{proof}[Proof of Theorem~\ref{main}]
+First suppose \(r,g\) are bounded in Section 2, passing to
+constants. In Lemma~\ref{game} choose \(\lambda\) small
+enough for \(a=0\). Use \(l=\floor L,\ p=G-l\).
+These choices are valid by integrality of all intersection
+counts in Lemma~\ref{test}, so that at most \(l\) points are
+lost to \(T\) in the last step. By \eqref{integer} we have
+\(4l\ge3G\), also immediate if \(p\le0\).
+Thus \(r\ge2g+2\ceil{3G/4}\).
+When \(g\) is even this last lower bound can be increased by
+one. Equality would have \(r-g\) even and \(L\) integral,
+and all the intersections in Lemma~\ref{test} would be
+at most \(L-1\) by Section 2, giving \(4(L-1)\ge3G\),
+a contradiction.
+It follows in every case that
+\[
+                             r\ge 7g/2 .
+\]
+Indeed for even \(g\), \(G\ge g-1\) and
+\(2\ceil{3(g-1)/4}+1\ge3g/2\).
+
+Now let \(g\to\infty\) with \(r/g\) bounded.
+Pass to a subsequence with \(L/g\to x\). For any fixed
+\(0<\lambda<1\) and integer \(h>0\), apply Lemma~\ref{game}
+with the number of rounds required by \eqref{fraction}.
+We may take \(l=L+a\) and \(p=\ceil{G-a-L}\).
+If \(p\le0\), inequality~\eqref{fraction} is automatic.
+Divide by \(g\) and take the limit along the resulting subsequence,
+on which \(L/g\) still tends to \(x\). Thus
+\[
+      (1+\sqrt2)(1-\lambda-x)\le(1+2/\sqrt h)(x+\lambda).
+\]
+Since this holds for every such \(\lambda,h\), we have
+\(x\ge1/\sqrt2\), giving
+\[
+         \lim r/g=2+2x\ge2+\sqrt2,\qquad
+         \lim\frac{g}{g+4r}\le\frac{1}{9+4\sqrt2}.
+\]
+
+Failure of the first assertion gives counterexamples for a fixed
+\(\varepsilon>0\) with \(k\to\infty,\ n\le(7/4+o(1))k\).
+Then \(b\ge\floor{(3k+5)/4}\), so \(g\ge2\) and \(n/k\to7/4\).
+The other violated bound gives \(g>(1/(9+4\sqrt2)+\varepsilon)(g+4r)\).
+Thus \(r/g\) is bounded and either limiting case above contradicts
+this inequality after passage to a subsequence.
+For the second assertion \(n-7k/4=g/4+r\) is bounded and
+the first case gives \(g/(g+4r)\le1/15\), again a contradiction.
+\end{proof}
+\newpage
+\section{The limit of the finite set argument}
+
+We record why simply increasing the number of rounds in the
+abstract set argument cannot increase the limiting factor
+\(1+\sqrt2\). This is a statement only about the set choices
+of Lemma~\ref{game}, with upper bound \(l\) and lower bound
+\(p\) as in Section 7. It gives no example of a family \(\HH\).
+
+\begin{lemma}
+For every fixed number of rounds and every real \(c>1+\sqrt2\),
+for all sufficiently large integers \(p\) the choices are possible
+with \(l=\ceil{cp}\).
+\end{lemma}
+\begin{proof}
+Put \(\alpha=1/\sqrt2\). Use \(\ceil{l/\alpha}\) points.
+At round \(i\), choose a uniform \(l\)-set \(W_i\)
+independently of the past. For each pair of earlier sets choose
+any \(p\)-subset of the required difference if possible,
+stopping on failure. As before add the complement of \(W_i\).
+
+We can maintain that every two different rounds have
+\(\abs{W_i\cap W_j}\ge(\alpha-\rho)l\), for any sufficiently
+small fixed \(\rho>0\). Indeed, conditional on a successful
+history with this property, each intersection with the new set
+has mean \((\alpha+o(1))l\) and variance \(O(l)\) by sampling
+without replacement. The number of points eligible before
+intersecting with the new set has the following lower bounds.
+\[
+ \begin{array}{c|c}
+ \text{pair of earlier sets}&\text{lower bound}\\\hline
+ \text{two complements}&(\alpha-\rho)l\\
+ \text{one complement and one set of size at most }p&l-p\\
+ \text{two sets of size at most }p&\ceil{l/\alpha}-2p
+ \end{array}
+\]
+The bounds allow equal sets and the initial empty set.
+Each eligible count after intersecting has mean at least the
+corresponding bound times \(\alpha+o(1)\) and variance \(O(l)\).
+These means exceed \(p\) by a positive constant times \(p\), since
+\[
+       \alpha^2 c>1,\qquad
+       \alpha(c-1)>1,\qquad c-2\alpha>1
+\]
+and \(\rho\) may be chosen sufficiently small.
+Chebyshev's inequality and a union bound over the bounded
+number of tests give success with probability tending to one.
+\end{proof}
+
+The proof of Theorem~\ref{main} discards information when
+it trims available traces to subsets. A stronger use of the
+actual traces, or a stronger restriction on pairs, could lead
+to a smaller coefficient.
+
+\begin{thebibliography}{3}\small
+\bibitem{ep} T.~F. Bloom, \href{https://www.erdosproblems.com/644}{Erd\H os problem 644}.
+\bibitem{kl} P. Keevash and E. Long, \href{https://doi.org/10.1112/plms.12338}{Forbidden vector-valued intersections},
+Proc. London Math. Soc. 121 (2020), 702--742,
+\href{https://people.maths.ox.ac.uk/keevash/papers/fvvi-journal.pdf}{Theorem 6.5}.
+\bibitem{tr} L. L\'opez Sanz (project direction) and OpenAI Codex,
+\href{https://github.com/llopez-s/erdos-644-adaptive/tree/2228d6dac17871f1a8dccac56ac43c45c0e0ec79/triples}{Changing the cell counts of covering triples}.
+\end{thebibliography}
+\end{document}
