@@ -1,0 +1,514 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=22mm,bottom=22mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,xcolor,fancyhdr,microtype}
+\usepackage[unicode,colorlinks,hypertexnames=false]{hyperref}
+\definecolor{ink}{HTML}{143B55}
+\definecolor{sea}{HTML}{0B665D}
+\hypersetup{linkcolor=ink,urlcolor=sea,citecolor=sea,
+ pdftitle={Repeated coverage in the seven-edge transversal problem},
+ pdfauthor={OpenAI Codex (GPT-6), project directed by Lidia López Sanz}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\textsc{Repeated coverage}}
+\fancyhead[R]{\small\color{ink}Erd\H os problem 644}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\newcommand{\pos}[1]{(#1)_+}
+\newcommand{\step}[1]{\par\smallskip\noindent\textbf{#1}\enspace}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\PP}{\mathbb P}
+\setlength{\emergencystretch}{1.2em}
+\allowdisplaybreaks[2]
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\small\color{sea}\sffamily ERD\H OS PROBLEM 644\quad / \quad TRANSVERSALS\quad / \quad 29 DECEMBER 2026\par}
+\vspace{1em}
+{\LARGE\color{ink}\bfseries Repeated coverage in the\\[3pt]
+seven-edge transversal problem\par}
+\vspace{0.9em}
+{\normalsize Project directed by Lidia L\'opez Sanz\par}
+{\small Mathematical work and software by OpenAI Codex (GPT-6)\par}
+\end{center}
+
+
+\begin{abstract}
+Let every seven members of a family of \(k\)-sets on \(n\) points
+admit a two-point transversal. Near \(n=7k/4\) we reduce the
+coefficient of \(n-7k/4\) in the upper bound for the transversal
+number from \(1/5\) to \(1/9+o(1)\). Given a pair of members,
+we work with other pairs having the same intersection and union.
+We orient the pair in several ways, retaining a common set
+of more than one third of the symmetric difference while covering
+each point at least a fraction \(d/(4d+2)\) of the time for any fixed positive integer \(d\).
+A single reply serves both in this count and in a Fano plane argument. We can retain many orientations at the next step, permitting iteration.
+\end{abstract}
+
+\section{Statement}
+
+Let \(\HH\subseteq\binom Vk\) with \(\abs V=n\), and let \(\tau\)
+be the smallest size of a set intersecting all members.
+Write \(P_7\) for the condition that any list of seven members
+can be met by at most two points.
+\begin{theorem}\label{main}
+For every \(\varepsilon>0\) there exist \(\eta>0\) and \(k_0\)
+such that, under \(P_7\), if \(k\ge k_0,\ n\le (7/4+\eta)k\), then
+\[
+ \tau\le \max\left\{
+   \floor{\frac{3k+5}{4}},\
+   1+\floor{\frac{3k}4+
+           \left(\frac19+\varepsilon\right)(n-7k/4)}
+ \right\}.
+\]
+\end{theorem}
+
+Testing seven distinct members suffices as well, since
+\(\tau\le6\) for families of at most six members.
+The complete family on \(\ceil{7k/4}-1\) points shows that
+the leading \(3/4\) cannot be reduced. Indeed, some point lies in at
+least five of any seven members by counting incidences, and the two
+remaining members intersect.
+
+The coefficient \(1/5\) was obtained in~\cite{sr}, with rounding
+and range results in~\cite{project,sections}. Our new estimate has
+an unspecified neighbourhood for each \(\varepsilon\).
+This is partial progress on Erd\H os problem 644~\cite{ep}.
+We do not prove the conjecture on unrestricted ground sets or the
+existence of the limits for all sample sizes.
+
+\step{For example.}
+Take \(\varepsilon=1/90\). For all sufficiently large multiples
+of four, if \(n=7k/4+6\), the theorem gives
+\(\tau\le 3k/4+1\). The earlier estimate
+\(\ceil{(n+2k)/5}\) gives \(3k/4+2\).
+This example is independent of the unspecified size of the
+neighbourhood. The proof uses only a fixed number of rounds for
+each choice of \(\varepsilon\).
+
+\newpage
+\section{Pairs and a distribution convention}
+Suppose Theorem~\ref{main} fails for some fixed \(\varepsilon>0\).
+Take counterexamples with \(k\to\infty\), \(n\le (7/4+o(1))k\).
+Put
+\[
+ b=\tau-1,\qquad q=k-b,\qquad r=n-k-b,\qquad g=4b-3k .
+\]
+Then \(r\ge0\), since the complement of any \(b\)-set contains a
+member. Also \(b\ge\floor{(3k+5)/4}\), so \(g\ge2\).
+Consequently \(n/k\to7/4,\ b/k\to3/4\), and \(r,g=o(k)\).
+The other violated bound implies
+\begin{equation}\label{large}
+ g>(1/9+\varepsilon)(g+4r).
+\end{equation}
+
+\step{Orientations.}
+For two members denote their intersection by \(J\), their symmetric
+difference by \(N\) and the complement of their union by \(Z\).
+Let \(j=\abs J,\ m=\abs N=2(k-j),\ h=\abs Z\). We use pairs
+with \(j\le q\), indexed by
+\[
+ t=q-j=r-h,\qquad 0\le t\le r .
+\]
+In particular \(m=2b+2t=(3/2+o(1))k\). For any partition \(J,N,Z\)
+of these sizes, let
+\[
+ \RR=\{X\in\tbinom N{m/2}:J\cup X,\ J\cup(N\setminus X)\in\HH\}.
+\]
+Write \(\rho\) for its density in this layer. It is closed under
+taking complements in \(N\).
+
+\step{Densities.}
+All the asymptotic arguments below work along subsequences.
+Call a sequence of values of \(t\) \emph{abundant} if among all
+ordered pairs of \(k\)-sets with intersection size \(q-t\) the
+fraction belonging to \(\HH\times\HH\) is \(e^{-o(k)}\).
+This notation means the logarithmic loss divided by \(k\) tends
+to zero. Equivalently, \(\mathbb E\rho=e^{-o(k)}\) over uniform
+partitions of the indicated sizes. In this case a fraction
+\(e^{-o(k)}\) of partitions have \(\rho\ge e^{-o(k)}\), with a
+uniform threshold, by taking half the mean as cutoff.
+
+We will track distributions bounded by \(e^{o(k)}\) times a specified
+uniform law, point by point. Such bounds multiply under successive
+conditional choices and survive taking images with the corresponding
+reference law. Conditioning on an event of probability \(e^{-o(k)}\)
+is allowed. We use only fixed finite numbers of these operations.
+Changing a subset on \(o(k)\) points has \(e^{o(k)}\) possibilities
+on an \(O(k)\)-point ground set, by the binomial bound
+\(\binom ad\le(\mathrm ea/d)^d\).
+
+\step{Starting the process.}
+For each \(b\)-set fix a member missing it, called its reply.
+A member is the reply to at most
+\(\binom{b+r}b=e^{o(k)}\) such sets.
+Since
+\(\binom nb=\binom n{k+r}=\binom nk e^{-o(k)}\)
+by the successive ratios, \(\HH\) has density \(e^{-o(k)}\).
+Choose a uniform member \(E\) and a uniform \(b\)-subset \(S\)
+of \(E\). Their law is bounded by \(e^{o(k)}\) times uniform over
+all nested pairs of these sizes. For any law with this bound supported on
+\(E\in\HH,\ S\in\binom Eb\), take
+the prescribed reply \(F\) to \(S\).
+If a value \(t'=q-\abs{E\cap F}\) has probability at least
+\(1/(r+1)\), it is abundant. Indeed, the total number of nested
+pairs is \(\binom nk\binom kb\). For any fixed \(t'\), the number
+of triples \(E,S,F\) of sets of the prescribed sizes, with
+\(S\subseteq E,\ S\cap F=\varnothing,\ \abs{E\cap F}=q-t'\), is at most
+\[
+             \binom nk\binom kb\binom{k+r}k.
+\]
+Every pair \(E,F\) at this intersection occurs in exactly
+\(\binom{b+t'}b\) triples. The pairs in \(\HH\times\HH\) thus have
+density \(e^{-o(k)}\) if their triples have this fraction of the
+total. This proves the claim and gives an abundant starting value.
+
+\newpage
+\section{Many orientations with a common set}
+
+\begin{lemma}\label{five}
+Fix a positive integer \(d\), put \(p=4d+2\) and
+\[
+             \theta=\frac{2d+1}{2(3d+1)}>1/3 .
+\]
+Suppose \(\rho\ge e^{-o(k)}\). One can sample a list
+\(X_1,\ldots,X_p\in\RR\) covering every point of \(N\) at least
+\(d\) times, with \(U\subseteq\bigcap_i X_i\)
+of size \((\theta+o(1))m\).
+More precisely there is a reference experiment invariant under
+permutations of \(N\) producing half-sets \(Y_1,\ldots,Y_p\)
+and a common subset \(Q\) of size \(\floor{\theta m}\).
+One can condition this experiment on an event of probability
+\(e^{-o(k)}\) and then make the above choices with
+\[
+ U\subseteq Q,\quad \abs{Q\setminus U}=o(k),\qquad
+                   \abs{X_i\triangle Y_i}=o(k)\quad(1\le i\le p).
+\]
+All error bounds may be taken uniform over families at a given density
+threshold.
+\end{lemma}
+
+\begin{proof}
+We first record a concentration fact. In a layer of subsets on
+\(M\le2k\) points, let a family have relative density at least
+\(e^{-a k}\). For a uniform set in the layer its distance \(D\)
+in symmetric difference to the family satisfies
+\[
+ \mathbb ED\le 4k\sqrt a,\quad
+ \PP(D>\mathbb ED+u)\le e^{-u^2/(16k)}\qquad (u>0).
+\]
+Indeed reveal a random permutation and use its initial segment
+to sample the layer. The martingale of conditional expectations has
+increments bounded by \(2\), by coupling two choices of the next
+entry by a transposition. The exponential moment bound for
+a centred increment in \([-2,2]\) is \(e^{2\lambda^2}\)
+by convexity and \(\cosh(2\lambda)\le e^{2\lambda^2}\).
+Iteration and optimization give the stated tail in either direction.
+The same bounds hold for inclusive tails. Apply the lower one at zero to bound the mean.
+
+\step{The reference sets.}
+Choose a uniform half-set \(Y\) and write \(W=N\setminus Y\).
+Use \(d\) copies of \(Y\) first. Take a uniform subset
+\(Q\subseteq Y\) of size \(c=\floor{\theta m}\) and put
+\(a_0=m/2-c\).
+In a uniform random ordering of \(W\), read cyclically from
+the beginning and take \(3d+1\) successive groups of \(a_0\)
+entries, continuing each time where the preceding group stopped.
+Adjoin \(Q\) to each group to obtain the next \(3d+1\) half-sets.
+Use one final copy of \(Y\). Each \(Y_i\) is marginally uniform.
+Every point of \(W\) is in at least \(d\) of the groups since
+\[
+                 (3d+1)a_0\ge d\,m/2 .
+\]
+
+\step{Preserving coverage.}
+Keep \(Y\in\RR\) and take \(X_i=Y\) for the first \(d\) positions.
+Then \(W\in\RR\) too.
+Start with \(L=\varnothing\).
+For each remaining position, including the final one, choose an
+\(X_i\in\RR\) close to \(Y_i\) and containing \(L\).
+Add \((Y_i\setminus X_i)\cap W\) to \(L\).
+Any point of \(W\) loses at most one planned occurrence before
+the last position and in that case occurs in the last position,
+where it had no planned occurrence.
+The first \(d\) copies already cover \(Y\) as required.
+
+\step{Why each correction is possible.}
+All the following exceptional probabilities refer to the unconditioned
+experiment. Suppose \(\abs L\le l=o(k)\) on reaching a step.
+Use a deterministic upper bound, starting with \(l=0\).
+Let \(M_0=\sum_{i\le l}\binom mi=e^{o(k)}\).
+For each \(L\subseteq N\) of size at most \(l\) put
+\[
+  \RR_L=\{X\in\RR:L\subseteq X\},\qquad
+  \rho_L=\abs{\RR_L}/\binom m{m/2},\qquad
+  a=k^{-1}\log(kM_0/\rho)=o(1).
+\]
+The chance that \(W\) lies in any \(\RR_L\) with
+\(\rho_L<e^{-ak}\) is at most \(M_0e^{-ak}=\rho/k\),
+since \(W\) is uniform.
+For any \(L\) with \(\rho_L\ge e^{-ak}\),
+the chance that \(Y_i\) has distance greater than
+\(10k\sqrt a\) from \(\RR_L\) is at most \(e^{-ak}\)
+by concentration. Thus, except on events of total probability
+at most \(2\rho/k\), if \(Y\in\RR\) we can make the choice for
+every \(L\subseteq W\) in the indicated size range. This is
+simultaneous in \(L\) and needs no independence between \(Y_i\)
+and \(W\).
+
+Increase the deterministic upper bound \(l\) by \(\ceil{10k\sqrt a}\)
+for the next step. It stays \(o(k)\) over the fixed number of steps.
+All choices therefore work on an event of probability
+at least \(\rho-o(\rho)\). Taking
+\(U=Q\cap\bigcap_i X_i\) loses only \(o(k)\) points of \(Q\).
+\end{proof}
+
+\section{A prescribed region for the first part}
+
+Here is the form of Frankl--R\"odl supersaturation we use
+\cite[Theorem 1.1]{kl}. On an \(a\)-point set, let a family of
+\(z\)-sets have density \(e^{-o(a)}\). If \(p\) is at linear
+distance from both endpoints \(\max(0,2z-a)\) and \(z\)
+of the feasible intersection interval, the fraction of all ordered
+pairs at intersection \(p\) falling in the family in both positions
+is \(e^{-o(a)}\). Indeed the cited theorem applies with
+every sufficiently small fixed positive error, then let that error
+tend to zero.
+
+\begin{lemma}\label{part}
+Suppose \(\rho\ge e^{-o(k)}\), \(\abs U=(\theta+o(1))m\), \(U\subseteq N\),
+with \(\theta\) from Lemma~\ref{five},
+and even \(l_1,l_2,l_3\) sum to \(m\), with \(l_i=(1/3+o(1))m\).
+A fraction \(e^{-o(k)}\) of the \(l_1\)-subsets \(Q_1\) of \(U\)
+admit a partition \(N=Q_1\dot\cup Q_2\dot\cup Q_3\)
+with \(\abs{Q_i}=l_i\) and four members \(A,B,C,D\) containing
+\(J\), avoiding \(Z\), and having the following exact memberships on \(N\).
+\[
+\begin{array}{c|c|c}
+\text{part} & \text{two possible memberships}
+                       &\text{number of points of each}\\\hline
+Q_1 & AB,\ CD & l_1/2\\
+Q_2 & AC,\ BD & l_2/2\\
+Q_3 & AD,\ BC & l_3/2
+\end{array}
+\]
+\end{lemma}
+
+\begin{proof}
+Put \(u=\abs U\). Sample a uniform half-set of \(N\), retaining
+its trace outside \(U\). Conditional on this trace the remaining
+set is a uniform \(z\)-subset of \(U\), with \(z\) determined
+by the trace. Except with exponentially small probability,
+\(\abs{z-u/2}\le (\theta-1/3)m/4\), by the same permutation argument as above.
+For a fraction \(e^{-o(k)}\) of the samples the trace satisfies
+this bound and the conditional density of \(\RR\) is at least
+\(\rho/2\), by averaging. In each such slice use Frankl--R\"odl
+with \(p=z-l_1/2\). The distances required are \(l_1/2\) and
+\(\min(z,u-z)-l_1/2\), both linear.
+
+Thus in the experiment keeping the outside trace fixed and choosing
+a uniform ordered pair of \(z\)-sets at this intersection, the probability
+of getting two members of \(\RR\) is \(e^{-o(k)}\).
+Declare failure in infeasible slices.
+Compare with a second experiment, choosing \(Q_1\) uniformly in
+\(\binom U{l_1}\), \(v\) uniformly in \(\binom{Q_1}{l_1/2}\)
+and \(x\) uniformly in \(\binom{N\setminus Q_1}{(m-l_1)/2}\).
+Take
+\[
+             v\cup x,\qquad (Q_1\setminus v)\cup x .
+\]
+Conditional on \(z\), the experiments are identical in feasible
+slices, by permutations of \(U\) and its complement.
+For \(z=u/2+o(k)\) the second experiment gives that value
+of \(z\) probability \(e^{-o(k)}\), by the binomial formula
+\[
+ \frac{\binom{u-l_1}{z-l_1/2}\binom{m-u}{m/2-z}}
+      {\binom{m-l_1}{(m-l_1)/2}}
+\]
+and Stirling's estimate. We may choose such a value with conditional
+success \(e^{-o(k)}\) in the first experiment. Indeed maximize the joint probability of success and a value of \(z\). It is at least the success probability divided by \(m+1\), and each fixed positive
+fractional deviation from \(u/2\) has exponentially small probability.
+Thus success in the second experiment also has probability \(e^{-o(k)}\).
+
+For a fraction \(e^{-o(k)}\) of \(Q_1\), some \(v\) now gives a
+family of successful \(x\)'s of density \(e^{-o(k)}\).
+Apply Frankl--R\"odl to this family with intersection \(l_2/2\),
+giving \(x,y\). Write bars for complements in the relevant part.
+The four orientations
+\[
+          v\cup x,\quad v\cup\bar x,\quad
+          \bar v\cup y,\quad \bar v\cup\bar y
+\]
+belong to \(\RR\), by success and complement closure. Add \(J\)
+to each. The points of \(N\setminus Q_1\) on which \(x,y\)
+agree and disagree give \(Q_2,Q_3\), respectively.
+All the logarithmic estimates are uniform at the indicated thresholds,
+as otherwise a subsequence of exceptions contradicts the argument.
+\end{proof}
+
+\section{Iteration}
+
+\begin{lemma}\label{stepup}
+Fix \(d,p\) as in Lemma~\ref{five}. Every abundant value \(t\) satisfies \(2t+g<r\) for large \(k\)
+and gives another abundant value \(t'\) with
+\[
+                            p t'\ge d(g+2t).
+\]
+\end{lemma}
+\begin{proof}
+Choose a uniform partition \(J,N,Z\) at this value, conditioned
+on \(\rho\) being at least half the mean.
+Put \(s=b-j,\ e=s-2\floor{s/2}\in\{0,1\}\) and
+\[
+ \Delta=3s-m=g+t,\qquad
+ l_1=l_2=s-e,\qquad l_3=m-2(s-e)=s-\Delta+2e .
+\]
+These even sizes obey the asymptotics of Lemma~\ref{part}.
+Use Lemma~\ref{five}, then choose \(Q_1\) uniformly among the
+successful choices of Lemma~\ref{part} inside \(U\).
+Write
+\[
+ D_i=J\cup Q_i,\quad E_a=J\cup X_a\quad (1\le i\le3,\ 1\le a\le p).
+\]
+The three \(D_i\) have spare capacities \(b-\abs{D_i}\)
+equal to \(e,e,\Delta-2e\), all nonnegative.
+Enlarge \(D_1\) to \(S\) of size \(b\) by adding \(e\) points of
+\(U\setminus Q_1\). In particular \(S\) is contained in every \(E_a\).
+Let \(F\) be the prescribed reply to \(S\).
+
+\step{The restriction on \(F\).}
+By the membership table, \(D_1,D_2,D_3\) are the unions of
+the paired intersections \(AB,CD\), then \(AC,BD\), then \(AD,BC\).
+If \(\abs{F\cap Z}\le\Delta-e\), distribute \(F\cap Z\)
+between \(D_2,D_3\) within their spare capacities.
+Take replies \(G,H\) to the enlarged sets, padding if needed.
+None of
+\[
+                 ABF,\ CDF,\ ACG,\ BDG,\ ADH,\ BCH,\ FGH
+\]
+has a common point. For the last triple use the fact that
+the \(D_i\) cover \(J\cup N\).
+Each pair of labels occurs in exactly one of these seven triples.
+Two points hitting all the members would give a two-colouring of
+the labels with no monochromatic triple, by assigning each label
+a point hitting it. This gives exactly seven same-colour pairs,
+whereas two classes on seven labels give at least nine.
+This contradiction proves
+\[
+       \abs{F\cap Z}\ge\Delta-e+1,\qquad r-t=h>\Delta .
+\]
+To justify the strict inequality on \(h\) when \(e=1\), one uses
+the unpadded \(D_1\). If \(h\le\Delta\), distribute all of \(Z\)
+among the three \(D_i\) before taking any replies and use the same
+argument.
+
+\step{Using the orientation list.}
+The set \(D_0=V\setminus(S\cup F)\) has size \(r\), and
+\[
+ \abs{D_0\cap N}=r-h+\abs{F\cap Z}\ge g+2t.
+\]
+Since the \(X_a\) cover \(N\) with multiplicity at least \(d\), some \(E=E_a\) satisfies
+\[
+   q-\abs{E\cap F}=\abs{D_0\cap E}\ge d(g+2t)/p .
+\]
+The four members of the table were used only to force the trace
+of \(F\). They need not be among the \(E_a\).
+
+\step{Why this yields another abundant value.}
+We verify the pointwise distribution bound in Section 2 for
+\((E,S)\). In the reference experiment take an unconditioned uniform
+partition \(J,N,Z\), generate \(Y_1,\dots,Y_p,Q\) as in
+Lemma~\ref{five}, and choose a uniform \(l_1\)-subset \(Q_1\) of \(Q\).
+For each fixed \(a\),
+\[
+                   (J\cup Y_a,J\cup Q_1)
+\]
+is uniform over all nested pairs of sizes \(k,b-e\) by permutation
+invariance.
+
+Passing to the actual law of the partition and of the reference sets
+costs a factor \(e^{o(k)}\). Restricting \(Q_1\) to \(U\) and to
+successful choices costs another such factor, since
+\(\abs{Q\setminus U}=o(k)\), \(\abs Q-l_1=\Omega(k)\) and
+Lemma~\ref{part} applies. In fact deleting one point of \(Q\)
+at a time before choosing \(Q_1\) costs a factor bounded in terms of \(d\).
+Replacing \(Y_a\) by \(X_a\) changes
+\(o(k)\) positions. Each resulting nested pair therefore has
+\(e^{o(k)}\) possible predecessors. This statement concerns the
+two projected sets, irrespective of how many choices of the other
+sets led to them. Padding by at most one point costs at most a
+polynomial factor, including the ratio of the two numbers of
+nested pairs. The two padding factors together are
+\(\binom be\binom kb/\binom{k}{b-e}\le k+1\). Selecting any of the \(p\) indices multiplies the
+pointwise upper bound by at most \(p\).
+Consequently the pair \((E,S)\) has the claimed bound.
+Choosing a most probable value of \(q-\abs{E\cap F}\) proves
+abundance as in Section 2, completing the proof.
+\end{proof}
+
+\step{Conclusion.}
+An abundant starting value exists, so \(r>g\).
+For any fixed \(d\) and fixed \(i\) we may apply
+Lemma~\ref{stepup} \(i\) times and its first inequality also to the last value, giving
+\[
+ t_i\ge c_i g,\qquad
+ c_i=\frac{d}{2d+2}\left(1-(2d/p)^i\right),\qquad 2t_i+g<r .
+\]
+Consequently for any such \(d,i\), eventually
+\[
+ \frac{g}{g+4r}<\frac1{5+8c_i}.
+\]
+As \(i\to\infty\) the last expression tends to
+\((d+1)/(9d+5)\), which tends to \(1/9\) as \(d\to\infty\).
+First choose \(d\) and then \(i\) sufficiently large in terms
+of \(\varepsilon\), both before taking \(k\) large.
+This contradicts~\eqref{large} and proves Theorem~\ref{main}.
+\hfill\(\square\)
+
+\step{Where this averaging stops.}
+For any list of half-sets containing \(Q_1\) of size
+\((1/3+o(1))m\), the mean fraction of the list covering a point
+of \(N\setminus Q_1\) is
+\[
+                \frac{m/2-\abs{Q_1}}{m-\abs{Q_1}}=1/4+o(1).
+\]
+Thus one cannot push the guaranteed minimum frequency past \(1/4\)
+by a positive constant. The proof does not rule out choosing
+an orientation based on the actual deleted set \(D_0\).
+
+Even adaptive choice has a limitation with only the density
+hypothesis on \(\RR\). For even \(a\to\infty\), partition \(m=a^2\)
+points into \(a\) blocks of size \(a\) and take all half-sets
+using exactly \(a/2\) points per block. This complement-closed
+family has density at least \((a+1)^{-a}=e^{-o(m)}\).
+For any \(Q_1\) of size \((1/3+o(1))m\) contained in an orientation,
+some block has \(z\ge(1/3-o(1))a\) points of \(Q_1\).
+Let \(D'\) be its remaining \(a-z\) points. Every orientation
+containing \(Q_1\) covers only a fraction
+\[
+           (a/2-z)/(a-z)\le1/4+o(1)
+\]
+of \(D'\). This does not realize \(D'\) as a deletion
+set in the iteration or construct a \(P_7\) family.
+
+\begin{thebibliography}{5}\small
+\bibitem{ep} T.~F. Bloom, \href{https://www.erdosproblems.com/644}{Erd\H os problem 644}.
+\bibitem{kl} P. Keevash and E. Long,
+\href{https://doi.org/10.1112/plms.12338}{Forbidden vector-valued intersections},
+Proc. London Math. Soc. 121 (2020), 702--742,
+\href{https://people.maths.ox.ac.uk/keevash/papers/fvvi-journal.pdf}{Theorem 1.1}.
+\bibitem{sr} erdos644 project,
+\href{https://github.com/cartiyoungercousin/erdos644/blob/17918477a813cf1ef76d862fb677d8a5fee18fc8/reports/PAPER.tex}{Transversals of uniform families with property \((7,2)\)},
+Theorem 9.6.
+\bibitem{project} L.~L\'opez Sanz (project direction) and OpenAI Codex,
+\href{https://github.com/llopez-s/erdos-644-adaptive/tree/9f141e38ab46c7ad2c66f3a1947a288848fe956d/projection}{Projected traces in the seven-edge problem}.
+\bibitem{sections} Same authors,
+\href{https://github.com/llopez-s/erdos-644-adaptive/tree/9f141e38ab46c7ad2c66f3a1947a288848fe956d/sections}{Pairs with a fixed union in the seven-edge problem}.
+\end{thebibliography}
+\end{document}

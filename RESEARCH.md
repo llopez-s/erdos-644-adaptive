@@ -12,6 +12,20 @@ $$
 
 Only the upper bound is claimed as a contribution. The lower bound comes from the complete family. Both questions remain open in this work.
 
+## Repeated coverage near seven quarters, 29 December 2026
+
+[Proof](iteration/paper.pdf) · [Finite checks and guide](iteration/README.md)
+
+The [fixed-union paper](sections/paper.pdf) gave a restriction on where one reply deletes points. To iterate, the pair selected after the reply must belong to a class with sufficiently many orientations. A bare existence statement supplies no control on its distribution.
+
+**Approach.** Sample a cyclic list of orientations. Enforce all previously lost occurrences on subsequent steps by a simultaneous bound over all small loss sets. The reference experiment projects to uniform nested pairs. Conditioning, corrections, selection of an index and padding preserve the pointwise upper bound up to factors of $e^{o(k)}$.
+
+**Iteration.** With $b=\tau-1$, $g=4b-3k$ and $t=k-b-|E\cap F|$, an abundant value leads to another one with $(4d+2)t'\ge d(g+2t)$. The number of rounds and the multiplicity are fixed before passing to large ranks. This yields a slope arbitrarily close to $1/9$ near $7k/4$. An earlier draft used five orientations and reached $3/23$. Repeated coverage improved this step.
+
+**Review.** Adversarial AI readings prompted an explicit support condition for the sampling law, clarification of the guaranteed minimum frequency, the choice of a slice by joint probability, and further details on the concentration and padding bounds. The code checks local identities and examples, independently of the asymptotic proof.
+
+**Next step.** The balanced-block example on the last page prevents an improvement based only on the density of one family of orientations. Determine what extra restrictions follow because the deletion set itself comes from a member of the original family. Both unrestricted questions remain open.
+
 ## A gap above one third, 29 December 2026
 
 [Proof](exchange/paper.pdf) · [Reproduction](exchange/README.md)
