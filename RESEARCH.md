@@ -1,6 +1,6 @@
 # Research record
 
-**28 December 2026.** This note records a partial answer to [problem 644](https://erdosproblemaday.com/problem/644), listed as open in the [community catalogue](https://github.com/teorth/erdosproblems/blob/main/data/problems.yaml). The main theorem and the complete derivation are in the [sixth note](sixth/paper.pdf).
+**29 December 2026.** This note records a partial answer to [problem 644](https://erdosproblemaday.com/problem/644), listed as open in the [community catalogue](https://github.com/teorth/erdosproblems/blob/main/data/problems.yaml). The main theorem and the complete derivation are in the [sixth note](sixth/paper.pdf).
 
 ## Target
 
@@ -11,6 +11,18 @@ $$
 $$
 
 Only the upper bound is claimed as a contribution. The lower bound comes from the complete family. Both questions remain open in this work.
+
+## Block profiles with occupancy at most 7/10, 29 December 2026
+
+[Paper](seven-tenths/paper.pdf) · [Verification guide](seven-tenths/README.md)
+
+For complete block profile families the sharp leading coefficient now holds with a cap of $7/10$ on the fraction in each block and $s=o(k)$ nonlight blocks. The precise hypotheses, including a version for density above $6/7$ in each class, are in Theorem 1. This extends [Osorio Oviedo's seven-edge bound at 67/100 occupancy](https://github.com/osvo/erdos-644-three-blocks/blob/d530ffd12dd67ba0d6aef52f5e0b1e4c458908b2/cap/cap644.tex) and uses the [integer Fano lemma](https://github.com/osvo/erdos-644-three-blocks/blob/af7ad4a9e9bd52f271ec91a11d7d71d00075d742/threeblocks.tex) from his earlier work.
+
+The original attempt to enlarge the class kept the equal split of the last two budgets. A block with high occupancy in just one profile can already impose a large mandatory cost on a specific one of those queries. Charging both queries equally loses the saving from the occupancy cap. A search over intersecting triples of omitted positions suggested retaining six lines and removing the line on the second group of three rows. This produces a test in which interchanging the two profiles matters. The search used floating point and is unnecessary for the proof. Lemma 2 constructs the columns directly with integer counts.
+
+The first query may still be too costly in the middle range. The second branch of Lemma 4 uses that very excess, reversing the input order for the new price. The [exact check](seven-tenths/check.py) computes all six rows of the vertex table. The [column constructor](seven-tenths/columns.py) checks concrete realizations. Two adversarial reviews identified a wrong transversal number in the lower example. Both checked the correction. These were AI reviews.
+
+The next obstruction is that the high entry may exceed $7/10$ in some blocks. Even removing the cap would leave the separate issue of passing from full profile classes to arbitrary families. The [ordered-chain obstruction](chains/paper.pdf) limits one possible reduction. For arbitrary families the [sixth note](sixth/paper.pdf) still gives the best estimate proved in this repository.
 
 ## A bounded error for the cycle argument, 28 December 2026
 

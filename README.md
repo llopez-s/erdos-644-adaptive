@@ -1,8 +1,8 @@
 # Small transversals for seven and eight edges
 
-**Partial result on [Erdős Problem 644](https://www.erdosproblems.com/644) · 28 December 2026**
+**Partial result on [Erdős Problem 644](https://www.erdosproblems.com/644) · 29 December 2026**
 
-[Main result (PDF)](sixth/paper.pdf) · [Verification guide](sixth/README.md) · [Numerical statement in Lean](sixth/Statement.lean) · [Eight local edges](eight/paper.pdf) · [Eight prescribed edges](obstruction/paper.pdf) · [Almost cores](cores/paper.pdf) · [Ordered chains](chains/paper.pdf) · [First paper](paper.pdf) · [Research notes](RESEARCH.md) · [Problem tracker](https://erdosproblemaday.com/problem/644)
+[Main result (PDF)](sixth/paper.pdf) · [Verification guide](sixth/README.md) · [Numerical statement in Lean](sixth/Statement.lean) · [Eight local edges](eight/paper.pdf) · [Eight prescribed edges](obstruction/paper.pdf) · [Almost cores](cores/paper.pdf) · [Ordered chains](chains/paper.pdf) · [First paper](paper.pdf) · [Seven-tenths occupancy](seven-tenths/paper.pdf) · [Research notes](RESEARCH.md) · [Problem tracker](https://erdosproblemaday.com/problem/644)
 
 Suppose every subfamily of at most seven edges in a $k$-uniform hypergraph has a transversal of at most two points. For every integer $k \ge 1$ the sixth note gives
 
@@ -22,6 +22,12 @@ Taking all $k$-subsets on $\lceil7k/4\rceil-1$ points gives a lower leading coef
 | [Third](seven/paper.pdf) | $\lceil 67k/80\rceil+1$ | Cutting three intersections while covering a prescribed trace of an earlier reply |
 | [Second](supplement/paper.pdf) | $\lceil 346k/413\rceil+1$ | Two gaps in the intersection sizes and a simultaneous restriction on three contacts |
 | [First](paper.pdf) | $\lceil 31k/37\rceil+1$ | Coordinated choices of disjoint and nested traces and a pair of static and adaptive tests |
+
+## Seven-tenths occupancy, 29 December 2026
+
+[Paper](seven-tenths/paper.pdf) · [Proof and exact checks](seven-tenths/README.md)
+
+A profile specifies how many points to take from each block. For full profile classes with no entry above $7/10$ of its block, the sharp leading coefficient is $3/4$ if the number of blocks is sublinear in $k$. The finite estimate is $\lfloor 3k/4\rfloor+2s$, with only nonlight blocks counted in $s$. It also holds if more than six sevenths of each class is retained. The proof raises [Osorio Oviedo's occupancy cap](https://github.com/osvo/erdos-644-three-blocks/blob/d530ffd12dd67ba0d6aef52f5e0b1e4c458908b2/cap/cap644.tex) from $67/100$ with the same error term. It uses six of the seven Fano lines and a choice between two query budgets. The unrestricted estimate above is unchanged.
 
 ## Two further results for seven edges
 

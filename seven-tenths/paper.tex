@@ -1,0 +1,438 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=25mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,xcolor,fancyhdr,microtype}
+\usepackage[unicode,colorlinks,hypertexnames=false]{hyperref}
+\definecolor{ink}{HTML}{143B55}
+\definecolor{sea}{HTML}{0B665D}
+\hypersetup{linkcolor=ink,urlcolor=sea,citecolor=sea,
+ pdftitle={Seven-edge transversals at seven-tenths occupancy},
+ pdfauthor={OpenAI Codex (GPT-6), project directed by Lidia López Sanz}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\textsc{Block profiles and transversals}}
+\fancyhead[R]{\small\color{ink}Erd\H os problem 644}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\newcommand{\pos}[1]{(#1)_+}
+\newcommand{\step}[1]{\par\smallskip\noindent\textbf{#1}\enspace}
+\newcommand{\HH}{\mathcal H}
+\DeclareMathOperator{\supp}{supp}
+\setlength{\emergencystretch}{1.2em}
+\allowdisplaybreaks[2]
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\small\color{sea}\sffamily ERD\H OS PROBLEM 644\quad / \quad BLOCK PROFILES\quad / \quad 29 DECEMBER 2026\par}
+\vspace{1em}
+{\LARGE\color{ink}\bfseries Seven-edge transversals at\\[3pt] seven-tenths occupancy\par}
+\vspace{0.9em}
+{\normalsize Project directed by Lidia L\'opez Sanz\par}
+{\small Mathematical work and software by OpenAI Codex (GPT-6)\par}
+\end{center}
+\begin{abstract}
+Let a family consist of all $k$-sets with any one of a list of profiles on a
+partition. Suppose any seven or fewer sets have a transversal of at most
+two points. If each profile uses at most $7/10$ of each block, we prove
+$\tau\le\floor{3k/4}+2s$, where $s$ counts only the blocks specified below.
+This raises the cap $67/100$ of Osorio Oviedo with the same error term.
+Removing one line from a system of forbidden triples gives a test for
+three copies of each of two profiles. We use both orders of the test,
+depending on the cost of the first query. The two unrestricted questions
+in Erd\H os problem 644 remain open here.
+\end{abstract}
+
+\section{Setting and result}
+Write $P_7$ if every list of seven edges has a common transversal
+of at most two points. Repetitions are allowed. The least size of a
+transversal of the whole family is $\tau$. Problem 644 \cite{problem}
+asks whether the largest $\tau$ of a $k$-uniform family with $P_7$ is
+$(3/4+o(1))k$ and whether the corresponding ratio has a limit for
+each fixed sample size $r\ge3$. We study the first question under
+the profile hypothesis of \cite{plasma,moreno,cap}.
+
+Partition a finite set into nonempty blocks. A profile assigns a count
+to each block, between zero and the block size, with counts summing
+to $k\ge1$. Its class consists of all sets with these counts.
+A block is \emph{light} if all listed profiles use at most half of
+it and, for a block of size two, all counts there are zero.
+Let $s$ count the other blocks.
+
+\begin{theorem}\label{main}
+Let $\HH$ be the union of the classes of a list of profiles.
+Assume $P_7$ and that in every block of size $n$ each count $x$ satisfies
+$10x\le7n$. Then
+\[
+                       \tau(\HH)\le\floor{3k/4}+2s.
+\]
+The same conclusion holds if more than $6/7$ of each class is retained.
+\end{theorem}
+
+For the density assertion, apply independent uniform permutations in
+the blocks to a list of seven sets from the complete classes.
+Each set has probability less than $1/7$ of leaving the retained family.
+Thus some common permutation puts the list into that family. The
+completion has $P_7$, and its transversal works for the retained sets.
+If only seven distinct sets are tested, take the maximum of the bound and six.
+
+For $s=o(k)$ the leading constant is sharp. Take one block of
+$\ceil{7k/4}-1$ points and all its $k$-sets, for sufficiently large $k$.
+Counting incidences shows that some point belongs to at least five
+of any seven sets. Any remaining two intersect, and
+$\tau=\ceil{7k/4}-k=\ceil{3k/4}$.
+
+\step{Method.}
+We retain the asymmetric two-profile test and joint choice of the final
+two profiles of \cite{cap}. Our new test uses three copies of $A$, three
+of $B$ and one of a third profile. Its six forbidden triples are the
+lines of a Fano plane except for the triple of $B$ positions.
+The additional permitted support is important when $B$ is concentrated.
+We prove the integer statement first. A choice between two queries,
+a piecewise linear function for selecting $A$ and two short inequalities
+then suffice to control the cost of the final step.
+
+\section{A realization with six forbidden triples}\label{six}
+A column specifies the rows containing a point. Call that set of rows
+its support. A system of supports is admissible if no two supports
+cover all seven rows, allowing equal supports. Deleting any incidences
+preserves this condition. We will realize all blocks with the same
+system, so the resulting seven sets cannot have a two-point transversal.
+
+Use rows $X_1,X_2,X_3,Y_1,Y_2,Y_3,Z$. Below $\{i,j,l\}=\{1,2,3\}$.
+Allow the following columns and their subsets.
+\[
+\begin{array}{cl}
+\toprule
+\text{kind}&\text{support}\\\midrule
+1&Y_1Y_2Y_3\\
+2&Y_jY_l X_jX_l\quad\text{or}\quad Y_jY_l X_i Z\\
+3& X_1X_2X_3\quad\text{or}\quad X_j X_l Z\\
+\bottomrule
+\end{array}
+\]
+The omitted triples of kind 2 are $Y_iX_iZ$ and $Y_iX_jX_l$.
+They meet one another and the omitted sets of kinds 1 and 3.
+Kind 1 misses all four rows outside the $Y$ group and kind 3 misses
+all three $Y$ rows and one other row. This proves admissibility.
+
+\begin{lemma}\label{integer}
+Let $x,y,z$ be integers in $[0,.7n]$, where $n$ is a positive integer.
+Put
+\[
+ w=\max(0,3y-2n),\quad m=n-w,\quad h=m-x,\quad
+ B=3h-\tfrac32(y-w).
+\]
+The row counts $(x,x,x,y,y,y,z)$ can be realized by $n$ columns of the
+above system if any of the following holds.
+\begin{enumerate}
+\item $z=0$ and $B\ge0$.
+\item $B-z>1$.
+\item $B>3n/4$ and $z\le n-2$.
+\item $x,y,z\le n/2$, with all zero for $n=2$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Use $w$ columns of kind 1, $p=\ceil{3(y-w)/2}$ of kind 2, and
+$v=m-p$ of kind 3. Here $0\le w\le y$, $v\ge0$ by $w\ge3y-2n$,
+and $z\le m$ since $w\le.1n$. Divide the $p$ columns as evenly as
+possible into three groups of sizes $p_i$, omitting $Y_i$ in group $i$.
+As $\ceil{p/3}\le p-(y-w)$, each $Y$ row receives at least $y$ points.
+
+Let $S=\max(0,z-v)$ be the number of $Z$ entries to put in kind 2.
+In group $i$ put $s_i$ entries there. Exactly $p_i+S-2s_i$ of the
+$p$ columns now miss $X_i$. Each of the remaining $z-S$ entries of
+$Z$ in kind 3 can displace any one $X$ row. It therefore suffices that
+\begin{equation}\label{alloc}
+ p+z\le3h,\qquad
+ \max\big(0,\ceil{(p_i+S-h)/2}\big)\le s_i\le p_i,\qquad
+ \sum_i s_i=S .
+\end{equation}
+Indeed, the sum of the three remaining allowances for missed entries
+is $3h-p-S$, at least $z-S$. Delete any excess incidences at the end.
+
+Write $D=3h-p-z=\floor{B-z}$. For $S=0$ and $D\ge0$ use
+$s_i=0$, since $\ceil{p/3}\le h$. This includes case 1.
+For $S>0$ suppose first that $3h\ge p+S+2$ and $D\ge0$.
+Then $p_i\le h-1$ and $S\le h+p_i$ since
+$3(h+p_i)\ge p+S+2+p-2\ge3S$.
+Thus every lower bound in \eqref{alloc} fits its upper bound.
+If at most two lower bounds are positive, each is at most $S/2$.
+If all three are positive their sum is at most
+$(p+3S-3h+3)/2\le S+1/2$, hence at most $S$.
+As $\sum p_i=p\ge S$, \eqref{alloc} follows.
+
+This handles $D\ge2$ and also $D=1$ with $v\ge1$. If $D=1$,
+$v=0$ and $p=3j-1$, then $z=S=3d$ for some integer $d\ge0$,
+$h=j+d$, and the groups have sizes $j,j,j-1$.
+Taking $s_i=d$ works, since $3d\le3j-1$.
+Now $p$ is divisible by three when $y-w$ is even, and otherwise
+$p\equiv2\pmod3$. In the former case $B$ is integral.
+Thus case 2 is complete.
+
+In case 3, $B>3n/4\ge z$ gives $D\ge0$. If $B$ is half-integral
+but not integral, $D=0$ would imply $z=3d+1$ and
+$B=3d+3/2$ for some integer $d\ge0$.
+Then $n\le4d+1$ and $.7n<3d+1$, impossible.
+For integral $B$ only $D=1$ remains. Then $B=3j$,
+$z=3j-1$ and $n\le4j-1$. The inequality
+$3j-1\le.7(4j-1)$ forces $j=1$, contrary to $z\le n-2$.
+
+Finally in case 4, $w=0$ and $B-z\ge n/4$. For $n\le4$
+the only instance with $B-z\le1$ is $n=4$, $x=y=z=2$,
+which has $D=v=1$. This proves the lemma.
+\end{proof}
+
+\section{Query costs}
+Throughout the remaining proof decimals denote exact rational numbers.
+Suppose the full classes give a counterexample to Theorem~\ref{main}.
+In each block of size $n$ write $a,b,c,d$ for the fractions used
+by profiles $A,B,C,D$. Integrals over blocks have weights $n/k$.
+In particular $\int a=1$ for every profile $A$.
+
+A \emph{query} is a function $q$ of the blocks with $0\le q\le1$
+and $\int q\le.75$. In each nonlight block forbid
+$\min(n,\floor{nq}+2)$ points, and none in light blocks.
+This costs at most $\floor{3k/4}+2s$. There is an edge avoiding
+these points. Its profile, called a reply, uses at most
+\begin{equation}\label{reply}
+               \max(0,n-\floor{nq}-2)
+\end{equation}
+points in each nonlight block. A positive entry is strictly below
+$n(1-q)-1$. We will also use this rule with an integer number of
+forbidden points no greater than $nq+2$.
+
+\step{Two known local results.}
+We give the exact forms needed.
+\begin{itemize}
+\item The asymmetric system of \cite[Lemma 2, the nine tiles]{cap}
+allows three rows with count $x$ and four with count $y$ in an
+$n$-point block if
+\[
+ 4y\le3n,\qquad 3x+4y\le4n,\qquad 6(n-x)-5y\ge0,\quad 6(n-x)-5y\ne1 .
+\]
+This is one fixed admissible system for all these counts.
+\item In the Fano system, label seven rows $1,\dots,7$ with lines
+the triples having bitwise xor zero. If the total count is at most
+$4n-2$ and the counts on every line sum to at most $2n$, the rows
+can be realized with each point missing a line
+\cite[Lemma 2]{three}. Two lines always intersect.
+\end{itemize}
+
+\begin{lemma}\label{costs}
+For every profile $A$ we have $\int r(a)>.75$, where
+\[
+ r(a)=\begin{cases}
+ 0 & a<.4,\\
+ \max(.75a,1.2a-.2)& a\ge.4.
+ \end{cases}
+\]
+Given two profiles with fractions $a,b$ satisfying
+$2a+b\le2$ and $a+2b\le2$ in each block, put
+\[
+ W(a,b)=\max(3a+1.5b-2,\ 3a+6b-5),\qquad
+ P(a,b)=\begin{cases} W(a,b)& W(a,b)\ge1/4,\\0& W(a,b)<1/4.\end{cases}
+\]
+Then $\int P(a,b)>.75$ and $\int P(b,a)>.75$.
+\end{lemma}
+\begin{proof}
+For the first test, if possible query $r(a)$ and let $B$ be the reply.
+Put $x=na,y=nb$. In a light block the asymmetric conditions above
+hold since $6(n-x)-5y\ge n/2$, and the counts are zero for $n\le2$.
+In a nonlight block with $a\ge.4$, the two terms in $r(a)$ give
+$3x+4y\le4n$ and $6(n-x)-5y>1$ by \eqref{reply} when $y>0$.
+When $a<.4$, $b\le.7$ gives $3x+4y\le4n$ and
+$6(n-x)-5y>.1n$. Equality to one would give $n<10$ and
+$y\equiv1\pmod6$. Thus $y=1$, $x=n-1$, incompatible with
+$a<.4$ and $b\le.7$. The case $y=0$ is immediate. The resulting
+seven rows contradict $P_7$.
+
+For the other test the hypotheses give $W\le1$. If $\int P(a,b)\le.75$,
+query $P(a,b)$ and let the reply supply row $Z$ in Lemma~\ref{integer}.
+With $x=na,y=nb$, the quantity $B$ there equals $n(1-W)$.
+In a nonlight block, zero count in $Z$ allows case 1.
+For positive count $z$ and $W\ge1/4$, \eqref{reply} gives $B-z>1$.
+For $W<1/4$ use $z\le n-2$ and case 3. Case 4 handles light blocks.
+The same system works in all blocks, giving seven edges without a
+two-point transversal. Interchange $A,B$
+to obtain the other assertion.
+\end{proof}
+
+\section{Two choices for the first query}
+Choose $A$ maximizing $\int g(a)$, where
+\[
+ g(t)=\min\left(.4,\max\left(\frac{t}{4},\frac{5t}{3}-\frac{47}{120}\right)\right).
+\]
+In each block use the row of this table specified by $a$.
+The two right columns give a lower and upper choice for the first query.
+\[
+\begin{array}{clcc}
+\toprule
+i&\text{range}&q_-&q_+\\\midrule
+1&0\le a<.4&.75a&.75a\\
+2&.4\le a\le.6&\max(.35,.75a)&\max(.35,.75a)\\
+3&.6<a\le.7&\max(.35,a-.3)&.75a\\
+\bottomrule
+\end{array}
+\]
+If $\int q_-\le.75$, take a convex combination $q$ of the two columns
+with $\int q=.75$. This exists since $q_+\ge.75a$.
+Call this case I. Otherwise take $q=.75a$ everywhere, case II.
+Let $B$ be the reply. Throughout,
+\begin{equation}\label{basic}
+ b\le1-q,\quad q\ge a/2,\quad q\ge a-.3,\quad
+ a+b\le1.3,\quad 2a+b\le2,\quad a+2b\le2.
+\end{equation}
+Indeed, $q\le.375$ on light blocks, and $a-.3\ge2a-1$.
+Set
+\begin{equation}\label{peak}
+ L=\begin{cases}a-.3&a>.6,\\ 2b-1& b>.65,\\0&\text{otherwise}.\end{cases}
+\end{equation}
+The first two conditions cannot coincide by \eqref{basic}.
+Thus $0\le L\le.4$ and $\max(.3,L)\ge\max(2a-1,2b-1,a-.3)$.
+
+\begin{lemma}\label{budget}
+In either case $\int L\le.75$.
+\end{lemma}
+\begin{proof}
+In case I use
+\begin{equation}\label{ineqI}
+ 41L+35P(b,a)+49r(a)+73\big(g(a)-g(b)\big)+123q
+ \le 204a-18b .
+\end{equation}
+In case II use
+\begin{equation}\label{ineqII}
+              10L+6P(a,b)+20q_-\le18a+9b .
+\end{equation}
+In case I integrate \eqref{ineqI} using Lemma~\ref{costs},
+the maximality of $\int g(a)$ and
+$.75(41+35+49+123)=186$. In case II integrate \eqref{ineqII} using $\int q_->.75$
+and $.75(10+6+20)=27$.
+
+Here are details for verifying the two pointwise inequalities.
+Work in the closed interval for each table row, extending the formulas
+from that row. Start with $0\le b\le.7$.
+In case I add $b\le.65$ in rows 2 and 3, $3a+4b\le4$ in row 2
+and $a+b\le1.3$ in row 3. Replace $q$ by the entry of $q_+$ in
+rows 1 and 2, and by $\min(.75a,1-b)$ in row 3.
+These are upper bounds. In case II add $3a+4b\le4$ in all rows.
+In row 3 of either case use $L=a-.3$.
+For the other rows in case II and row 1 in case I use
+$L=2b-1$ for $b\ge.65$ and zero otherwise. In row 2 in case I
+always use zero.
+
+For case I bound $P(b,a)$ above by the maximum of $0,3b+6a-5$
+and, only where $2a+4b\ge3$, $3b+1.5a-2$.
+In case II use $P(a,b)\le\max(0,W(a,b))$.
+Split each polygon as in the table below, also splitting \emph{every}
+case I polygon at $170b=47$ and $2a+4b=3$.
+The table reports the number of distinct vertices per row and the
+smallest right side minus left side at those vertices except $(0,0)$.
+At a jump take the larger upper bound.
+\[
+\begin{array}{cclrc}
+\toprule
+\text{case}& i&\text{additional split}&\text{vertices}&\text{minimum}\\\midrule
+\mathrm I &1&20b=13&11&47/680\\
+\mathrm I &2&40a=19&13&333/400\\
+\mathrm I &3&3a+4b=4&11&1/25\\
+\mathrm{II}&1&20b=13&6&11/10\\
+\mathrm{II}&2&20b=13&6&1/10\\
+\mathrm{II}&3&\text{none}&4&0\\\bottomrule
+\end{array}
+\]
+Indeed, on each piece the upper bound for the left side minus the
+right side is convex, extending each expression to its boundary.
+For $g(a)$ use a maximum of two affine functions up to $19/40$
+and a constant afterwards. For $-g(b)$ use $-b/4$ up to $47/170$
+and a maximum of two affine functions afterwards.
+The other terms are affine or maxima of affine functions on the stated pieces.
+Thus vertices suffice. The origin gives equality.
+The numbers follow by intersecting pairs of boundary lines and substituting.
+The accompanying \texttt{check.py} gives the rational arithmetic.
+\end{proof}
+
+\section{Completing the seven rows}\label{finish}
+Following \cite{cap}, put the seven profiles in Fano order
+$(D,C,A,B,A,B,A)$. The line types are $AAB$, $AAC$, $ABD$, $ACD$ and $BBC$.
+We arrange two more queries with budgets $u,v$ in $[0,1]$,
+each of integral at most $.75$, satisfying
+\begin{equation}\label{two}
+ u\ge L,\qquad \max(.3,u)+v\ge V:=3a+2b-2 .
+\end{equation}
+
+Set $F=\pos{V-\max(.3,L)}$ and set $R=\max(.3,L)$ if $F>0$,
+$R=L$ otherwise. We claim
+\begin{equation}\label{combined}
+              R+F\le 3a-2q+g(b)-g(a).
+\end{equation}
+For $F>0$ the left side is $V$. Put $t=1-q\ge.475$.
+We have $b\le t$ and $g(b)\ge.4-2(t-b)$.
+Indeed $g(b)=.4$ for $b\ge.475$ and
+$5b/3-47/120\ge.4-2(.475-b)$ below that point.
+Since $g(a)\le.4$, the claim follows.
+For $F=0$ the left side is $L$. We have $3a-2q-g(a)\ge0$
+since $g(a)\le1.5a$, with the case $q>.75a$ following instead
+from $a\ge.4$, $q=.35$, $g(a)\le.4$.
+When $b>.65$ use $g(b)=.4\ge L$.
+When $a>.6$ use $1.5a-.4\ge L$. This proves \eqref{combined}.
+
+Thus $\int(R+F)\le1.5$ by the choice of $A$ and $\int q=.75$.
+Also $V\le3a-2q\le a+.6\le1.3$, so $F\le1$.
+If $\int F\le.75$ use $u=L$, $v=F$ by Lemma~\ref{budget}.
+Otherwise put
+\[
+ \theta=.75/\int F,\qquad u=R+(1-\theta)F,\qquad v=\theta F .
+\]
+Then $1/2\le\theta<1$ and $R\le.4$, so these values lie in $[0,1]$.
+Their integrals meet the budgets, and both constructions give \eqref{two}.
+
+Take $C$ by querying $u$. Then $c\le1-\max(.3,u)$, including in light
+blocks since there $L=0$, $F\le.2$, $u\le.4$.
+Thus $3a+2b+c\le3+v$. For $D$ forbid the following number of points
+in each nonlight block and none elsewhere,
+\[
+                 \min\{n,\pos{3na+2nb+nc-3n+2}\}.
+\]
+It is at most $nv+2$, so a reply exists.
+All line bounds follow from \eqref{basic}, $d\le.7$ and the three lower
+bounds on $\max(.3,L)$ following \eqref{peak}.
+The total is at most $4n-2$ in each nonlight block unless the
+last query was truncated. In the truncated case $d=0$.
+If $b>0$, then $3a+2b+c<3a-2q+2+.7-2/n\le4-2/n$
+by \eqref{reply}. For $b=0$ use $3a+c\le2.8$ when $n\ge2$,
+and all counts vanish for $n=1$. In light blocks use
+$7\floor{n/2}\le4n-2$ for $n\ge3$, with zero counts otherwise.
+The Fano realization now contradicts $P_7$, proving Theorem~\ref{main}.
+\hfill$\square$
+
+\step{Attribution.}
+Lidia L\'opez Sanz initiated and directed the project.
+OpenAI Codex (GPT-6) developed the mathematical argument, text and programs.
+The block framework, asymmetric test, Fano realization and method for
+sharing the last two budgets are credited above. The proof uses only
+the two stated local results from the earlier work.
+
+\begin{thebibliography}{5}\small
+\bibitem{problem} T. F. Bloom,
+\href{https://www.erdosproblems.com/644}{Erd\H os problem 644}.
+See also the \href{https://erdosproblemaday.com/problem/644}{problem tracker}.
+\bibitem{plasma} Plasma AI,
+\href{https://github.com/plasma-ai/erdos/blob/14395a4a7365b2a9884b34bd8436f879cf6b9974/wiki/research/erdos_644/block_profile_families.md}
+{Block profile families}. Research notes on problem 644.
+\bibitem{moreno} F. Moreno Ruiz,
+\href{https://github.com/f3rnandomoreno/erdos-644-transversal-bounds/blob/master/profiles/profiles.tex}
+{Integer bounds for local transversals in block families}. December 2026.
+\bibitem{cap} J. C. Osorio Oviedo,
+\href{https://github.com/osvo/erdos-644-three-blocks/blob/d530ffd12dd67ba0d6aef52f5e0b1e4c458908b2/cap/cap644.tex}
+{Seven-edge transversals above two-thirds occupancy}.
+28 December 2026. See the asymmetric system and the proof of its integer test.
+\bibitem{three} J. C. Osorio Oviedo,
+\href{https://github.com/osvo/erdos-644-three-blocks/blob/af7ad4a9e9bd52f271ec91a11d7d71d00075d742/threeblocks.tex}
+{Seven edges in three arbitrary blocks}. December 2026.
+\end{thebibliography}
+\end{document}
