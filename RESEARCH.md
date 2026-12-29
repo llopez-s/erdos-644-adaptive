@@ -12,6 +12,18 @@ $$
 
 Only the upper bound is claimed as a contribution. The lower bound comes from the complete family. Both questions remain open in this work.
 
+## A gap above one third, 29 December 2026
+
+[Proof](exchange/paper.pdf) · [Reproduction](exchange/README.md)
+
+The [threshold note](threshold/paper.pdf) left open a limiting triple $(2,2,1)$, in units of $k/6$. The new result rules out all limiting profiles with maximum $2$ under $\liminf 6\tau/k\ge5$. Moreover, if the middle entry equals $2$ and the largest $x$ is below $8/3$, the smallest is in $[1,x-1]$.
+
+**An obstacle and its repair.** Three doubles of total size $5$ cannot all be kept in a limiting request. If a double meets the reply in even one point, its opposite side still matters. Protect the two large doubles and keep both possible negligible traces in the analysis of a fifth member. Distribute their partner sets in the last two blocks. The resulting containment suffices to identify the exterior part after an exchange. In the two exchanges the allowed errors lie in disjoint sets, keeping the final triple exactly free of a common point.
+
+**Checks and scope.** Two adversarial AI readings examined the main argument, the second also covering the last lemma. The first prompted clarification of the middle-entry test, the size of the exchanged trace and the strict margins in the splits. The program checks local covers and linear implications. These checks do not certify priority or replace independent human review.
+
+**Next step.** With unequal large intersections, spending the whole budget in the doubles can leave a substantial part of one double unrequested. Determine how the two possible orientations constrain each other. The unrestricted coefficient and the limit question are still open.
+
 ## Pairs with a fixed union, 29 December 2026
 
 [Proof](sections/paper.pdf) · [Reproduction](sections/README.md)

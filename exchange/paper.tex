@@ -1,0 +1,310 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=25mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,xcolor,fancyhdr,microtype}
+\usepackage[unicode,colorlinks,hypertexnames=false]{hyperref}
+\definecolor{ink}{HTML}{143B55}
+\definecolor{sea}{HTML}{0B665D}
+\hypersetup{linkcolor=ink,urlcolor=sea,citecolor=sea,
+ pdftitle={Separating the largest intersection from one third},
+ pdfauthor={OpenAI Codex (GPT-6), project directed by Lidia López Sanz}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\textsc{A gap above one third}}
+\fancyhead[R]{\small\color{ink}Erd\H os problem 644}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\newcommand{\pos}[1]{(#1)_+}
+\newcommand{\step}[1]{\par\smallskip\noindent\textbf{#1}\enspace}
+\newcommand{\HH}{\mathcal H}
+\DeclareMathOperator{\supp}{supp}
+\setlength{\emergencystretch}{1.2em}
+\allowdisplaybreaks[2]
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\small\color{sea}\sffamily ERD\H OS PROBLEM 644\quad / \quad TRANSVERSALS\quad / \quad 29 DECEMBER 2026\par}
+\vspace{1em}
+{\LARGE\color{ink}\bfseries Separating the largest intersection\\[3pt]
+from one third\par}
+\vspace{0.9em}
+{\normalsize Project directed by Lidia L\'opez Sanz\par}
+{\small Mathematical work and software by OpenAI Codex (GPT-6)\par}
+\end{center}
+
+\begin{abstract}
+Let every seven members of a family of \(k\)-sets admit a transversal
+of at most two points. If \(k\) is large and the transversal number
+of the whole family is at least \((5/6-o(1))k\), every triple
+with empty common intersection has two members meeting in at least
+\((1/3+\delta)k\) points, for some absolute \(\delta>0\).
+The key is a rigidity statement. When the two largest intersections
+are asymptotic to \(k/3\), an exchange on one side preserves a whole
+private part in the limit. Two such exchanges give incompatible sizes.
+\end{abstract}
+
+\section{Statement and limit convention}
+A transversal meets every edge. Its minimum cardinality is \(\tau\).
+Assume \(P_7\), so any seven edges, allowing repetitions, admit a
+transversal of at most two points. Call a triple \emph{good} if its
+common intersection is empty. Its profile lists the three pairwise
+intersection sizes in decreasing order, with ties allowed.
+\begin{theorem}\label{main}
+There are \(\eta,\delta>0\) and \(k_0\) such that, if \(k\ge k_0\),
+a \(k\)-uniform family with \(P_7\) and \(\tau\ge(5/6-\eta)k\)
+has no good triple with all three pairwise intersections of
+cardinality at most \((1/3+\delta)k\).
+\end{theorem}
+Together with~\cite{threshold} this puts the minimum largest intersection
+of a good triple strictly above \(k/3\) by a positive fraction,
+while keeping it at most \((5/12+o(1))k\) as
+\(k\to\infty\) and \(\liminf\tau/k\ge5/6\).
+The statement also holds for the convention testing only seven distinct
+edges, since one can take \(\eta\) small and \(k_0\) large so that
+\(\tau>6\). Our result concerns Erd\H os problem 644~\cite{ep}.
+We obtain no strict improvement on the unrestricted upper
+coefficient \(5/6\).
+
+Suppose Theorem~\ref{main} fails. Choose a sequence with \(k\to\infty\)
+and \(\liminf6\tau/k\ge5\), with good triples whose largest entry
+in units of \(k/6\) has limsup at most \(2\). Use
+\(AB=A\cap B\) and write \(\abs A\) for the limit of \(6\#A/k\),
+passing to subsequences as needed. Empty intersections and avoidance
+in requests below hold exactly unless explicitly qualified.
+Sets \emph{agree in the limit} if their symmetric difference has
+limiting size zero.
+\newpage
+A request of limiting cost at most \(5\) has an edge missing it,
+called a reply, after trimming a vanishing mass if necessary.
+Any designated portion of limiting size strictly below \(5\)
+can be kept in the request. For \(j\) fixed edges with empty common
+intersection we cannot cover all pairs hitting them by \(7-j\)
+blocks of limiting sizes strictly below \(5\). Indeed, if each
+such pair lies together in a block, adding a reply per block would
+contradict \(P_7\). Splits between blocks are valid with strict
+margins by rounding region counts, retaining every point.
+A region of vanishing size with a nonempty set of partners can
+still require all of those partners to occur in the blocks.
+
+We use two tests from~\cite[Lemma 2]{op}. For any limiting good
+profile with entries \(u,v,w\) in any order,
+\begin{align}
+ u+v+w-5 &\le \pos{2u-4}+\pos{2v-4}+\pos{2w-4}
+            &&\text{if }\max(u,v,w)<4, \tag{S}\label{s}\\
+ \text{at least two entries}&\text{ are at least }2
+            &&\text{if }\max(u,v,w)<8/3. \tag{M}\label{m}
+\end{align}
+In particular the chosen triple has limiting profile
+\((2,2,z)\), \(0\le z\le1\). We work with \emph{any} such triple.
+
+\section{Three blocks}
+Name the edges \(B,C,E\), and decompose them into disjoint regions
+\[
+ P=BC,\quad X=BE,\quad Z=CE,\qquad
+ B=P\cup X\cup U,\quad C=P\cup Z\cup W,\quad E=X\cup Z\cup D.
+\]
+Thus \(\abs P=\abs X=\abs U=2,\ \abs Z=z,\ \abs W=\abs D=4-z\).
+We recall three assignments for four edges from~\cite[Section 2]{sixth}.
+For a good triple label its doubles \(P_i\) and its opposite
+private parts \(Q_i\), with sizes \(p,q,r\) for the doubles.
+If a fourth edge misses \(P_2,P_3\) and meets \(P_1,Q_1,Q_2,Q_3\)
+in \(H,A,F,G\), of sizes \(h,a,f,g\), the pairs to cover are
+\[
+ H\times(P_2\cup P_3\cup Q_1),\quad (P_1\setminus H)\times A,
+ \quad P_2\times F,\quad P_3\times G .
+\]
+Here \(12\) means use blocks 1 and 2, and slashes allow splitting.
+\[
+\begin{array}{c|cccccccc}
+ &H&P_2&P_3&A&Q_1\setminus A&F&G&P_1\setminus H\\ \hline
+ \mathrm{I}&123&1&2&3&1/2/3&1&2&3\\
+ \mathrm{II}&12&13&1&2&1/2&1/3&1&2\\
+ \mathrm{III}&12&13/23&1&2&1/2&3&1&2
+\end{array}
+\]
+Put \(t=h+g\). Assuming \(p+a<5\), the following suffice for a fit.
+\begin{align*}
+ \mathrm{I}\quad &q+h+f<5,\quad r+t<5,\quad p+t+h+f<9,\\
+ \mathrm{II}\quad &q+r+t<5,\quad p+t<4,\quad
+          2q+r+t+f<10,\quad p+q+t+f<9,\\
+ \mathrm{III}\quad &r+t<5,\quad q+f<5,\quad p+t<4.
+\end{align*}
+These follow by adding the loads. In II put the two splittable
+regions into blocks 2 and 3 as far as possible before using block 1.
+\newpage
+\section{Rigidity of the exterior part}
+\begin{lemma}\label{three}
+Every edge \(R\) missing \(P,X\) satisfies \(\abs{CR},\abs{ER}\ge3\).
+Moreover \(z=1\).
+\end{lemma}
+\begin{proof}
+Suppose \(\abs{CR}<3\). Write
+\(w=\abs{WR},\ v=\abs{DR},\ u=\abs{UR}\).
+First let \(w<2\). Give \(Z\) mask \(12\), \(P\) mask \(13\),
+\(X\) and \(WR\) mask \(2\), \(U\) options \(1/2\),
+and \(DR\) options \(1/3\).
+This covers the four products with \((P_1,P_2,P_3)=(Z,P,X)\).
+The initial loads \(2+z,2+z+w,2\) are strictly below \(5\).
+The two splittable sizes \(2,v\) fit by filling blocks 2 and 3 first,
+reserving a small positive margin below \(5\) throughout.
+Indeed \(2+2z+4+w<10,\ 4+z+v<10\), and
+\(8+2z+w+v<15\) since \(v\le4-z\).
+
+If \(w\ge2\) then \(u+v\le4\). Use the same order of doubles.
+Here \(p+a=z+u\le3,\ t=\abs{CR}<3\).
+For \(v<3\) row III fits.
+For \(v\ge3\) we have \(u\le1\). Modify the first assignment by
+giving \(Z\setminus R\) and \(UR\) mask \(1\), leaving \(ZR\)
+in both blocks 1 and 2. This still covers all pairs.
+Writing \(c=\abs{CR}\), the initial loads are now \(2+z+u,2+c,2\).
+The remaining regions \(U\setminus R,DR\) can be split as before,
+since \(6+z+c<10,\ 4+z+u+v<10,\ 8+z+c+v<15\).
+Thus \(\abs{CR}\ge3\), and symmetry gives the other bound.
+
+Request \(P,X,Z\), retaining \(P,X\). The reply meets \(Z\) in
+limiting size zero. If \(z<1\), it misses \(Z\) exactly and
+its contacts with \(D,W\) are both \(3\), leaving \(\abs{UR}=0\).
+The pairs are \(P\times DR,\ X\times WR,\ Z\times UR\).
+Use \(P\) with all but a small positive mass of \(DR\),
+and \(X\) with all but the same mass of \(WR\).
+Put \(P,X,Z,UR\) with both remainders in the last block,
+which fits since \(4+z<5\). This proves \(z=1\).
+\end{proof}
+
+\begin{lemma}\label{outside}
+Suppose \(B,C,E'\) is another good triple with
+\(\abs{BE'}=2\), with \(X'=BE'\) agreeing in the limit with \(X\),
+and with \(Z'=CE'\) contained in \(W\) and of limiting size \(1\).
+Then \(D'=E'\setminus(B\cup C)\) agrees in the limit with \(D\).
+\end{lemma}
+\begin{proof}
+Request \(P,X,Z\), retaining \(P,X\), and call the reply \(F\).
+Lemma~\ref{three} implies that \(F\) agrees with \(D\cup W\)
+in the limit. The sets \(ZF,UF\) have vanishing size
+and \emph{may be nonempty}.
+
+Fix \(0<\lambda<1\). Request \(P,X,X',ZF,UF\) and also
+mass \(1-\lambda\) in \(Z'\) and mass \(\lambda\) in \(D\).
+This costs \(5\) in the limit. Retain the five whole sets,
+of combined size \(4\), and let \(S\) be a reply.
+For \(B,C,E,F,S\) the only pairs to cover are in
+\[
+ P\times DFS,\qquad X\times WFS,\qquad
+ ZF\times US,\qquad UF\times ZS.
+\]
+Indeed \(F\) misses \(P,X\), and \(S\) misses \(P,X,ZF,UF\).
+\newpage
+Use one block for each of the first two products. Both loads
+are strictly below \(5\), since the request took positive masses in
+\(D,W\), each of size \(3\). Include \(ZF,UF\) in both blocks.
+If \(\abs{DS}+\abs{WS}+\abs{US}+\abs{ZS}<6\), we could split
+\(US,ZS\) freely to finish with both loads strictly below \(5\).
+Hence \(S\) is contained in \(B\cup C\cup D\) up to vanishing mass.
+By Lemma~\ref{three} applied to \(B,C,E'\), we have
+\(\abs{E'S}\ge3\). Since \(S\) misses \(X'\) and
+\(\abs{Z'S}\le\lambda\), we obtain
+\(\abs{D'D}\ge\abs{D'S}\ge3-\lambda\).
+The left hand side was fixed before choosing \(\lambda\).
+Taking arbitrarily small \(\lambda\) proves the claim.
+\end{proof}
+
+\section{Two exchanges}
+Choose disjoint parts \(U_1,U_2\) of \(U\), both of size \(1/2\).
+We construct an edge \(E'\) as in Lemma~\ref{outside} with
+\(BE'\subseteq X\cup U_1\) exactly.
+For \(0<\xi<1/4\) request \(P,Z\), a mass \(\xi\) in each
+of \(X,W\), and all of \(U\) except mass \(2\xi\) in \(U_1\).
+Retain \(P,Z,U\setminus U_1\) in this request of limiting cost \(5\).
+For a reply \(R\) write
+\[
+ a=\abs{BR}\le2+\xi,\qquad c=\abs{CR}\le3-\xi,\qquad
+ h=\abs{XR}\le2-\xi,\qquad v=\abs{DR}.
+\]
+The triple \(B,C,R\) is good. Use the rows from Section 2 for
+\(B,C,E,R\) in order \((X,P,Z)\), so the variables \(a,f,t\)
+of that table are now \(c,v,a\), respectively.
+Row I gives \(h+v\ge3\), since otherwise
+\(2+c<5,\ 1+a<5,\ 2+a+h+v<9\).
+If \(a,c\ge2\), test~\eqref{s} gives \(a+c\ge5\).
+Then \(v\le1\), contradicting \(h+v\ge3\).
+If \(a<2\), then \(c\ge2\), since otherwise~\eqref{m} fails.
+Now \(a+v\le6-c\le4\), so row II fits:
+\[
+ 3+a<5,\qquad 2+a<4,\qquad 5+a+v<10,\qquad 4+a+v<9 .
+\]
+Thus \(2\le a\le2+\xi,\ c<2\), and \(c\le a-1\) by~\eqref{s}.
+
+Let \(\xi\downarrow0\) on a diagonal subsequence. The resulting
+edge sequence \(E'\) has \(BE'\) agreeing with \(X\) in the limit
+since \(h\ge a-2\xi\ge2-2\xi\),
+and \(CE'\subseteq W\) with size at most \(1\).
+Lemma~\ref{three} gives \(\abs{CE'}=1\).
+By Lemma~\ref{outside}, its private part agrees with \(D\) in the limit.
+\newpage
+Interchange \(E,C\) and repeat, using \(U_2\). We obtain \(C'\)
+with \(BC'\subseteq P\cup U_2\), agreeing with \(P\) there in the limit,
+\(EC'\subseteq D\) of size \(1\), and private part
+\(C'\setminus(B\cup E)\) agreeing with \(W\) in the limit.
+All statements about \(E'\) persist. To spell out the diagonal
+convention, for each fixed \(\xi\) we pass to a subsequence realizing
+the asserted limiting bounds and choose an index large enough for
+errors below \(\xi\), successively increasing the indices.
+Exact containments are imposed at each index.
+
+The triple \(B,C',E'\) is good because its two traces in \(B\)
+are disjoint. Away from \(B\), the two edges agree in the limit
+with \(W\cup EC'\) and \(D\cup CE'\), respectively.
+They therefore meet in size \(2\), one unit on each side.
+The profile \((2,2,2)\) contradicts~\eqref{s}.
+This proves Theorem~\ref{main}.\hfill\(\square\)
+
+\section{Unequal intersections}
+The same type of assignment gives a restriction on the remaining
+profiles. Work along any sequence with \(k\to\infty\),
+\(P_7\) and \(\liminf 6\tau/k\ge5\).
+\begin{lemma}\label{unequal}
+For a limiting good profile \(x\ge y\ge z\) with
+\(x<8/3,\ x+y<5\) and \(x>2y-2\), we have \(z\ge3-y\).
+In particular, for \(y=2,\ x<8/3\), we have \(1\le z\le x-1\).
+\end{lemma}
+\begin{proof}
+Test~\eqref{m} gives \(y\ge2\). Use the notation of Section 2
+with \(\abs P=y,\ \abs X=x,\ \abs U=6-x-y\).
+Suppose \(z<3-y\). Request \(X,U,Z\), a mass \(2y-4+\xi\)
+in \(P\), and \(3-y-z-\xi\) in \(D\), for small fixed \(\xi>0\).
+The cost is \(5\) and the first three sets can be kept.
+For a reply \(R\) put \(h=\abs{PR},a=\abs{DR},f=\abs{WR}\).
+Then \(h\le4-y-\xi<2,\ a\le3-x+y+\xi<5-y\).
+The triple \(B,E,R\) is good with entries \(x,h,a\),
+so \(a<2\) would contradict~\eqref{m}.
+Consequently \(h+f\le4\).
+
+Use order \((P,X,Z)\) in Section 2. Since \(UR\) is empty,
+give \(PR\) mask \(12\), \(P\setminus R\) and \(DR\) mask \(2\),
+\(X\) mask \(13\), \(WR\) options \(1/3\),
+and \(Z,D\setminus R\) options \(1/2\).
+The initial loads \(x+h,y+a,x\) are strictly below \(5\).
+The two splits fit since
+\[
+ 6+y+h<10,\quad 2x+h+f<10,\quad
+ 6+x+y+h+f<15 .
+\]
+This contradiction proves the bound. For \(y=2\), Theorem~\ref{main}
+excludes \(x=2\). Test~\eqref{s} gives \(z\le x-1\).
+\end{proof}
+
+\begin{thebibliography}{4}
+\bibitem{ep} T.~F. Bloom, \href{https://www.erdosproblems.com/644}{Erd\H os Problem 644}.
+\bibitem{sixth} L.~L\'opez Sanz (project direction) and OpenAI Codex,
+\href{https://github.com/llopez-s/erdos-644-adaptive/tree/98bdf0d6efc6e90876e62e7dfcb836343702263d/sixth}{A \(5/6\) bound for uniform families with property \((7,2)\)}, 28 December 2026.
+\bibitem{op} Same authors,
+\href{https://github.com/llopez-s/erdos-644-adaptive/tree/98bdf0d6efc6e90876e62e7dfcb836343702263d/opposite}{Opposite requests and three intersecting edges}, 29 December 2026.
+\bibitem{threshold} Same authors,
+\href{https://github.com/llopez-s/erdos-644-adaptive/tree/98bdf0d6efc6e90876e62e7dfcb836343702263d/threshold}{An unavoidable triple at the five-sixths bound}, 29 December 2026.
+\end{thebibliography}
+\end{document}

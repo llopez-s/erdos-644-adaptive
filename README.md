@@ -2,7 +2,7 @@
 
 **Partial result on [Erdős Problem 644](https://www.erdosproblems.com/644) · 29 December 2026**
 
-[Main result (PDF)](sixth/paper.pdf) · [Verification guide](sixth/README.md) · [Numerical statement in Lean](sixth/Statement.lean) · [Eight local edges](eight/paper.pdf) · [Eight prescribed edges](obstruction/paper.pdf) · [Almost cores](cores/paper.pdf) · [Ordered chains](chains/paper.pdf) · [First paper](paper.pdf) · [Seven-tenths occupancy](seven-tenths/paper.pdf) · [Shattered traces](shattering/paper.pdf) · [Opposite requests](opposite/paper.pdf) · [An unavoidable triple](threshold/paper.pdf) · [Projected traces](projection/paper.pdf) · [Fractional transversals](fractional/paper.pdf) · [Reallocating queries](reallocation/paper.pdf) · [Six exact lines](six-lines/paper.pdf) · [Dense blocks](density/paper.pdf) · [Parity layers](parity/paper.pdf) · [Pairs with a fixed union](sections/paper.pdf) · [Research notes](RESEARCH.md) · [Problem tracker](https://erdosproblemaday.com/problem/644)
+[Main result (PDF)](sixth/paper.pdf) · [Verification guide](sixth/README.md) · [Numerical statement in Lean](sixth/Statement.lean) · [Eight local edges](eight/paper.pdf) · [Eight prescribed edges](obstruction/paper.pdf) · [Almost cores](cores/paper.pdf) · [Ordered chains](chains/paper.pdf) · [First paper](paper.pdf) · [Seven-tenths occupancy](seven-tenths/paper.pdf) · [Shattered traces](shattering/paper.pdf) · [Opposite requests](opposite/paper.pdf) · [An unavoidable triple](threshold/paper.pdf) · [Projected traces](projection/paper.pdf) · [Fractional transversals](fractional/paper.pdf) · [Reallocating queries](reallocation/paper.pdf) · [Six exact lines](six-lines/paper.pdf) · [Dense blocks](density/paper.pdf) · [Parity layers](parity/paper.pdf) · [Pairs with a fixed union](sections/paper.pdf) · [A gap above one third](exchange/paper.pdf) · [Research notes](RESEARCH.md) · [Problem tracker](https://erdosproblemaday.com/problem/644)
 
 Suppose every subfamily of at most seven edges in a $k$-uniform hypergraph has a transversal of at most two points. For every integer $k \ge 1$ the sixth note gives
 
@@ -22,6 +22,12 @@ Taking all $k$-subsets on $\lceil7k/4\rceil-1$ points gives a lower leading coef
 | [Third](seven/paper.pdf) | $\lceil 67k/80\rceil+1$ | Cutting three intersections while covering a prescribed trace of an earlier reply |
 | [Second](supplement/paper.pdf) | $\lceil 346k/413\rceil+1$ | Two gaps in the intersection sizes and a simultaneous restriction on three contacts |
 | [First](paper.pdf) | $\lceil 31k/37\rceil+1$ | Coordinated choices of disjoint and nested traces and a pair of static and adaptive tests |
+
+## A gap above one third, 29 December 2026
+
+[Paper](exchange/paper.pdf) · [Verification guide](exchange/README.md)
+
+For some absolute $\eta,\delta>0$ and all large $k$, if $\tau\ge(5/6-\eta)k$, **every** triple with empty common intersection has two members sharing more than $(1/3+\delta)k$ points. This strengthens the lower endpoint in the [earlier triple analysis](threshold/paper.pdf). The proof uses two exchanges that preserve the exterior part in the limit. The unrestricted $5/6$ bound is unchanged.
 
 ## Pairs with a fixed union, 29 December 2026
 
