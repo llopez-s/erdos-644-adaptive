@@ -1,0 +1,334 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=25mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,xcolor,fancyhdr,microtype}
+\usepackage[unicode,colorlinks,hypertexnames=false]{hyperref}
+\definecolor{ink}{HTML}{143B55}
+\definecolor{sea}{HTML}{0B665D}
+\hypersetup{linkcolor=ink,urlcolor=sea,citecolor=sea,
+ pdftitle={Dense blocks in the seven-edge transversal problem},
+ pdfauthor={OpenAI Codex (GPT-6), project directed by Lidia López Sanz}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\textsc{Dense blocks}}
+\fancyhead[R]{\small\color{ink}Erd\H os problem 644}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\newcommand{\pos}[1]{(#1)_+}
+\newcommand{\step}[1]{\par\smallskip\noindent\textbf{#1}\enspace}
+\newcommand{\HH}{\mathcal H}
+\DeclareMathOperator{\supp}{supp}
+\setlength{\emergencystretch}{1.2em}
+\allowdisplaybreaks[2]
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\small\color{sea}\sffamily ERD\H OS PROBLEM 644\quad / \quad TRANSVERSALS\quad / \quad 29 DECEMBER 2026\par}
+\vspace{1em}
+{\LARGE\color{ink}\bfseries Dense blocks in the seven-edge\\[3pt] transversal problem\par}
+\vspace{0.9em}
+{\normalsize Project directed by Lidia L\'opez Sanz\par}
+{\small Mathematical work and software by OpenAI Codex (GPT-6)\par}
+\end{center}
+
+\begin{abstract}
+Let every seven members of a family of \(k\)-sets admit a transversal
+of at most two points. If on some \(w\ge 7k/4\) points the family
+contains a fraction \(\exp(-o(k))\) of all \(k\)-sets, we show that
+its transversal number is at most \((3/4+o(1))k\). For \(w\ge 2k\)
+we obtain \((1/2+o(1))k\). The bound covers the entire family,
+including members disjoint from the block. The argument uses
+reverse hypercontractivity and a rearrangement of four witnesses
+that preserves their traces on a fifth member.
+\end{abstract}
+
+\section{Main statements}
+Let \(\HH\) be a nonempty family of \(k\)-sets on \(V\), \(k\ge1\).
+Write \(\tau\) for the least size of a set meeting all members and
+assume \(P_7\), meaning that any seven members, with repetitions
+allowed, can be met by at most two points. In particular \(\tau\le2k\),
+by taking the union of a maximal disjoint subfamily.
+All logarithms are natural.
+
+\begin{theorem}\label{block}
+If \(W\subseteq V\) has finite size \(w\ge k\) and
+\(\abs{\HH\cap\binom Wk}=\delta\binom wk\), with \(\delta>0\), then
+\[
+  \tau \le 1+\frac k2+\pos{2k-w}
+                +4\big(k^2\log(8/\delta)\big)^{1/3}.
+\]
+\end{theorem}
+
+Thus if \(\tau\ge (3/4+\varepsilon)k+1\) for fixed \(\varepsilon>0\),
+every block of at least \(7k/4\) points has density at most
+\(8\exp(-\varepsilon^3 k/64)\). In the other direction the complete
+family on \(\ceil{7k/4}-1\) points has \(P_7\) and
+\(\tau=\ceil{7k/4}-k\). Indeed some point belongs to at least five
+of any seven members and any two members intersect. Adding one unused
+point gives a block of positive limiting density at the threshold.
+This proves sharpness of the leading \(3/4\) under the density
+hypothesis. It leaves open both general questions of Erd\H os
+problem 644~\cite{ep}.
+
+\begin{theorem}\label{cube}
+Let \(T,U\subseteq V\) be disjoint finite sets, \(m=\abs U\).
+For a uniform random subset \(X\subseteq U\), put
+\[
+ \alpha=\Pr(T\cup X\text{ contains a member of }\HH).
+\]
+If \(\alpha>0\), then
+\[
+ \tau\le 1+\abs T+\frac k2+
+                 \frac52\big(m^2\log(4/\alpha)\big)^{1/3}.
+\]
+\end{theorem}
+\newpage
+\begin{proof}[Proof of Theorem~\ref{block} from Theorem~\ref{cube}]
+If \(w>2k\), take a \(2k\)-subset of \(W\) with density at least
+\(\delta\), which exists by averaging. Thus take \(w\le2k\).
+Choose \(T\subseteq W\) of size \(2k-w\) so that at least
+a fraction \(\delta\) of the \(k\)-sets in \(W\) containing \(T\)
+belong to \(\HH\), again by averaging. Put \(U=W\setminus T\).
+A fair subset of \(U\) has size at least \(m/2=w-k\) with
+probability at least \(1/2\). Given this event a uniform
+\((w-k)\)-subset of it is uniform in \(U\). Thus \(\alpha\ge\delta/2\).
+Use \(m\le 2k\) and \(5\cdot 2^{2/3}/2<4\).
+\end{proof}
+
+The erdos644 project~\cite{sr} studies blocks on which \emph{every} subset
+of a specified size contains a member, and uses the Fano plane
+to certify failure of \(P_7\). Here entire parts of a block can
+contain no member. For instance its internal family could consist
+of sets containing one fixed point. The proof will use a member
+avoiding certain forced points, wherever in \(V\) that member lies.
+
+\section{Four witnesses and one more member}
+A witness is any set containing a member. Take four witnesses
+\(A,B,C,D\) and write
+\[
+ I_1=(A\cap B)\cup(C\cap D),\quad
+ I_2=(A\cap C)\cup(B\cap D),\quad
+ I_3=(A\cap D)\cup(B\cap C).
+\]
+Put \(b=\tau-1\). Every set of size at most \(b\) misses a member.
+
+\begin{lemma}\label{finish}
+There is no \(F\in\HH\) disjoint from \(I_1\) with
+\[
+ \abs{I_2},\abs{I_3}\le b,\qquad
+ \abs{I_2}+\abs{I_3}+\abs{F\setminus(I_2\cup I_3)}\le 2b.
+\]
+\end{lemma}
+\begin{proof}
+Distribute the last difference between \(I_2,I_3\) within the two
+capacities, then take members \(G,H\) missing the respective
+enlargements. No point lies in all three sets on any of the lines
+\[
+ ABF,\ CDF,\ ACG,\ BDG,\ ADH,\ BCH,\ FGH .
+\]
+These are the lines of the Fano plane. Every two-colouring of
+the labels has a monochromatic line. Indeed if all lines were
+mixed, each would have one same-colour pair, giving seven such
+pairs, whereas the two colour classes give at least nine and
+each pair lies on exactly one line. Two points meeting all seven
+sets would give such a colouring by assigning each label a
+point that meets it. Taking members inside the four witnesses
+now contradicts \(P_7\).
+\end{proof}
+
+\step{An immediate bound.}
+For a finite witness \(J\), one has \(\tau\le1+\abs J+k/2\).
+Otherwise take all four witnesses equal to \(J\) and choose \(F\)
+missing \(J\), in contradiction to Lemma~\ref{finish}.
+\newpage
+\section{Complementary pairs of witnesses}
+For a subset of a cube, density denotes its uniform probability.
+An overbar on a set denotes complement in its coordinate set.
+We use two elementary facts about independent bits.
+
+\step{Concentration.}
+A function of \(s>0\) independent bits changing by at most one
+per bit has either one-sided tail at distance \(a\ge0\)
+from its mean bounded by \(\exp(-2a^2/s)\).
+Indeed the successive differences of the conditional means
+when revealing bits have conditional mean zero and lie in
+intervals of length one. Their conditional log moment generating
+functions are bounded by \(\lambda^2/8\), since their second
+derivatives are variances under exponential tilts, at most
+\(1/4\). Iterate and use the exponential Markov bound with
+\(\abs\lambda=4a/s\). In particular the mean Hamming distance
+of a uniform point to a family of density \(c>0\) is at most
+\(\sqrt{s\log(1/c)/2}\), by the lower tail at zero. This last
+claim also holds for \(s=0\).
+
+\begin{lemma}\label{orientation}
+Take disjoint finite sets \(J,N\). Suppose
+\(\mathcal R\subseteq 2^N\) has density \(\rho>0\) and for each
+\(Z\in\mathcal R\) both \(J\cup Z\) and \(J\cup\overline Z\)
+are witnesses. Then
+\[
+ b < \abs J+k/2+\sqrt{2\abs N\log(8/\rho)}.
+\]
+\end{lemma}
+
+\begin{proof}
+Suppose \(b\) is at least the right side. Choose \(F\in\HH\)
+missing \(J\). Put \(P=F\cap N,\ Q=N\setminus P,\ f=\abs P,\ s=\abs Q\).
+Close \(\mathcal R\) under complements, retaining \(\rho\)
+as a lower bound. For \(x\subseteq P\), let
+\(\mathcal K_x=\{z\subseteq Q:x\cup z\in\mathcal R\}\).
+Let \(\beta\) be the largest fibre density and fix a trace \(x\)
+attaining it. Then \(\beta\ge\rho\). The fraction \(q\) of traces
+with fibre density at least \(\rho/2\) satisfies
+\[
+  \rho\le q\beta+(1-q)\rho/2,\qquad q\ge\rho/(2\beta).
+\]
+Also \(\mathcal K_{\bar x}=\{\bar z:z\in\mathcal K_x\}\), and likewise
+for all other traces. There is a trace \(y\), possibly equal to \(x\),
+with fibre density at least \(\rho/2\) and
+\[
+ \big|\abs{x\mathbin{\triangle}y}-f/2\big|
+ \le t=\sqrt{f\log(8\beta/\rho)/2}.
+\]
+Indeed the distance to \(x\) for a uniform trace is binomial
+and the two tails together have probability at most
+\(\rho/(4\beta)<q\) when \(f>0\). For \(f=0\) use the empty trace.
+
+We want the four witnesses to contain \(J\), to have traces
+\(x,\bar x,y,\bar y\) on \(P\), and on \(Q\) to approximate
+\(u,u,\bar u,\bar u\), respectively. We charge only added points.
+Write \(a_{\mathcal K}(u)=\min_{z\in\mathcal K}\abs{z\setminus u}\).
+For \(\overline{\mathcal K}=\{\bar z:z\in\mathcal K\}\),
+\[
+ a_{\mathcal K}(u)+a_{\overline{\mathcal K}}(\bar u)
+ \le \min_{z\in\mathcal K}\abs{z\mathbin{\triangle}u}.
+\]
+This follows by testing \(z\) and its complement together.
+\newpage
+For uniform \(u\), replacing \(\bar u\) by \(u\) in the second
+summand leaves its expectation unchanged. Apply this estimate
+to \(\mathcal K_x,\mathcal K_y\) and use the mean distance bound.
+With \(h_x=\sqrt{s\log(1/\beta)/2}\) and
+\(h_y=\sqrt{s\log(2/\rho)/2}\), there is some \(u\) for which
+\[
+ a_{\mathcal K_x}(u)+a_{\mathcal K_{\bar x}}(u)+
+ a_{\mathcal K_y}(\bar u)+a_{\mathcal K_{\bar y}}(\bar u)
+ \le h=h_x+h_y.
+\]
+Choose the four minimizers separately to complete \(A,B,C,D\)
+on \(Q\), with no points outside \(J\cup N\).
+Now \(I_1\) misses \(F\) since the two traces in each pair
+on \(P\) are disjoint. On \(P\) the sets \(I_2,I_3\) partition
+the points according to agreement and disagreement of \(x,y\).
+They each contain \(J\). On \(Q\) neither can contain a point
+unless it was added in at least one of the four approximations.
+Thus
+\[
+ \max(\abs{I_2},\abs{I_3})\le\abs J+f/2+t+h,\qquad
+ \abs{I_2}+\abs{I_3}+\abs{F\setminus(I_2\cup I_3)}
+ \le2\abs J+k+2h .
+\]
+Cauchy--Schwarz gives
+\[
+ t+h_x\le\sqrt{(f+s)\big(\log(8\beta/\rho)+\log(1/\beta)\big)/2}
+         =\sqrt{\abs N\log(8/\rho)/2}.
+\]
+The same bound holds for \(h_y\). Thus
+\(t+h\le\sqrt{2\abs N\log(8/\rho)}\).
+Lemma~\ref{finish} gives a contradiction.
+\end{proof}
+
+\section{Finding the complementary pairs}
+\step{Reverse hypercontractivity.}
+We give the special case of the reverse Bonami--Beckner
+inequality~\cite{mors} used here. On a fair cube let \(X\) be
+uniform and form \(Z\) by flipping bits independently with
+probability \(p/2\), \(0<p\le1\). For nonnegative \(g,h\),
+\[
+ \mathbb E[g(X)h(Z)]\ge
+    (\mathbb E g^p)^{1/p}(\mathbb E h^p)^{1/p}.
+\]
+It suffices to prove the one-bit case, by conditioning on the
+first bit pair, applying induction on the other bits, then applying
+the one-bit case to the two conditional \(p\)-means.
+By scaling we can take values \(1\pm a,1\pm c\), respectively,
+with \(\abs a,\abs c\le1\), omitting the trivial zero functions.
+The left side is \(1+(1-p)ac\). This dominates
+\(\sqrt{(1-(1-p)a^2)(1-(1-p)c^2)}\) by squaring. It remains to show
+\[
+ \left(\frac{(1+a)^p+(1-a)^p}2\right)^{2/p}
+ \le 1-(1-p)a^2.
+\]
+Write \(\abs a=\tanh z\), with endpoints by continuity. Equivalently
+\((\cosh(pz))^{2/p}\le1+p\sinh^2 z\).
+At zero there is equality. Comparing logarithmic derivatives
+reduces to
+\((2-p)\sinh(pz)\le p\sinh((2-p)z)\),
+which follows from monotonicity of \(\sinh v/v\) for \(v>0\).
+\newpage
+\begin{proof}[Proof of Theorem~\ref{cube}]
+If \(m=0\), use the immediate bound for \(T\).
+Suppose \(m>0\). Write \(L=\log(4/\alpha)\) and
+\(\mathcal A=\{X\subseteq U:T\cup X\text{ is a witness}\}\).
+We first dispose of \(L>m/36\). When \(L\ge m/8\), the claimed
+error exceeds \(m\) and \(T\cup U\) is a witness. When
+\(m/36<L<m/8\), a uniform subset of \(U\) has size greater than
+\(3m/4\) with probability at most \(e^{-m/8}<\alpha\). Thus some
+\(X\in\mathcal A\) has size at most \(3m/4\), again below the claimed
+error. Apply the immediate bound to \(T\cup X\).
+
+In the remaining case set
+\[
+ p=(36 L/m)^{1/3}\le1,\qquad d=(2/p)\log(1/\alpha).
+\]
+Choose \(X,Z\) as in the preceding inequality and let \(Y=\bar Z\).
+Applying the inequality to the indicators of \(\mathcal A\)
+and its reflected family gives
+\[
+ \Pr(X,Y\in\mathcal A)\ge\alpha^{2/p}=e^{-d}.
+\]
+In each coordinate \(X,Y\) agree with probability \(p/2\),
+with either common value equally likely. Hence
+\(\abs{X\cap Y}\) is binomial with parameters \(m,p/4\).
+The probability that it exceeds
+\[
+ mp/4+\sqrt{m(d+\log 2)/2}
+\]
+is at most \(e^{-d}/2\). Reveal the agreeing coordinates and
+their values. By averaging, some outcome has at most the displayed
+number of common ones and conditional probability at least
+\(e^{-d}/2\) of both sets lying in \(\mathcal A\). Indeed the
+outcomes within the bound contribute at least that much in total.
+
+Let \(J\) consist of \(T\) and the common ones of that outcome.
+On the remaining disagreeing coordinates \(N\) the two traces
+are complementary and the first is uniform. Their successful
+orientations give exactly the hypothesis of Lemma~\ref{orientation}
+with \(\rho\ge e^{-d}/2\). Thus, using \(d+\log16\le 2L/p\),
+\[
+ \begin{aligned}
+ b&<\abs T+k/2+mp/4+\sqrt{m(d+\log2)/2}
+                           +\sqrt{2m(d+\log16)}\\
+  &\le \abs T+k/2+mp/4+3\sqrt{mL/p}\\
+  &=\abs T+k/2+\tfrac34(36m^2L)^{1/3}.
+ \end{aligned}
+\]
+Since \(\tfrac34\sqrt[3]{36}<5/2\), this proves the claim.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{ep} T. Bloom, \href{https://www.erdosproblems.com/644}{Erd\H os problem 644}.
+\bibitem{sr} erdos644 project,
+\emph{Transversals of uniform families with property \((7,2)\)},
+\href{https://github.com/cartiyoungercousin/erdos644/blob/17918477a813cf1ef76d862fb677d8a5fee18fc8/reports/PAPER.tex}{section on near-complete blocks}.
+\bibitem{mors} E. Mossel, R. O'Donnell, O. Regev, J. Steif and B. Sudakov,
+\emph{Non-interactive correlation distillation, inhomogeneous Markov chains,
+and the reverse Bonami--Beckner inequality},
+\href{https://arxiv.org/abs/math/0410560}{arXiv:math/0410560, Cor.~3.3, Eq.~(2)}.
+\end{thebibliography}
+\end{document}

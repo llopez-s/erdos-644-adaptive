@@ -12,6 +12,24 @@ $$
 
 Only the upper bound is claimed as a contribution. The lower bound comes from the complete family. Both questions remain open in this work.
 
+## Dense blocks, 29 December 2026
+
+[Proof](density/paper.pdf) · [Reproduction](density/README.md)
+
+**What changed.** The [fixed-request obstruction](https://github.com/cartiyoungercousin/erdos644/blob/17918477a813cf1ef76d862fb677d8a5fee18fc8/notes/BARRIER.md) motivates using information from many members at once. Let $T,U$ be disjoint finite sets and let $\alpha$ be the probability that $T$ together with a uniformly random subset of $U$ contains a member. At $\alpha>0$ the new inequality is
+
+$$
+ \tau\le 1+|T|+k/2+(5/2)\big(|U|^2\log(4/\alpha)\big)^{1/3}.
+$$
+
+Two applications of averaging give the density theorem. This differs from [the near-complete block criterion](https://github.com/cartiyoungercousin/erdos644/blob/17918477a813cf1ef76d862fb677d8a5fee18fc8/reports/PAPER.tex), which asks for a member in every subset of a given size. A star on the block has positive limiting density when the block has size proportional to $k$, yet removing one point kills every internal member.
+
+**Failed approach.** With four chosen witnesses one could try to cover every point by the remaining three Fano exclusions. That costs at least the ground set size and fails for large ground sets. Choosing a fifth member before rearranging the four witnesses reduces the remaining coverage requirement to this member. It must avoid the intersection of each designated pair exactly. Approximating all four witnesses by nearby members could destroy this disjointness. Starting with many complementary pairs and retaining their traces on the fifth member makes the disjointness exact. The supply of pairs comes from [reverse hypercontractivity](https://arxiv.org/abs/math/0410560).
+
+**Correction during adversarial review.** For trace length $f$ and remaining length $s$ a preliminary calculation tried to estimate a sum with separate factors $\sqrt f$ and $2\sqrt s$ by a single factor $\sqrt{f+4s}$. It fails even for $f=1000,s=4000,\rho=2^{-9}$ with the original logarithms. Choosing a trace whose fibre has maximal density $\beta$ permits splitting $\log(8/\rho)$ into $\log(8\beta/\rho)$ and $\log(1/\beta)$. Both internal reviews checked the revised argument. There is no claim of external certification or priority.
+
+**Remaining question.** A fixed positive excess over $3k/4$ forces exponential sparsity on every block of size at least $7k/4$. The next step is to treat sparse families whose upward closure contains every set of size $n-\tau+1$. The argument does not force any of these families to have a dense block. In fact, adding a new private point to each member of a $(k-1)$-uniform family preserves $P_7$ and $\tau$ but leaves at most $w$ members on any $w$ points. A private point in a transversal can be replaced by an old point of its unique member. This illustrates why size alone cannot force the density hypothesis.
+
 ## Six exact lines, 29 December 2026
 
 [Proof](six-lines/paper.pdf) · [Reproduction](six-lines/README.md)
