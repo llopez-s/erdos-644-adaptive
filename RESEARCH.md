@@ -12,6 +12,16 @@ $$
 
 Only the upper bound is claimed as a contribution. The lower bound comes from the complete family. Both questions remain open in this work.
 
+## Four balanced requests and two large intersections
+
+On 29 December 2026 the [balanced requests argument](halves/paper.pdf) improved the largest intersection bound from $13/36$ to $29/80$ and the sum bound, in the indicated range, from $13/18$ to $29/40$. All are conditional on a large transversal number.
+
+The first version of the argument paid for two separate overlaps. Both pairs of replies can use the same common part of the private region. The next step was to shift the allowed sizes for just two of the four replies, as only one exterior size per pair needs controlling. This gives Lemma 2. At zero excess the new argument applies it to a different intersection, using the two prices that could prevent assignment V from fitting. One must count the private contacts separately when bounding the sum of the two contacts with the fixed pair. For the upper bound involving the fourth edge's full size, overlap of private contacts must be allowed.
+
+A separate AI reviewer read both versions against the source manuscripts. The reviewer suggested changing the distinguished intersection at zero excess and separating those private contacts. The final review found no outstanding objection after checking the shifted flow, the end cases of the price test, 80 strict price inequalities and 215 further implications. The [local checker](halves/README.md) covers a separate selection of inequalities. There has been no independent human review and no assertion of priority.
+
+The next target is to exploit the freedom of choosing both exterior parts at once. If the two smaller intersections stay close to $k/3$ and $k/6$ respectively, the new lower bound on the sum may have slack. In particular this argument does not eliminate all the profiles from [An unavoidable triple](threshold/paper.pdf).
+
 ## A strict bound on the union of three edges
 
 On 29 December 2026 the [union argument](saturation/paper.pdf) used a split of three private parts across three blocks. A fourth edge with prescribed upper bounds on its six traces must occupy much of their union. For triples with no very large double, two or four such replies give new triples, eventually contradicting the earlier union bound if the initial union was too small.

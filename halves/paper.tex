@@ -1,0 +1,642 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=25mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,xcolor,fancyhdr,microtype}
+\usepackage[unicode,colorlinks,hypertexnames=false]{hyperref}
+\definecolor{ink}{HTML}{143B55}
+\definecolor{sea}{HTML}{0B665D}
+\hypersetup{linkcolor=ink,urlcolor=sea,citecolor=sea,
+ pdftitle={Four balanced requests and two large intersections},
+ pdfauthor={OpenAI Codex (GPT-6), project directed by Lidia López Sanz}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\textsc{Four balanced requests}}
+\fancyhead[R]{\small\color{ink}Erd\H os problem 644}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\newcommand{\pos}[1]{(#1)_+}
+\newcommand{\step}[1]{\par\smallskip\noindent\textbf{#1}\enspace}
+\newcommand{\HH}{\mathcal H}
+\DeclareMathOperator{\supp}{supp}
+\setlength{\emergencystretch}{1.2em}
+\allowdisplaybreaks[2]
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\small\color{sea}\sffamily ERD\H OS PROBLEM 644\quad / \quad TRANSVERSALS\quad / \quad 29 DECEMBER 2026\par}
+\vspace{1em}
+{\LARGE\color{ink}\bfseries Four balanced requests and\\[3pt]
+two large intersections\par}
+\vspace{0.9em}
+{\normalsize Project directed by Lidia L\'opez Sanz\par}
+{\small Mathematical work and software by OpenAI Codex (GPT-6)\par}
+\end{center}
+
+\begin{abstract}
+Let every seven members of a family of \(k\)-sets admit a transversal
+of at most two points. Suppose the transversal number of the whole
+family is at least \((5/6-o(1))k\). Then in any triple of members
+with empty common intersection the largest pairwise intersection
+has size at least \((29/80-o(1))k\). We also improve the bound
+on the sum of the two largest sizes when the largest is below
+\((4/9-\varepsilon)k\). We use a shared part of one private region
+in four applications of the transversal hypothesis. The resulting
+obstruction allows a small loss in an argument moving the intersection
+of two edges. At the endpoint we prescribe which points can be used
+outside a fixed pair.
+\end{abstract}
+
+\section{Statement}
+An edge is a member of the family. Write \(\tau\) for the least size
+of a set meeting all edges. Assume \(P_7\), meaning that any seven
+edges, allowing repetitions, admit a transversal of at most two points.
+Testing distinct edges suffices when \(\tau>6\).
+A \emph{good} triple of edges has empty common intersection.
+Its profile lists the three pairwise intersection sizes in decreasing
+order, allowing ties. Use units of \(k/6\).
+
+\begin{theorem}\label{main}
+Along a sequence with \(k\to\infty\), \(P_7\) and
+\(\liminf 6\tau/k\ge5\), let \(x\ge y\ge z\) be a limiting good
+profile. Then \(x\ge87/40\). More precisely, if \(x<8/3\), then
+\(y\ge2\) and \(x+y\ge87/20\).
+\end{theorem}
+
+Thus for each \(\varepsilon>0\) there exist \(\eta>0\) and \(k_0\)
+such that at \(k\ge k_0,\ \tau\ge(5/6-\eta)k\), the largest
+intersection in every good triple has size at least
+\((29/80-\varepsilon)k\). Otherwise pass to a convergent sequence
+of counterexamples. This improves \(13/36\) in~\cite{mv}.
+The unrestricted coefficient \(5/6\) in~\cite{sixth} is unchanged.
+Both questions in Erd\H os problem 644 remain open.
+
+\newpage
+\section{Four balanced requests}
+Write \(AB=A\cap B\) and \(\abs A\) for the limit of \(6\#A/k\)
+along subsequences. Keep required disjointness exact. A request to
+avoid a set of size below \(5\) has a reply, an edge missing the set.
+At size \(5\) we may trim a vanishing mass first, keeping any specified
+part of size strictly below \(5\). Splits can be rounded within
+finitely many regions with vanishing errors.
+
+For a good triple \(A,B,F\), let \(P_1=AB,\ P_2=AF,\ P_3=BF\)
+and \(Q_i\) be the private part of the edge opposite \(P_i\).
+Write \(U\) for their union, \(m_i=\abs{P_i}\) and
+\(d=8-\sum m_i\). Then \(\abs U=10+d,\ \abs{Q_i}=m_i-2+d\).
+We use \(d\ge0\) and the following fact from~\cite{sat}.
+Let \(a_i,b_i\) bound the hits of an edge \(R\) on \(P_i,Q_i\)
+from above within the region sizes. If
+\[
+ \sum (a_i+b_i)=5+d,\qquad
+ m_i+3d<2a_i+\sum_{j\ne i}b_j<4 \quad (i=1,2,3),
+\]
+then \(\abs{R\setminus U}\le 1+d\) by the three-block flow
+in~\cite[Lemma 2]{sat}.
+
+\begin{lemma}\label{four}
+The following conditions are incompatible.
+\[
+  m_1>2,\qquad m_1+3d<3,\qquad m_2\ge2,\quad m_2+4d<4,\quad m_3+3d<4 .
+\]
+\end{lemma}
+\begin{proof}
+Allow four replies numbered \(1,2,3,4\) complementary halves of
+each region except \(Q_1\). On \(P_1\) use the pattern \(12/34\)
+(the first half allowed to replies 1 and 2, the rest to 3 and 4).
+On \(A\setminus B\) use \(14/23\) in each region and on
+\(B\setminus A\) use \(13/24\). On \(Q_1\) give each reply
+size \((\abs{Q_1}+d)/2\), with overlap \(d\) between 1 and 2,
+and use the same overlapping part for 3 and 4. Equivalently, give
+all four replies a common part of size \(d\) and split the remainder
+in halves with pattern \(13/24\). Each allowed total is \(5+d\).
+
+Only replies 1 and 3 need control outside \(U\).
+Increase the half assigned to them on \(P_3\) by \(\beta\),
+decreasing their half on \(Q_2\) by the same amount, with complementary
+changes for 2 and 4. Both regions lie in \(B\setminus A\).
+Take \(\beta=0\) if \(m_3+4d<4\). Otherwise \(0<d<1/3\),
+\(m_3\ge4-4d>d\) and \(\abs{Q_2}\ge d\), so we can take
+\[
+ m_3+4d-4<2\beta<d
+\]
+since \(m_3+3d<4\). Request the remaining points of \(U\),
+at cost \(5\) per reply. Since \(\abs{Q_1}>d\), absorb all
+rounding and small cost adjustments in \(Q_1\), keeping the
+restrictions on \(A,B\) exact.
+
+For replies 1 and 3 the three middle expressions of the flow
+test are respectively
+\[
+ (4+m_1+d)/2-\beta,\quad (4+m_2+2d)/2,\quad
+ (4+m_3+2d)/2+\beta .
+\]
+They lie in the required ranges by the choice of \(\beta\),
+\(m_1+5d+2\beta\le m_1+6d<4\), and the hypotheses.
+Thus each of these two replies has size at most \(1+d\) outside \(U\).
+Writing \(H_i\) for reply \(i\), we get
+\[
+ \abs{AB\cup H_1H_2\cup H_3H_4}\le m_1+d+2(1+d)<5 .
+\]
+A reply \(C\) missing this union makes the seven triples
+\(ABC,C12,C34,A13,A24,B14,B23\) good, with digits denoting the
+replies. These are the Fano lines. Coloring each edge by one of two
+points hitting it would give exactly seven same-color pairs by counting
+on lines, whereas any two color classes yield at least nine.
+\end{proof}
+
+\newpage
+\section{Notation and earlier tests}
+Pass to a subsequence on which the nonempty sets of good profiles
+converge in Hausdorff distance in \([0,6]^3\). For example, stabilize
+which cells of each dyadic mesh are met and take a diagonal sequence.
+Every limit along a further subsequence lies in this compact set, and
+each point is approachable along the whole sequence. Agreement of
+two sets in the limit means their symmetric difference has size zero
+in our convention. All uses of good triples require exact avoidance.
+
+We use the following facts for profiles \(x\ge y\ge z\).
+If \(x<4\), then by~\cite[Lemma 2]{op}
+\[
+  x+y+z-5\le\pos{2x-4}+\pos{2y-4}+\pos{2z-4} .\tag{S}\label{s}
+\]
+If \(x<8/3\), then \(y\ge2,\ x+y\ge 13/3\)
+by~\cite{op,mv}. If also \(x+y<5,\ x>2y-2\), then
+\(z\ge 3-y\) by the final lemma of~\cite{ex}.
+
+Fix \(P=BC\) of size \(2+q\). For an edge \(G\) missing \(P\),
+use the notation of~\cite{mv}.
+\[
+\begin{gathered}
+ X_G=BG,\quad Z_G=CG,\quad V_G=G\setminus(B\cup C),\\
+ D_G=B\setminus(C\cup G),\quad W_G=C\setminus(B\cup G),\\
+ \abs{X_G}=2+r,\quad \abs{Z_G}=1+v,\quad
+ \abs{V_G}=3-r-v .
+\end{gathered}
+\]
+For \(H\) missing \(P\), write \(s=\abs{BH},\ w=\abs{CH}\).
+Relative to \(G\) put
+\[
+ a=\abs{X_GH},\ b=\abs{Z_GH},\ f=\abs{V_GH},\
+ t=\abs{D_GH},\ c=\abs{W_GH},\ M=a+f,\ e=M+b .
+\]
+Thus \(s=a+t,\ w=b+c\). Use subscripts when needed.
+For \(0\le q\le r\le L<7/20,\ 2q\le L,\ -1\le v\le r+q\),
+we will use
+\begin{align}
+ v+f<1,\quad 2(r-q)+f<2
+             &\quad\Longrightarrow\quad M\ge 2-r ,\tag{A}\label{A}\\
+ v\ge\max(q,r-q),\quad f\le\rho,\quad a\le 2+q-v-\rho
+             &\quad\Longrightarrow\quad w\ge3-v-\rho ,\tag{B}\label{B}\\
+ r=L,\quad v<q,\quad w<3-L+q-v
+             &\quad\Longrightarrow\quad M\ge2-L+q-v .\tag{C}\label{C}
+\end{align}
+In~\eqref{B} take \(0\le\rho<1,\ v+\rho>q\).
+Test~\eqref{A} is~\cite[Lemma 3]{wt}. The ten charges per row
+in~\cite[Section 4]{mv} prove~\eqref{B},~\eqref{C} over this range too.
+In particular \(r+2q<1\) and \(2r<1\) in the estimates for row III.
+For row IV, \(2q\le L,\ v<q\) give the final two strict inequalities.
+We include independent arithmetic checks for the enlarged range.
+
+\newpage
+\section{Positive excess over two}
+Suppose some limiting profile has \(x<8/3,\ y>2,\ x+y<4+7/20\).
+Choose \(0<\epsilon<\min(1/10,y-2)\).
+Among profiles with second entry at least \(2+\epsilon\), minimize
+the sum of the two largest. Write the minimizing profile as
+\[
+       (2+p,2+q,1+u),\qquad \epsilon\le q\le p,\quad
+       1/3\le L=p+q<7/20,\quad g=3L-1 .
+\]
+Indeed its largest entry is below \(8/3\). Its third is below
+\(2\) by~\eqref{s}, since otherwise the sum of all three
+would be at least \(7\). Thus \(-1\le u\le L\) by~\eqref{s}.
+Use \(B,C,E\) realizing these parameters, so
+\(\abs{X_E}=2+p,\ \abs{Z_E}=1+u\).
+Take a fixed \(\delta>0\) with \(5L+\delta<2\).
+
+\step{Moving one edge.}
+We record the argument of~\cite[Section 3]{mv} with this
+minimization. Suppose \(p\le r\le L,\ -1\le v\le r+q\).
+If \(R\) misses \(P,Z_G\) with
+\[
+ A=\abs{BR}\le2+L,\qquad J=\abs{CR}<3-r,\qquad
+ h=\abs{X_G R}\le2L+\delta ,
+\]
+then
+\begin{equation}\label{reply}
+     F=\abs{V_G R}\ge3-q-h,\quad A\ge2+p,\quad J<2 .
+\end{equation}
+In fact the three sufficient conditions for forbidden covers
+in~\cite[Section 2]{ex}, given \(2+r+J<5\), are as follows,
+writing \(i=2+r,\ j=2+q,\ l=1+v\) in order \(X_G,P,Z_G\).
+\[
+\begin{array}{cl}
+ 1 & j+h+F<5,\quad l+A<5,\quad i+A+h+F<9,\\
+ 2 & j+l+A<5,\quad i+A<4,\quad
+        2j+l+A+F<10,\quad i+j+A+F<9,\\
+ 3 & l+A<5,\quad j+F<5,\quad i+A<4 .
+\end{array}
+\]
+The first row forces \(h+F\ge3-q\) since \(l+A\le3+2L+q\)
+and \(i+A\le4+2L\). Thus
+\(A+J\le3+q+2L+\delta<5-2r-q\).
+If \(A,J\ge2\), test~\eqref{s} gives \(A+J\ge5-q\).
+If \(A<2\), then \(J\ge2\) and \(A\le J+q-1\) by~\eqref{s},
+so \(A<2-r,\ A+F\le4\). For \(v>q-r\) use row 3 since
+\(F\le3-r-v\). For \(v\le q-r\) use row 2 since
+\(j+l+A<5+q+v-r\le5,\ 2j+l+A+F\le9+2q+v<10\)
+and \(i+j+A+F\le8+r+q<9\).
+It follows that \(A\ge2,\ J<2\).
+If \(A<2+p\), then \(A+j\ge13/3\), so
+\(A\ge2+1/3-q>2+\epsilon\). This contradicts minimality
+and proves~\eqref{reply}.
+
+\newpage
+\step{First consequence.}
+If \(r<L\), then \(v\ge p\). Otherwise choose
+\(0<\xi<\min(p-v,L-r)\). Allow \(D_G\) and mass \(L+r-\xi\)
+in \(X_G\), and mass \(3-L+\xi\) in \(W_G\).
+Request the rest of \(B\cup C\), of cost \(5\), keeping \(P,Z_G\).
+This gives \(A\le2+p-\xi,\ J\le3-L+\xi<3-r\), contradicting
+\eqref{reply}. In particular \(u\ge p\).
+
+\step{A replacement.}
+For \emph{any} realizing \(B,C,E\) and \emph{any} \(I\subset X_E\)
+of size \(L+u\), allow \(D_E\cup I\) in \(B\setminus C\)
+and all of \(W_E\) in \(C\setminus B\). Request the rest of
+\(B\cup C\), at cost \(5\), keeping \(P,Z_E\). A reply \(G\)
+has \(\abs{BG}\le2+u,\ \abs{CG}\le3-q-u<3-p\).
+By~\eqref{reply} applied to \(E\), then~\eqref{s},
+\[
+\begin{gathered}
+  p\le r\le u,\quad -1\le v\le r+q,\quad
+  L+r\le h=\abs{X_EX_G}\le L+u,\\
+  \abs{V_EV_G}\ge3-q-h,\qquad
+  \abs{V_E\setminus V_G}\le h+q-p-u\le2q .
+\end{gathered}
+\]
+Here \(h\ge L+r\) since \(\abs{D_E}=2-L\).
+
+\step{Excluding \(v\ge p\).}
+Suppose \(v\ge p\) and put \(\lambda=r+v-q\le h\).
+Request \(P,V_G\) and size \(\lambda\) in \(X_EX_G\), at cost
+\(5\), retaining \(P\). Then \(f_G=0,\ a_G\le2+q-v\) and
+\eqref{B} gives \(w\ge3-v\) since \(r-q\le p\).
+If \(v=q\), instead leave size \(\rho>0\) of \(V_G\) allowed,
+raising \(\lambda\) by \(\rho<L\). Apply~\eqref{B} and let
+\(\rho\downarrow0\) diagonally. In either case in the limit
+\[
+  w\ge3-v,\quad f_G=0,\quad f_E\le2q,\quad
+  M_G\ge2-r,\quad M_E\ge2-p
+\]
+by~\eqref{A}. The parts counted by \(M_G,M_E\) are disjoint from
+\(C\) and overlap in \(H\) by at most \(h-\lambda\). Hence
+\[
+ 6\ge w+M_G+M_E-(h-\lambda)\ge 7-L-h+w-(3-v).
+\]
+Thus \(w\le3-v+g\). The same count without \(w\) gives
+\(s+f_E\ge7-L-h-(3-v)\) because \(H\) misses \(V_G\)
+in the limit. For \(B,C,H\), the deficit \(d=6-q-s-w\)
+therefore satisfies \(0\le d\le g+q\).
+
+\newpage
+We can now apply Lemma~\ref{four} with \(m_1=2+q,\ m_2=w\ge3-v>2\).
+Indeed \(g<1/20,\ q<7/40\), so
+\[
+\begin{aligned}
+ m_1+3d&\le2+4q+3g<3,\\
+ s+3d&\le3+v-q+2d\le3+L+2(g+q)<4,\\
+ w+4d&\le3+5g+4q<4.
+\end{aligned}
+\]
+This contradiction proves \(v<p\).
+By the first consequence, \(r=L\), and hence \(u=L\).
+Since \(D_E\cup I\) has size \(2+L\), we have proved for
+every realizing triple and corresponding choice of \(I,G\) that
+\begin{equation}\label{forced}
+  u=L,\quad r=L,\quad v<p,\quad
+  X_G\ \text{agrees with }D_E\cup I\text{ in the limit}.
+\end{equation}
+
+\section{Returning to a minimizing profile}
+When \(q>g\), the last argument of~\cite{mv} applies because
+\(2L+p<1\). Here are details to make the range explicit.
+
+\step{An arbitrary target.}
+For a target \(T\subseteq B\setminus C\) of size \(2+p\),
+we can find on a subsequence a minimizing triple \(B,C,E_*\)
+with \(X_{E_*}\) agreeing with \(T\) in the limit.
+First take \(\abs{X_E\setminus T}\le2L\).
+Choose \(I\) of size \(2L\) containing \(X_E\setminus T\)
+up to vanishing mass. By~\eqref{forced}, \(D_G\) agrees with
+\(X_E\setminus I\) in the limit and so lies in \(T\) up to
+vanishing mass. Hence \(\abs{TX_G}=2+p-(2-L-q)=2L\).
+For \(0<\xi<\min(q,\delta)\) allow \(T\) enlarged by \(\xi\)
+and a target of size \(3-L-\xi\) in \(W_G\), possible since \(v<p\).
+Request the rest of \(B\cup C\), of cost \(5\), keeping \(P,Z_G\).
+In~\eqref{reply} we have \(A\le2+p+\xi,\ J\le3-L-\xi,\ h\le2L+\xi\).
+This gives \(A\ge2+p,\ J<2\), so \(J\le1+L+\xi\) by~\eqref{s}.
+Let \(\xi\downarrow0\) diagonally, keeping exact avoidance of \(P\).
+For each fixed \(\xi\) take a sufficiently late index along
+the subsequence with errors below \(\xi\), in increasing order.
+The new triple is minimizing and has the required trace.
+For arbitrary \(T\) exchange \(X_E\setminus T,T\setminus X_E\)
+in equally sized batches of mass less than \(2L\), applying
+the previous step finitely often. At each step the same
+parameters, including \(u=L\), hold by~\eqref{forced}.
+
+\newpage
+\step{The fourth edge when \(q>g\).}
+Use \(E,G,I\) from~\eqref{forced}.
+Request \(P,V_E\) and size \(2p\) in \(I\), of total cost \(5\),
+keeping \(P\). Then \(f_E=0,\ a_E\le2-p\), so
+\eqref{A},~\eqref{B} give \(a_E=2-p,\ w\ge3-L\).
+In particular \(H\) fills \(X_E\setminus I\) in the limit,
+\[
+  s\ge2-p,\quad s-a_G=2-L-q,\qquad
+  f_G\le\abs{V_G\setminus V_E}\le L+q-v .
+\]
+If \(w<3-L+q-v\), then \(v<q\), and~\eqref{C} yields
+\(M_G\ge2-L+q-v\). Otherwise
+\[
+  2f_G\le6-s-w+L+q-v\le3+2L-s\le1+2L+p<2 .
+\]
+Since \(v+f_G\le L+q<1\), this gives \(M_G\ge2-L\)
+by~\eqref{A}. In both cases
+\[
+  s+w=2-L-q+M_G-f_G+w\ge7-4L-q>5+L
+\]
+using \(5L+q<2\). Choose \(T\) of size \(2+p\) minimizing its
+intersection with \(H\) on \(B\setminus C\).
+As \(s\ge2-L\), this gives \(\abs{TH}=s-(2-L)\).
+For the corresponding \(E_*\) above,
+\(f_{E_*}\le6-s-w<1-L\).
+Test~\eqref{A} now implies
+\[
+  2-p\le M_{E_*}\le s-(2-L)+6-s-w\le1+2L<2-p .
+\]
+This eliminates \(q>g\).
+
+\section{Prescribing the allowed exterior}\label{small}
+We treat the remaining case \(0<q\le g\) and the separate case
+\(y=2\) of Theorem~\ref{main}. We specify the inputs for each.
+
+\step{Positive \(q\).}
+Continue with~\eqref{forced}. Since \(L>2q\), the unequal
+intersection test in Section 3 applied to \(B,C,G\) gives \(v\ge-q\).
+Also
+\[
+ \abs{V_G\setminus V_E}\ge p-v,\qquad
+ \abs{V_E\setminus V_G}\le2q,\qquad
+ \abs{X_EX_G}=2L .
+\]
+The first inequality uses the sizes \(3-L-v,\ 3-p-L\).
+Choose \(g<\theta<1/20\) and put \(\rho=\min(p-v,2\theta+2\pos{-v})\).
+
+\newpage
+\step{Zero \(q\).}
+Suppose instead some profile has \(y=2,\ x<2+7/20\).
+Minimize \(x=2+p\) for middle entry 2, then minimize the third
+entry \(1+v\). Put \(q=0,\ L=p,\ g=3L-1\).
+Thus \(0\le g<1/20\) and \(0\le v\le p\) by Section 3.
+Take a realizing \(B,C,G\), with \(r=L\) in our notation.
+Choose \(\theta\) with \(g<\theta<1/20\)
+and put \(\rho=0\) if \(v>g\), \(\rho=\theta\) if \(v\le g\).
+
+We use the change of trace from~\cite[Section 2]{turn}.
+For any target \(T\subseteq B\setminus C\) of size \(2+p\)
+with \(h=\abs{TX_G}<2\), there is on a subsequence an edge \(E\)
+missing \(P,Z_G\) with \(X_E\) agreeing with \(T\) and
+\[
+ \abs{Z_E}=1+u,\quad v\le u\le p,\qquad
+ \abs{V_EV_G}\ge3-h .
+\]
+For clarity, that argument allows our \(p\). Enlarge \(T\) by small
+\(\xi>0\), allow size \(3-p-\xi\) in \(W_G\) and request the rest
+of \(B\cup C\), retaining \(P,Z_G\). For the quantities of
+\eqref{reply} we have \(A\le2+p+\xi,\ J\le3-p-\xi\),
+and actual trace overlap at most \(h+\xi<2\) in the limit.
+Row 1 of Section 4 forces \(F\ge3-h-\xi\).
+If \(A,J\ge2\) then \(A+J\ge5\) by~\eqref{s}, impossible.
+If \(A<2\), then \(J\ge2\) and \(A\le J-1<2-p\).
+Row 3 fits since \(F\le3-p-v<3\). Thus \(J<2,\ A\ge2\),
+so \(A\ge2+p\) by minimality. Take \(\xi\downarrow0\) diagonally
+and use~\eqref{s} and minimality of \(v\).
+Choose specifically \(T\) containing \(D_G\), so \(h=2p\).
+We obtain
+\[
+   \abs{V_E\setminus V_G}\le p-u\le p-v,\qquad
+   \abs{V_E\setminus V_G}\le\abs{V_G\setminus V_E}.
+\]
+
+\step{Common prescription.}
+In both cases let \(\alpha=v+\rho\), so
+\(v+\rho/2>q\) and \(\alpha\le p\).
+Allow size \(\rho\) of \(V_G\), taking \(V_G\setminus V_E\)
+first. Let \(\ell=\pos{\rho-\abs{V_G\setminus V_E}}\).
+Request \(P\), the rest of \(V_G\) and size \(p+\alpha\)
+in \(X_EX_G\), at cost \(5\), keeping \(P\). This is possible
+since \(p+\alpha\le2L\).
+For a reply \(H\) write \(f'=f_E\), and use unsubscripted
+variables for \(G\). We have \(f\le\rho,\ a\le2+q-\alpha\).
+If \(q>0\), then \(\ell=0,\ f'\le2q\).
+If \(q=0,\ \ell>0\), then \(f'\le\rho\). If \(q=\ell=0\),
+then \(f'\le p-v\).
+
+\newpage
+\step{Counting.}
+In particular \(f'\le L,\ f\le1/5\).
+Test~\eqref{A} gives \(M\ge2-L,\ M_E\ge2-p\).
+The overlap charged by both is at most \(2L-p-\alpha+\ell\).
+Consequently
+\begin{align}
+  s+f+f'&\ge M+2-2L+\alpha,\notag\\
+  M+w&\le4+2L-\alpha+\ell,\qquad
+  w\le3+g-\alpha+\ell .\label{sum}
+\end{align}
+For the first line count only the overlap inside \(B\) using
+\(s\ge a+a_E-(2L-p-\alpha)\), and add both private contacts.
+For the second line the union charged by \(M,M_E\) is disjoint
+from \(C\). Here the overlap in the private parts also matters.
+Writing \(d=6-q-s-w\) for \(B,C,H\), we have
+\begin{equation}\label{d}
+ d\le4+2L-\alpha-q-M-w+f+f' .
+\end{equation}
+
+For \(q=0\) we also have \(w\le2+2p\), as in~\cite[Section 4]{turn}.
+Indeed from \(B\setminus C\) delete size \(2-p\), taking \(X_GH\)
+first, then \(D_GH\), then more of \(D_G\) if necessary.
+The remaining target of size \(2+p\) meets \(X_G\) in
+\(h\le2p+\rho<2\), since \(a\ge2-p-\rho\).
+Its intersection with \(H\) has size \(\pos{s-(2-p)}\).
+Change the trace of \(G\) as above to this target. The new
+private part has size at most \(3-p\), meeting \(V_G\)
+in at least \(3-h\). Thus its contact \(f_*\) with \(H\)
+is at most \(f+h-p\le p+2\rho\).
+Test~\eqref{A} gives \(\pos{s-(2-p)}+f_*\ge2-p\).
+Since \(f_*<2-p\), this forces \(s+f_*\ge4-2p\)
+and hence the asserted bound on \(w\).
+
+\section{A lower bound on the contact with \(C\)}
+We claim that if \(w<3-v-f\), then
+\begin{equation}\label{lower}
+    M+w=e+c\ge5+q-v-p-f/2 .
+\end{equation}
+Use the three-block price test of~\cite[Section 4]{wt} on
+\(B,C,G,H\). If the two points of each transversal pair lie together
+in one block and all three loads are strictly below \(5\),
+one reply per block contradicts \(P_7\).
+The columns give exact membership. Digits designate blocks,
+and slashes allow splitting between options.
+\[
+ \setlength{\arraycolsep}{3.6pt}
+ \begin{array}{c|cccccccccc}
+ &BGH&CGH&BC&GH&BG&CH&BH&CG&B&C\\
+ \text{size}&a&b&j&f&i-a&c&t&l-b&2-L-q-t&3-q-v-c\\\hline
+ \mathrm{II}&12&13&1/23&12/13&12/3&13/23&12/3&13/23&1/3&1/2\\
+ \mathrm{V}&12&13&1&1&12/3&13/23&12/3&13/23&1/3&1/2\\
+ \mathrm{III}&123&12&1&1&13/23&12/3&2&2&1/2&1/2/3
+ \end{array}
+\]
+Here \(i=2+L,\ j=2+q,\ l=1+v\). In each row all options of
+columns jointly meeting the four edges intersect. Singletons \(G,H\)
+have no partner since \(P\) misses both edges.
+
+\newpage
+Charge each column by its size times the minimum price of its
+options. Strict feasibility follows if the charge is less than
+five times the price sum for each permutation of \(001,011,111,112\).
+Indeed a separating normal for failure must be nonnegative.
+For ordered prices \(i'\le j'\le l'\), split off
+\(\pos{l'-i'-j'}(0,0,1)\). The remaining vector with
+\(l''=\min(l',i'+j')\) is the combination of \(011,111,112\)
+with coefficients \(j'-i',i'+j'-l'',l''-j'\), respectively.
+Subset sum comparisons are fixed on each side of the split,
+so charges are linear on the corresponding cones.
+After cancelling common terms the tests are as follows,
+with \(n=2\) in II and \(n=1\) in V.
+\[
+ \setlength{\arraycolsep}{4pt}
+ \begin{array}{c|c|c|c}
+ &\mathrm{II},\mathrm{V}&\mathrm{III}&<\\\hline
+ 001&l+c&i&5\\
+ 010&a&l+s&5\\
+ 011&i+l+(n-1)f+t+c&i+l+s+c&10\\
+ 100&e+(2-n)j&j+e&5\\
+ 101&l+w+f&i+j+e+c&4,\ 10\\
+ 110&2a+f&l+e&4\\
+ 111&l+a+nf+c-j&p+e&3\\
+ 112&p+2l+nf+t+2c&2i-j+e+c&8\\
+ 121&l+2a+nf+c-j&p+l+e+s&8\\
+ 211&l+2a+w+(n+1)f&i+2e&8
+ \end{array}
+\]
+Throughout \(0\le q\le g<1/20,\ -q\le v\le p,\ f\le\rho\le1/5\).
+For II and V, \(i+t,l+c\le4-q\), \(l+w+f<4\),
+\(2a+f<4\) by \(v+\rho/2>q\), and \(M\le2+q-v\).
+These give \(001,010,011,101,110,121\). For \(211\) use
+\[
+  l+2a+w+3f=l+(M+w)+M+f
+     \le 7+2L+q-v+f<8
+\]
+by~\eqref{sum} and \(\ell\le\rho\).
+If \(e\ge3-q\), use II. We have \(e\le M+l\le3+q\) and
+\[
+ c=M+w-e\le1+2L+q-v<2+q-v-f .
+\]
+This gives \(112\), and \(l+M+f+c-j\le2+2L+q-v+f<3\).
+Thus \(e<3-q\). If \(c<2+q-v-f/2\), use V.
+Then \(112\) holds, and
+\(l+M+c-j<3+q-v-\rho+f/2<3\).
+It follows that \(c\ge2+q-v-f/2\).
+
+Finally if \(e<3-p\), use III. We have
+\(l+s\le5-L-\rho,\ i+l+s+c\le10-q-v-\rho<10\),
+\(l+e<4,\ p+e<3,\ i+2e<8\) since \(L<2p\).
+Also \(e+c\le4+2L-v\) gives \(101,112\) and
+\(p+l+e+s<8\). The forbidden cover proves \(e\ge3-p\),
+giving~\eqref{lower}.
+
+\newpage
+\section{Finishing the two cases}
+If \(w\ge3-v-f\), then \(M\ge2-L\) in~\eqref{d} gives
+\begin{equation}\label{hi}
+   w\ge3-\alpha,\qquad d\le g-q+\rho+f' .
+\end{equation}
+If \(w<3-v-f\), combine~\eqref{lower} with~\eqref{sum},
+\(M\le2+q-v\) and~\eqref{d}, respectively.
+\begin{equation}\label{lo}
+ \rho/2\le g-2q+\ell,\qquad
+ w\ge3-p-\rho/2,\qquad d\le g-3q+\rho/2+f' .
+\end{equation}
+
+\step{Positive \(q\).}
+Here \(\ell=0,\ f'\le2q\). In~\eqref{hi} we get
+\(d\le g+q+\rho<3/10\). If \(v\ge0\), then \(\rho\le2\theta\),
+so \(d<1/5,\ s+4d\le3+p-q+3d<4\).
+If \(v<0\), then \(\alpha\le2\theta-v<3/20\), so
+\[
+ s+4d\le3+\alpha-q+3d\le3+\alpha+3g+2q+3\rho<4 .
+\]
+In~\eqref{lo} we have \(\rho/2\le g\), hence \(d\le2g\)
+and \(s+4d\le3+p+\rho/2-q+3d<4\).
+In both cases \(2+q+3d<3\) and \(w+3d\le3+g+3d<4\)
+by~\eqref{sum}. Also \(s=6-q-d-w>2\).
+Use Lemma~\ref{four} with \(m_1=2+q,\ m_2=s,\ m_3=w\).
+
+\step{Zero \(q\).}
+We prove \(d<2\theta\). In~\eqref{hi}, the cap \(w\le2+2p\)
+gives \(p-v\le g+\rho\), impossible if \(v\le g\).
+So \(\rho=0\) and \(f'\le p-v\le g\), giving \(d\le2g\).
+
+Suppose now \(w<3-v-f\). Section 7 gives \(e\ge3-p\).
+In row V all tests except possibly \(111,112\) hold, hence
+\[
+   l+M+c-2\ge3 \qquad\text{or}\qquad
+   p+2l+f+t+2c\ge8 .
+\]
+In the first case \(c\ge2\) since \(M\le2-v\).
+Thus \(M+w=e+c\ge5-p\). By~\eqref{sum}, \(v+\rho\le g+\ell\).
+This forces \(v\le g\), hence \(\rho=\theta>g\) and \(\ell>0\).
+Now \(f'\le\rho\), and~\eqref{d} yields \(d\le g-v+f'<2\theta\).
+
+In the second case use \(t=6-d-w-a,\ c\le w+a+f-3+p\).
+The failed test gives
+\[
+ d\le 3p+2v+3f+w+a-6\le2g-p+v+2\rho ,
+\]
+using \(w\le2+2p,\ a\le2-v-\rho\).
+For \(v\le g\) the last bound is at most \(5\theta-p<0\).
+For \(v>g\) we have \(\rho=0\), proving \(d\le2g\).
+In all cases \(w\ge3-p-\rho/2>2\) and
+\[
+  w+3d<2+2p+6\theta<3,\qquad
+  s+3d\le 3+p+\rho/2+3d<4 .
+\]
+Lemma~\ref{four} with \(m_1=w,\ m_2=2,\ m_3=s\) gives the final
+contradiction. Thus \(x+y\ge87/20\) when \(x<8/3\), implying the
+asserted bound on \(x\).\hfill\(\square\)
+
+\newpage
+\begin{thebibliography}{7}
+\bibitem{sixth} L.~L\'opez Sanz (project direction) and OpenAI Codex,
+\href{https://github.com/llopez-s/erdos-644-adaptive/tree/28412d34295cb2882742b8c9df682bc9d0e702c0/sixth}{A \(5/6\) bound for uniform families with property \((7,2)\)}, 28 December 2026.
+\bibitem{op} Same authors,
+\href{https://github.com/llopez-s/erdos-644-adaptive/tree/28412d34295cb2882742b8c9df682bc9d0e702c0/opposite}{Opposite requests and three intersecting edges}, 29 December 2026.
+\bibitem{ex} Same authors,
+\href{https://github.com/llopez-s/erdos-644-adaptive/tree/28412d34295cb2882742b8c9df682bc9d0e702c0/exchange}{Separating the largest intersection from one third}, 29 December 2026.
+\bibitem{turn} Same authors,
+\href{https://github.com/llopez-s/erdos-644-adaptive/tree/28412d34295cb2882742b8c9df682bc9d0e702c0/turning}{A larger intersection when the middle one approaches one third}, 29 December 2026.
+\bibitem{wt} Same authors,
+\href{https://github.com/llopez-s/erdos-644-adaptive/tree/28412d34295cb2882742b8c9df682bc9d0e702c0/weighted}{A weighted bound for the two largest intersections}, 29 December 2026.
+\bibitem{mv} Same authors,
+\href{https://github.com/llopez-s/erdos-644-adaptive/tree/28412d34295cb2882742b8c9df682bc9d0e702c0/moving}{Moving the intersection in a triple of edges}, 29 December 2026.
+\bibitem{sat} Same authors,
+\href{https://github.com/llopez-s/erdos-644-adaptive/tree/28412d34295cb2882742b8c9df682bc9d0e702c0/saturation}{A strict bound on the union of three edges}, 29 December 2026.
+\end{thebibliography}
+\end{document}
