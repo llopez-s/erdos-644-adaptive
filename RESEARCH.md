@@ -12,6 +12,12 @@ $$
 
 Only the upper bound is claimed as a contribution. The lower bound comes from the complete family. Both questions remain open in this work.
 
+## A larger intersection when the middle one approaches one third
+
+On 29 December 2026 the [new argument](turning/paper.pdf) uses an edge whose intersection with the first edge can be changed after inspecting a reply. This avoids estimates for the density of a chosen trace. A trial that fixed the replacement in advance allowed both lower bounds to charge the same part of the reply. In the proof the larger part of that overlap is removed, giving the inequality $w\le 2+2p$ in units of $k/6$. The three mask assignments then exclude $0<p<1/3$ when the middle entry is exactly 2 in the limit.
+
+A separate AI reading checked the limiting argument and recomputed the coverings and price inequalities. The proof clarifies the use of (M), the passage to a diagonal subsequence and agreement after intersecting with the earlier reply. [Reproduction notes](turning/README.md) distinguish the finite checks from the mathematical argument. No human review or claim of priority. The general upper bound is unchanged. For a larger limiting middle entry the change of trace need not preserve both the size of the new trace and the same control of the exterior part.
+
 ## Testing earlier replies at bounded excess, 29 December 2026
 
 [Proof](testing/paper.pdf) · [Guide and code](testing/README.md)

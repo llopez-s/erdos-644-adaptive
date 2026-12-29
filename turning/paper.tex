@@ -1,0 +1,348 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=25mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,xcolor,fancyhdr,microtype}
+\usepackage[unicode,colorlinks,hypertexnames=false]{hyperref}
+\definecolor{ink}{HTML}{143B55}
+\definecolor{sea}{HTML}{0B665D}
+\hypersetup{linkcolor=ink,urlcolor=sea,citecolor=sea,
+ pdftitle={A larger intersection when the middle one approaches one third},
+ pdfauthor={OpenAI Codex (GPT-6), project directed by Lidia López Sanz}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\textsc{Changing one trace}}
+\fancyhead[R]{\small\color{ink}Erd\H os problem 644}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\newcommand{\pos}[1]{(#1)_+}
+\newcommand{\step}[1]{\par\smallskip\noindent\textbf{#1}\enspace}
+\newcommand{\HH}{\mathcal H}
+\DeclareMathOperator{\supp}{supp}
+\setlength{\emergencystretch}{1.2em}
+\allowdisplaybreaks[2]
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\small\color{sea}\sffamily ERD\H OS PROBLEM 644\quad / \quad TRANSVERSALS\quad / \quad 29 DECEMBER 2026\par}
+\vspace{1em}
+{\LARGE\color{ink}\bfseries A larger intersection when the middle one\\[3pt]
+approaches one third\par}
+\vspace{0.9em}
+{\normalsize Project directed by Lidia L\'opez Sanz\par}
+{\small Mathematical work and software by OpenAI Codex (GPT-6)\par}
+\end{center}
+
+\begin{abstract}
+Let every seven members of a family of \(k\)-sets admit a transversal
+of at most two points. Suppose the transversal number of the whole
+family is at least \((5/6-o(1))k\). In any triple with empty common
+intersection whose middle pairwise intersection has size
+\((1/3+o(1))k\), the largest has size at least \((7/18-o(1))k\).
+The proof chooses a new trace on one member after observing an
+auxiliary edge. This makes two lower bounds charge disjoint parts
+of that edge.
+\end{abstract}
+
+\section{Statement and limit convention}
+A transversal meets every member, also called an edge. Write
+\(\tau\) for its minimum cardinality. Assume \(P_7\), so any seven
+edges, with repetitions allowed, have a transversal of at most two
+points. A \emph{good} triple of edges has empty common intersection.
+Its profile lists the three pairwise intersection sizes in decreasing
+order, allowing ties.
+
+\begin{theorem}\label{main}
+For every \(\varepsilon>0\) there are \(\eta>0\) and \(k_0\) with
+the following property. For \(k\ge k_0\), let a \(k\)-uniform family
+satisfy \(P_7\) and \(\tau\ge(5/6-\eta)k\). If a good triple has
+middle intersection size in \([(1/3-\eta)k,(1/3+\eta)k]\), its
+largest intersection has size at least \((7/18-\varepsilon)k\).
+\end{theorem}
+Testing seven distinct edges suffices too, since \(\tau>6\)
+can be imposed by the choices of \(\eta,k_0\).
+The earlier separation in~\cite{ex} gives a positive unspecified
+gap above \(1/3\) for the largest intersection of every good triple.
+Here the middle intersection is restricted. This is a partial result
+on Erd\H os problem 644. It leaves the unrestricted bound of
+\cite{sixth} unchanged and both asymptotic questions open.
+
+\newpage
+Suppose the theorem fails. Pass to a sequence with \(k\to\infty\),
+\(\liminf 6\tau/k\ge5\), and good triples with middle size tending
+to \(2\) and largest size bounded away below \(7/3\), in units
+of \(k/6\). In what follows write \(AB=A\cap B\) and \(\abs A\)
+for the limit of \(6\#A/k\) along subsequences. Agreement in the
+limit means symmetric difference of limiting size zero. Goodness
+and required disjointness hold exactly at every index.
+
+Pass to a further sequence on which the sets of good profiles
+converge in Hausdorff distance in \([0,6]^3\). For example,
+stabilize which cells of each dyadic mesh are met by successive
+subsequences and take a diagonal sequence. The closed limiting
+set then contains each subsequential limit of profiles and every
+point of it is approximable along the entire sequence.
+Choose a limiting good profile with middle entry \(2\)
+minimizing its first entry \(x\). By~\cite[Theorem 1 and the final
+lemma]{ex} the profile has the form
+\[
+           (x,2,z),\qquad x=2+p,\quad z=1+u,\quad
+           0<p<1/3,\quad 0\le u\le p.
+\]
+Use any realizing good triple \(B,C,E\), with the following notation.
+\[
+ \setlength{\arraycolsep}{3.2pt}
+ \begin{array}{c|cccccc}
+ \text{region}& X=BE & P=BC & Z=CE &
+ D=B\setminus(C\cup E)&W=C\setminus(B\cup E)&V=E\setminus(B\cup C)\\
+ \text{size}&x&2&z& d=2-p&3-u&3-p-u
+ \end{array}
+\]
+
+A \emph{request} of limiting size below \(5\) has a reply, an edge
+missing it. At size \(5\) trim a vanishing mass first. We may retain
+any specified part of size strictly below \(5\). For four fixed
+edges, a pair meeting them all is called a transversal pair.
+We cannot put both points of each such pair together in at least
+one of three blocks of limiting sizes strictly below \(5\).
+Indeed adding one reply per block would contradict \(P_7\).
+Fractional allocations of finitely many regions are valid with
+strict margins, by rounding counts within each region, retaining
+every point.
+
+Two tests from~\cite[Lemma 2]{op} will be used. For any limiting
+good profile with entries \(i,j,l\) in any order,
+\begin{align}
+ i+j+l-5&\le\pos{2i-4}+\pos{2j-4}+\pos{2l-4}
+               &&\text{if }\max(i,j,l)<4, \tag{S}\label{s}\\
+ \text{at least two entries}&\text{ are at least }2
+               &&\text{if }\max(i,j,l)<8/3. \tag{M}\label{m}
+\end{align}
+
+\newpage
+\section{Changing the trace on \(B\)}
+\begin{lemma}\label{change}
+For any target \(L\subseteq B\setminus C\) of limiting size \(x\),
+with \(\abs{LX}=h<2\), there is, after passage to a subsequence,
+an edge \(E'\) avoiding \(P,Z\) such that \(BE'\) agrees with \(L\)
+in the limit. Moreover
+\[
+  1\le\abs{CE'}\le x-1,\qquad
+  \abs{V'\setminus V}\le h-p,\qquad V'=E'\setminus(B\cup C).
+\]
+\end{lemma}
+
+\begin{proof}
+For sufficiently small fixed \(\xi>0\), allow on \(B\setminus C\)
+the target enlarged by mass \(\xi\). On \(C\setminus B\) allow
+a subset of \(W\) of size \(5-x-\xi\), which fits since \(u\le p\).
+Request the rest of \(B\cup C\), of cost \(5\), retaining \(P,Z\).
+For a reply \(R\) write
+\[
+ A=\abs{BR}\le x+\xi,\qquad c=\abs{CR}\le5-x-\xi,
+ \qquad h_0=\abs{XR}\le h+\xi,\qquad f=\abs{VR}.
+\]
+We have \(h_0+f\ge3\). Otherwise use blocks starting with
+\[
+     XR\cup P\cup VR,\qquad XR\cup Z\cup DR,\qquad X\cup CR .
+\]
+Distribute \(W\setminus R\) freely.
+The possible pairs are between \(XR\) and \(C\), between
+\(X\setminus R\) and \(CR\), between \(P\) and \(VR\),
+or between \(Z\) and \(DR\). All are covered.
+Indeed the initial loads are \(2+h_0+f,z+A,x+c\), all below \(5\).
+The total including distribution is \(6+x+A+h_0+f<15\).
+
+If \(A,c\ge2\), test~\eqref{s} for \(B,C,R\) gives \(A+c\ge5\).
+Then \(f\le1\), impossible since \(h+\xi<2\).
+Suppose \(A<2\). Then \(c<2\) would contradict~\eqref{m}, so \(c\ge2\) and
+\(A\le c-1\le4-x-\xi\) by~\eqref{s}. Use the following assignment,
+where \(12\) means use blocks 1 and 2, and slashes allow splitting.
+\[
+ \begin{array}{c|ccccccc}
+ &XR&P&Z&CR&W\setminus R&VR\phantom{\cup}&X\setminus R\\\hline
+ &12&13/23&1&2&1/2&3&2
+ \end{array}
+\]
+Put \(DR\) in block 1. This covers the same pairs. Block 3
+has size \(2+f\le2+3-p-u<5\). The first two start at
+\(z+A,x+c\), both below \(5\), and together finish at
+\(6+x+A<10\), a contradiction.
+
+Thus \(A\ge2,\ c<2\). For each fixed \(\xi\) this gives a limiting
+profile \((A,2,c)\), so \(A\ge x\) by minimality.
+Let \(\xi\downarrow0\) by a diagonal subsequence, keeping exact
+avoidance. Then \(\abs{BE'}=x\), and the bound \(\abs{BR\setminus L}\le\xi\)
+gives agreement in the limit. Since \(\abs{CE'}\le2\), the middle
+entry is still \(2\), giving the stated bounds by~\cite{ex}.
+Now \(\abs{V'}\le3-p\) and \(\abs{V'V}\ge3-h\), as desired.
+\end{proof}
+
+\newpage
+\section{Three assignments}
+For an edge \(H\) missing \(P\), put
+\[
+ a=\abs{XH},\quad b=\abs{ZH},\quad f=\abs{VH},\quad
+ t=\abs{DH},\quad c=\abs{WH}.
+\]
+Write \(s=a+t,w=b+c,e=a+b+f\) for the sizes of the intersections
+with \(B,C,E\), respectively.
+For \(B,C,E,H\) use the regions and three assignments below.
+The first row records exact membership in the four edges.
+\[
+\setlength{\arraycolsep}{3.7pt}
+\begin{array}{c|cccccccccc}
+ &BEH&CEH&BC&EH&BE&CH&BH&CE&B&C\\
+ \text{size}&a&b&2&f&x-a&c&t&z-b&d-t&3-u-c\\\hline
+ \mathrm{I}&12&13&1&1&12/23&2/13&12/3&13/23&1/3&1/2\\
+ \mathrm{II}&12&13&1/23&12/13&12/3&13/23&12/3&13/23&1/3&1/2\\
+ \mathrm{III}&123&12&1&1&13/23&12/3&2&2&1/2&1/2/3
+\end{array}
+\]
+The remaining singletons \(E,H\) have no partner since \(P\)
+misses both. In each row, for any two columns whose labels
+together include the four edges, all their options meet.
+
+For three nonnegative block prices, charge each region its size
+times the price of its cheapest option. If the total is strictly
+less than five times the price sum for every nonzero price vector,
+the assignment fits with all loads strictly below \(5\). Otherwise
+failure of such a fit separates the compact convex set of attainable
+loads from the open box \((-\infty,5)^3\). A separating normal
+must be nonnegative and gives a price vector violating the test.
+
+For ordered prices \(i\le j\le l\), subtract \(\pos{l-i-j}(0,0,1)\),
+and put \(l'=\min(l,i+j)\). The remaining vector is a nonnegative
+combination of \(011,111,112\) with coefficients \(j-i,i+j-l',l'-j\).
+All subset sum comparisons are fixed on each side of the split
+\(l=i+j\), so the charge is linear there. Thus it suffices to check
+these rays and \(001\), with permutations. The table gives charge
+minus five times the price sum. One row of assignments must be used
+throughout all ten tests.
+\[
+\small
+\setlength{\arraycolsep}{5pt}
+\begin{array}{c|ccc}
+ &\mathrm{I}&\mathrm{II}&\mathrm{III}\\\hline
+001&z-5&z+c-5&x-5\\
+010&x-5&a-5&z+s-5\\
+011&x+z+t+c-10&x+z+f+t+c-10&x+z+s+c-10\\
+100&e-3&e-5&e-3\\
+101&z+b+f-4&z+w+f-4&x+e+c-8\\
+110&x+a+f-4&2a+f-4&z+e-4\\
+111&p+z+f-3&z+a+2f+c-5&p+e-3\\
+112&p+2z+f+t-8&p+2z+2f+t+2c-8&2+2p+e+c-8\\
+121&2+2p+z+f+c-8&z+2a+2f+c-10&p+z+a+e+t-8\\
+211&x+z+e+f-8&z+2a+w+3f-8&x+2e-8
+\end{array}
+\]
+
+\newpage
+\section{Choosing the target after seeing a reply}
+\begin{lemma}\label{min}
+For every edge \(H\) missing \(P\),
+\[
+                  f<2-2p\quad\Longrightarrow\quad a+f\ge d .
+\]
+\end{lemma}
+\begin{proof}
+Suppose \(a+f<d\), so \(e<d+z\le3\).
+Assignment I fits. For \(011\) use \(x+t\le4\) and \(z+c\le4\).
+For \(101\) use \(z+b+f\le 2z+f<4\), and \(110\) is strict
+by assumption. We have \(p+z+f<3\) and \(p+t\le2\),
+giving \(111,112\). For \(121\) use \(2+2p+f<4\)
+and \(z+c\le4\). For \(211\) use
+\(x+z+e+f<4+2z+f<8\). The other three tests are immediate.
+\end{proof}
+
+Fix \(\rho>0\) so small that \(3p+3\rho<1\).
+Request \(P\), all but size \(\rho\) of \(V\), and size
+\(p+u+\rho\) in \(X\), of total cost \(5\), retaining \(P\).
+A reply \(H\) has
+\[
+                 f\le\rho,\qquad d-\rho\le a\le2-u-\rho
+\]
+by Lemma~\ref{min}. The next step bounds its contact with \(C\)
+without a density hypothesis.
+
+\begin{lemma}\label{cap}
+For this reply \(w\le2+2p\).
+\end{lemma}
+\begin{proof}
+From \(B\setminus C=X\cup D\) delete mass \(d\), taking
+\(XH\) first, then \(DH\), and if necessary more of \(D\).
+This is possible since \(\abs D=d\).
+The remaining target \(L\) has size \(x\), and
+\[
+ \abs{LX}=h=x-\min(a,d)\le 2p+\rho,\qquad
+ \abs{LH}=\pos{s-d}.
+\]
+Apply Lemma~\ref{change}. With \(f'=\abs{V'H}\),
+\[
+ f'\le f+h-p\le p+2\rho<2-2p .
+\]
+By agreement in the limit \(\abs{BE'H}=\abs{LH}\).
+Lemma~\ref{min} applies to \(B,C,E'\) with the same \(H\).
+It gives \(\pos{s-d}+f'\ge d\). Since \(f'<d\), we have
+\(s+f'\ge2d\). The parts of \(H\) in \(B,C,V'\) are disjoint.
+Hence \(w\le6-2d\).
+\end{proof}
+
+\newpage
+\section{The last two assignments}
+We return to the original \(B,C,E,H\). Recall that
+\[
+ a\le 2-u-\rho,\quad f\le\rho,\quad t\le2-p,\quad
+ w\le2+2p,\quad u\le p,\quad 3p+3\rho<1 .
+\]
+In particular \(e\le 2-u+z=3\).
+
+\step{Case \(c<2-u-\rho\).}
+Use assignment II. For \(011\) use \(x+t,z+c\le4\)
+and \(f<1\). For \(101\) and \(110\),
+\[
+ z+w+f\le3+3p+\rho<4,\qquad 2a+f\le4-2u-\rho<4 .
+\]
+The two tests at \(111,112\) use the split:
+\[
+ z+a+2f+c<5-u,\qquad
+ p+2z+2f+t+2c<8 .
+\]
+For \(121\) use \(z+c\le4\) and \(a+f\le2\).
+For \(211\) use \(z+2(a+f)+w+f\le7-u+2p+\rho<8\).
+The three remaining tests follow from \(z+c\le4,\ a\le2,\ e\le3\).
+
+\step{Case \(c\ge2-u-\rho\).}
+Use assignment III. Here \(b=w-c\le u+2p+\rho\), so
+\[
+             e\le2+2p+\rho,\qquad e+c\le4-u+2p.
+\]
+We have \(z+s\le5-p-\rho\) and
+\(x+z+s+c\le9+2p\) by using \(x+t\le4\), \(z+a\le3\)
+and the bound on \(w\). Also
+\[
+ x+e+c\le6+3p,\qquad z+e\le3+3p+\rho,\qquad p+e\le2+3p+\rho.
+\]
+For the last three tests,
+\[
+ \begin{aligned}
+  2+2p+e+c&\le6+4p,\\
+  p+z+a+e+t&\le7+2p+\rho,\\
+  x+2e&\le6+5p+2\rho.
+ \end{aligned}
+\]
+Both cases give a forbidden cover, proving Theorem~\ref{main}.\hfill\(\square\)
+
+\begin{thebibliography}{3}
+\bibitem{sixth} L.~L\'opez Sanz (project direction) and OpenAI Codex,
+\href{https://github.com/llopez-s/erdos-644-adaptive/tree/ffa46b4dda21974b09a265d9571318c583c85e6f/sixth}{A \(5/6\) bound for uniform families with property \((7,2)\)}, 28 December 2026.
+\bibitem{op} Same authors,
+\href{https://github.com/llopez-s/erdos-644-adaptive/tree/ffa46b4dda21974b09a265d9571318c583c85e6f/opposite}{Opposite requests and three intersecting edges}, 29 December 2026.
+\bibitem{ex} Same authors,
+\href{https://github.com/llopez-s/erdos-644-adaptive/tree/ffa46b4dda21974b09a265d9571318c583c85e6f/exchange}{Separating the largest intersection from one third}, 29 December 2026.
+\end{thebibliography}
+\end{document}
