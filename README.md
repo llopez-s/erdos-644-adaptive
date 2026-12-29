@@ -2,7 +2,7 @@
 
 **Partial result on [Erdős Problem 644](https://www.erdosproblems.com/644) · 29 December 2026**
 
-[Main result (PDF)](sixth/paper.pdf) · [Verification guide](sixth/README.md) · [Numerical statement in Lean](sixth/Statement.lean) · [Eight local edges](eight/paper.pdf) · [Eight prescribed edges](obstruction/paper.pdf) · [Almost cores](cores/paper.pdf) · [Ordered chains](chains/paper.pdf) · [First paper](paper.pdf) · [Seven-tenths occupancy](seven-tenths/paper.pdf) · [Shattered traces](shattering/paper.pdf) · [Research notes](RESEARCH.md) · [Problem tracker](https://erdosproblemaday.com/problem/644)
+[Main result (PDF)](sixth/paper.pdf) · [Verification guide](sixth/README.md) · [Numerical statement in Lean](sixth/Statement.lean) · [Eight local edges](eight/paper.pdf) · [Eight prescribed edges](obstruction/paper.pdf) · [Almost cores](cores/paper.pdf) · [Ordered chains](chains/paper.pdf) · [First paper](paper.pdf) · [Seven-tenths occupancy](seven-tenths/paper.pdf) · [Shattered traces](shattering/paper.pdf) · [Opposite requests](opposite/paper.pdf) · [Research notes](RESEARCH.md) · [Problem tracker](https://erdosproblemaday.com/problem/644)
 
 Suppose every subfamily of at most seven edges in a $k$-uniform hypergraph has a transversal of at most two points. For every integer $k \ge 1$ the sixth note gives
 
@@ -22,6 +22,12 @@ Taking all $k$-subsets on $\lceil7k/4\rceil-1$ points gives a lower leading coef
 | [Third](seven/paper.pdf) | $\lceil 67k/80\rceil+1$ | Cutting three intersections while covering a prescribed trace of an earlier reply |
 | [Second](supplement/paper.pdf) | $\lceil 346k/413\rceil+1$ | Two gaps in the intersection sizes and a simultaneous restriction on three contacts |
 | [First](paper.pdf) | $\lceil 31k/37\rceil+1$ | Coordinated choices of disjoint and nested traces and a pair of static and adaptive tests |
+
+## A necessary condition near five sixths, 29 December 2026
+
+[Opposite requests](opposite/paper.pdf) · [Proof and checks](opposite/README.md)
+
+Measure sizes in units of $k/6$. In a sequence with $\tau/k$ tending to $5/6$, every pair meeting in size $p$ bounded away from both ends of $(2,7/3)$ eventually extends to a triple with empty common intersection. Both new intersections are smaller than $8/3$, and one is smaller than $p-1/3$. Thus a family with even one pair in a fixed closed subinterval lacking this extension has a strictly smaller asymptotic upper bound. The general upper bound at the top of this page is unchanged.
 
 ## A bound in terms of ground set size, 29 December 2026
 

@@ -1,0 +1,378 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=25mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,xcolor,fancyhdr,microtype}
+\usepackage[unicode,colorlinks,hypertexnames=false]{hyperref}
+\definecolor{ink}{HTML}{143B55}
+\definecolor{sea}{HTML}{0B665D}
+\hypersetup{linkcolor=ink,urlcolor=sea,citecolor=sea,
+ pdftitle={Opposite requests and three intersecting edges},
+ pdfauthor={OpenAI Codex (GPT-6), project directed by Lidia López Sanz}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\textsc{Opposite requests}}
+\fancyhead[R]{\small\color{ink}Erd\H os problem 644}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\newcommand{\pos}[1]{(#1)_+}
+\newcommand{\step}[1]{\par\smallskip\noindent\textbf{#1}\enspace}
+\newcommand{\HH}{\mathcal H}
+\DeclareMathOperator{\supp}{supp}
+\setlength{\emergencystretch}{1.2em}
+\allowdisplaybreaks[2]
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\small\color{sea}\sffamily ERD\H OS PROBLEM 644\quad / \quad TRANSVERSALS\quad / \quad 29 DECEMBER 2026\par}
+\vspace{1em}
+{\LARGE\color{ink}\bfseries Opposite requests and\\[3pt] three intersecting edges\par}
+\vspace{0.9em}
+{\normalsize Project directed by Lidia L\'opez Sanz\par}
+{\small Mathematical work and software by OpenAI Codex (GPT-6)\par}
+\end{center}
+\begin{abstract}
+Consider families of \(k\)-sets in which every seven members can be hit
+by two points. Suppose their transversal numbers divided by \(k\)
+tend to \(5/6\) as \(k\to\infty\). We prove the following for large \(k\).
+Measure sizes in units of \(k/6\). A pair meeting in size \(p\) strictly
+between \(2\) and \(7/3\), away from the endpoints, extends to three
+members with empty common intersection. The two new intersections
+have sizes below \(8/3\) and at least one is smaller than \(p-1/3\).
+The proof compares replies to nearby requests by making a third request
+whose allowed points cover both complements.
+\end{abstract}
+
+\section{An extension of each pair}
+A transversal meets every edge. Its minimum cardinality is \(\tau\).
+Assume \(P_7\), meaning that any list of seven edges can be hit by two points,
+with repetitions allowed. We use \(\abs{S}=6\#S/k\) and write \(BE=B\cap E\).
+A triple is \emph{good} if its common intersection is empty.
+
+\begin{theorem}\label{main}
+Fix \(0<\delta\le1/6\). There exist \(\eta>0\) and \(k_0\) such that,
+for \(k\ge k_0\), every \(k\)-uniform family with \(P_7\) and
+\(\tau\ge (5/6-\eta)k\) has the following property.
+For every pair of edges \(B,E\) with \(2+\delta\le p=\abs{BE}\le7/3-\delta\),
+some edge \(R\) makes \(B,E,R\) good and satisfies
+\[
+ \max(\abs{BR},\abs{ER})\le 8/3-\delta/40,\qquad
+ \min(\abs{BR},\abs{ER})\le p-1/3-\delta/40 .
+\]
+\end{theorem}
+In particular the coefficient improves strictly for families with even one
+pair in this interval admitting no such extension. We do not settle the conjectured
+\(3/4\) or the question of limits in Erd\H os problem 644~\cite{ep}.
+The version with seven distinct edges gives the same conclusion, since
+a family of at most six edges has \(\tau\le6\).
+
+\step{Limit convention.}
+Suppose the theorem fails. Choose counterexamples with \(k\to\infty\),
+\(\liminf 6\tau/k\ge5\), and distinguished pairs \(B,E\).
+All sizes from here on denote limits along subsequences, with \(p\)
+the limiting intersection. Each argument uses only finitely many sets.
+Pass to further subsequences for their region sizes whenever needed.
+Say two sets agree in the limit if the size of their symmetric difference
+tends to zero. Disjointness needed for a good triple is always exact.
+\newpage
+\section{Tests on three edges}
+A \emph{request} for a set of size strictly below \(5\) returns some
+edge disjoint from it, by the assumption on \(\tau\).
+For a limiting cost \(5\) we may omit a vanishing mass from the request
+to make the actual count below \(\tau\), preserving any designated
+part of size strictly below \(5\).
+For \(j\) fixed edges, if all transversal pairs are covered by
+\(7-j\) blocks of sizes strictly below \(5\), take one
+reply per block. No pair can hit all seven edges, a contradiction.
+A split into prescribed masses is implemented by rounding counts within
+each region, keeping every point and changing each limiting load by zero.
+Negligible regions may be put in every block.
+
+\begin{lemma}\label{triple}
+Write \(p_1,p_2,p_3\) for the sizes of the three pairwise intersections
+of a good triple and \(\sigma\) for their sum. Then \(\sigma\le8\).
+If all \(p_i<4\), then
+\[
+ \sigma-5\le\sum_i\pos{2p_i-4}. \tag{S}\label{S}
+\]
+If all \(p_i<8/3\), at least two are at least \(2\).
+\end{lemma}
+\begin{proof}
+We detail the strict-margin versions of the tests in~\cite{sixth}.
+The intersections \(P_i\) are disjoint. Opposite each \(P_i\)
+there is a private part \(Q_i\) of size \(6-\sigma+p_i\) in
+the third edge. A pair hitting all three uses two different \(P_i\)
+or a \(P_i\) and its opposite \(Q_i\).
+
+Split each \(P_i\) in halves assigned to blocks \(12/34,13/24,14/23\),
+respectively. Thus \(12\) means use blocks 1 and 2. Split \(Q_i\) by
+the rule for \(P_{i+1}\) cyclically. These cover the pairs and each
+load is \((18-\sigma)/2\), giving the first test.
+If \eqref{S} fails, choose \(t_i\in[0,p_i]\) of sum \(\sigma-5\)
+strictly above \(\pos{2p_i-4}\) for every positive \(p_i\)
+and strictly below \(p_i\) there. Increase the sum slightly, retaining
+the strict inequalities. Give \(P_i,Q_i\) to block \(i\), mass \(t_i\)
+of \(P_i\) also to both other blocks among the first three, and
+its rest also to block four. The loads
+\(6-\sigma+2p_i+\sum_j t_j-t_i\) and \(\sigma-\sum_j t_j\)
+are strictly below \(5\), a contradiction.
+
+For the last assertion write \(p_1=u\ge p_2=q\ge p_3=r\) and
+suppose \(q<2,\ u<8/3\). Then \(\sigma\le\max(5,2u+1)<7\).
+Request \(P_2,P_3\), continuing up to \(5\) first in \(P_1\) and
+then in \(Q_2\). This is possible since \(q+r<4\) and
+\(\sigma+\abs{Q_2}=6+q\). Write \(H,A,D,F\) for the reply's traces
+in \(P_1,Q_1,Q_2,Q_3\), with sizes \(h,a,d,f\). We must cover
+\[
+ H\times(P_2\cup P_3\cup Q_1),\qquad (P_1\setminus H)\times A,
+ \qquad P_2\times D,\qquad P_3\times F .
+\]
+For \(u\le1\) all doubles were requested, so \(H\) is empty.
+The three remaining product loads sum to at most \(9\).
+If one load is at least \(5\), put the other two in one block
+and split that product across two blocks repeating its double,
+for loads at most \(1+6/2=4\). Otherwise use one block per product.
+\newpage
+Now let \(u>1\). We have \(h\le\pos{\sigma-5}\) and
+\[
+ h+q+d<5,\qquad h+r+f<5 .
+\]
+Indeed for \(\sigma\ge5\) these loads are at most \(1+2q,1+2r\).
+Otherwise \(H\) is empty, \(d\le1+q\) and \(r+f\le6-u\).
+Start three blocks
+\[
+ H\cup P_2\cup D,\quad H\cup P_3\cup F,\quad P_1 .
+\]
+If \(u+a<5\), add \(A\) to the third. For \(H\) nonempty, we also
+need \(Q_1\setminus A\), which can be split freely since in that case
+\(\sigma\ge5\) and the total is
+\(6+u+2h+d+f\le18-\sigma+2h\le8+\sigma<15\).
+
+Suppose \(\ell=u+a-5\ge0\). Since \(h+d+f\le6-a\) and
+\(a\le6-q-r\), we have
+\[
+ \sigma+h+d+f+2\ell\le3u+2<10,\qquad
+ 6+2u+h+d+f+\ell\le7+3u<15.
+\]
+If both first loads plus \(\ell\) are strictly below \(5\),
+give the same mass slightly above \(\ell\) of \(A\) to both
+and its rest to the third. Split \(P_1\setminus H\) also between the
+first two and distribute \(Q_1\setminus A\) freely. The displayed
+inequalities give the combined capacity of the first two and the
+total capacity.
+
+Otherwise, exchanging indices 2 and 3 if necessary,
+\(h+q+d+\ell\ge5\), so \(f\le u+q-4\). Replace the second
+block by \(P_1\cup P_3\cup F\), split \(A\) between the last two,
+then distribute \(Q_1\setminus A\) freely. Indeed
+\[
+ u+r+f\le u+\sigma-4\le\max(u+1,3u-3)<5,\qquad
+ 2u+r+f+a\le 6+2u-q+f\le 3u+2<10 .
+\]
+The total \(6+2u+h+d+f\) is below \(15\) as above. All cases
+give the forbidden cover.
+\end{proof}
+
+\section{Saturated replies}
+Let \(P=BE,\ X=B\setminus E,\ Y=E\setminus B,\ n=6-p\), so that
+both exclusive parts have size \(n\). Fix
+\[
+ \lambda=\delta/20,\qquad b=13/3-p+\lambda,\qquad c=8/3-\lambda .
+\]
+Thus \(2<b<c<8/3,\ b+c=n+1\).
+Allow arbitrary target subsets of \(X,Y\) of sizes \(b,c\)
+or \(c,b\), requesting the rest of \(B\cup E\) at cost \(5\).
+Keep all of \(P\) in the request. The reply \(R\) avoids \(P\).
+Its traces in \(X,Y\) agree in the limit with the two targets.
+
+Indeed, the triple \(B,E,R\) is good. If one contact is below \(2\),
+the other is at least \(2\) by Lemma~\ref{triple}. Then \eqref{S} bounds
+the smaller by \(p+c-3=p-1/3-\lambda\), giving the desired extension
+for all large indices by the strict margins. With both at least \(2\),
+\eqref{S} forces their sum to be at least \(7-p\), proving the claim.
+Write \(O_R=R\setminus(B\cup E)\). Its size is \(p-1\).
+\newpage
+\step{Opposite requests.}
+Consider two such replies \(R,R'\) in the order \(b,c\).
+If their two targets on each side together cover that side in the limit,
+then
+\begin{equation}\label{op}
+ \abs{O_R\cap O_{R'}}\ge 3-p .
+\end{equation}
+In fact the total overlap in \(X,Y\) is \(2b-n+2c-n=2\).
+Use the three blocks
+\[
+ P\cup RR',\qquad BR\cup ER',\qquad ER\cup BR'.
+\]
+Add to all blocks the negligible part of \(X\cup Y\) missed by both.
+A pair hitting \(B,E,R,R'\) and using \(P\) is covered in the first
+block. Otherwise it uses one point on each side. If one hits both
+replies it belongs to all blocks, and otherwise the points hit
+opposite replies. The last two loads are \(b+c<5\).
+Thus the first load \(p+2+\abs{O_R\cap O_{R'}}\) is at least \(5\).
+
+If two targets on each side differ by sufficiently little, a single
+opposite choice can cover both complements since \(2b,2c>n\).
+Apply \eqref{op} to each reply and the common opposite reply.
+By the triangle inequality for directed differences this gives
+\begin{equation}\label{step}
+ \abs{O_R\setminus O_{R'}}\le 2\big((p-1)-(3-p)\big)=4(p-2).
+\end{equation}
+The same holds in the reverse direction.
+
+\step{A second kind of request.}
+Allow prescribed subsets of \(P,X,Y\) of respective sizes
+\[
+ h_0=p-1+2\lambda,\qquad s_0=10/3-p,\qquad t_0=14/3-p-2\lambda .
+\]
+Their sum is \(7-p\), so requesting the rest costs \(5\).
+Let \(W\) be a reply, and write \(h,s,t\) for its three trace
+sizes. Thus \(h\le h_0,\ s\le s_0,\ t\le t_0\).
+Put \(A=\abs{BW}=h+s\le7/3+2\lambda\).
+We claim \(A\ge2\).
+
+Use a reply of the first kind in order \(c,b\), insisting on
+\(XR\cap XW=\varnothing\). This is possible even with the
+vanishing cost adjustment, since \(s_0+c=n-\lambda\) and
+the protected set \(P\cup XW\) has size at most \(10/3\).
+Minimize the overlap with \(YW\) on the other side. Then
+\[
+ \abs{RW}\le \pos{t+b-n}+p-1
+     \le\max(p-1,t_0+p-c)\le 2-\lambda .
+\]
+The triple \(B,R,W\) is good, so the claim follows from
+Lemma~\ref{triple}.
+
+\step{A gap.}
+Now use order \(b,c\), again keeping \(XR\) disjoint from \(XW\).
+Put \(y=\abs{YRW},\ g=\abs{O_R\cap W}\), and \(\beta=y+g=\abs{RW}\).
+Then \(\beta\le t_0+p-1<4\). Since \(A,b\ge2\), applying
+\eqref{S} to \(B,R,W\) yields
+\begin{equation}\label{gap}
+ \beta\le b+A-3\qquad\text{or}\qquad \beta\ge7-b-A .
+\end{equation}
+The gap is at least
+\(2p-10/3-6\lambda>4(p-2)\).
+\newpage
+\section{Excluding small contact at one end}
+We prove that the upper alternative in \eqref{gap}, meaning
+\(\beta\ge7-b-A\), holds whenever \(y=t\). This overlap is attainable
+since \(t_0<c\). Suppose instead \(\beta\le b+A-3\).
+For \(B,R,E,W\) the following table gives a three-block cover.
+Each column specifies membership in exactly the indicated edges.
+A slash separates options for splitting a region.
+Put \(d=6-b-p-s,\ e=p-1-g\).
+\[
+\setlength{\arraycolsep}{4.2pt}
+\begin{array}{c|cccccccccc}
+\text{region}& BEW&REW&BR&EW&BE&RW&BW&RE&B&R\\ \hline
+\text{size}&h&t&b&0&p-h&g&s&c-t&d&e\\
+\text{options}&12&13&1&1&12/3&13/23&12/23&2/13&1/3&1/2
+\end{array}
+\]
+Indeed \(BR\) is disjoint from \(E,W\). Singleton regions \(E,W\)
+have no partner, as \(BRW,BRE\) are empty. The region \(EW\)
+in the table has limiting size zero. For any two columns whose edge
+labels together include all four edges, every choice of options
+shares a block.
+
+\step{Checking the loads.}
+For a nonnegative vector of prices \((u,v,w)\), put \(D=u+v+w\).
+Let \(L\) be the sum over columns of size times the cheapest option,
+where an option costs the sum of its block prices. It suffices that
+\(L<5D\) for each nonzero price. Indeed, if no fractional
+assignment has three loads strictly below \(5\), separate the compact
+convex set of loads from the open box \((-\infty,5)^3\).
+The separating normal must be nonnegative and gives \(L\ge5D\).
+
+It suffices to check the rays in the table. On each cone of fixed
+price ordering one need only distinguish whether the largest price
+exceeds the sum of the others. All comparisons of options are then fixed.
+For \(0\le u\le v\le w\), subtract \((w-u-v)_+(0,0,1)\).
+The remaining vector is a nonnegative combination of
+\((0,1,1),(1,1,1),(1,1,2)\), with coefficients
+\(v-u,\,u+v-\min(w,u+v),\,\min(w,u+v)-v\), respectively.
+Permute for the other orders.
+
+Writing the cheapest cost after substitution as
+\(L=L_0+\alpha h+\xi s+\mu t+\nu g\) gives the table below.
+All four coefficients are nonnegative. For the upper bound replace
+\(h,s\) by \(h_0,s_0\) and \(\mu t+\nu g\) by
+\(\max(\mu,\nu)(11/3-p+3\lambda)\), using \(t+g\le b+A-3\).
+\[
+ \begin{array}{ccc@{\qquad}ccc}
+ (u,v,w)&(\alpha,\xi,\mu,\nu)& L\text{ at most}&
+ (u,v,w)&(\alpha,\xi,\mu,\nu)& L\text{ at most}\\ \hline
+ 001&0011&11/3-p+3\lambda &110&2100&22/3+p+4\lambda\\
+ 010&1100&7/3+2\lambda &111&1111&41/3+4\lambda\\
+ 011&0101&29/3-p+2\lambda &112&0122&55/3-p+5\lambda\\
+ 100&1010&7-p+6\lambda &121&2201&56/3+5\lambda\\
+ 101&0021&40/3-2p+6\lambda &211&2121&62/3-p+10\lambda
+ \end{array}
+\]
+Each bound is strictly below \(5D\), including the fourth row at left
+since \(p\ge2+\delta\). Thus the cover fits, a contradiction.
+\newpage
+\section{Propagating the alternative}
+Fix \(W\) and fix an \(X\)-target of size \(b\) disjoint from \(XW\).
+Connect any \(Y\)-target of size \(c\) to one containing \(YW\)
+by exchanging equal portions in sufficiently small steps.
+More precisely, equalize target counts up to negligible changes and
+partition the two differences into the same fixed number of batches,
+paired with equal counts. In both chains we may use
+\(N=\ceil{4/\delta}\) batches, each of limiting size at most \(6/N\le3\delta/2\).
+At each step choose a reply keeping \(XR\cap XW\) empty.
+
+For neighboring steps the change in \(y\) is at most the exchanged mass,
+and by \eqref{step} the change in \(g\) is at most \(4(p-2)\).
+This mass is below \(2b-n,2c-n\) and
+\(2p-10/3-6\lambda-4(p-2)\), all at least \(17\delta/10\). The alternative in \eqref{gap}
+cannot change. At the end \(y=t\), where we have just excluded
+small contact. Consequently \(\beta\ge7-b-A\) for every such reply.
+This also applies to a previously chosen starting reply disjoint
+from \(XW\) on \(X\), using its actual trace as target.
+
+Choose the least overlap on \(Y\), namely \(y=\pos{t+1-b}\).
+It is positive since \(7-b-A>p-1\). Hence
+\[
+ 7-b-A\le y+g\le t+1-b+p-1,\qquad
+ 7-p\le A+t\le h_0+s_0+t_0=7-p .
+\]
+Thus every \(W\) saturates its targets in the limit, and at minimum
+overlap \(g=p-1\). At that overlap \(O_R\) agrees in the limit with
+\(O_W=W\setminus(B\cup E)\), since both have size \(p-1\).
+
+\step{Reversing the choices.}
+Take any two replies in order \(b,c\) with the same \(X\)-target
+and nearby \(Y\)-targets. Choose a new \(W\) whose allowed portion
+on \(X\) avoids both actual traces there, preserving exact avoidance
+in the request. Indeed \(s_0+b<n\), and the union to protect has size \(b<5\).
+On \(Y\) allow a set containing the complements of both actual traces,
+possible for sufficiently close targets since \(n-c=b-1<t_0\).
+Allow any mass \(h_0\) on \(P\).
+The saturation just proved gives minimum overlap with each reply on
+\(Y\), so their exterior sets agree in the limit.
+
+Finally start with a fixed \(W\) and join a minimum-overlap reply
+to a maximum-overlap one by the same finite exchanges, keeping
+\(XR\) disjoint from \(XW\) and using steps also smaller than
+\(t_0-(b-1)\). Their exterior sets agree in the limit.
+At maximum overlap the good triple \(B,R,W\) therefore has sum
+of doubles
+\[
+ b+A+t+(p-1)=b+6>8,
+\]
+contrary to Lemma~\ref{triple}. This proves Theorem~\ref{main}.
+\hfill\(\square\)
+
+\begin{thebibliography}{2}
+\bibitem{ep} T.~F. Bloom, \href{https://www.erdosproblems.com/644}{Erd\H os Problem 644}.
+\bibitem{sixth} L.~L\'opez Sanz (project direction) and OpenAI Codex,
+\href{https://github.com/llopez-s/erdos-644-adaptive/tree/4a01535f90f43aec93508039a2f734bca37b5be0/sixth}{A \(5/6\) bound for uniform families with property \((7,2)\)},
+Sections 2--3, 28 December 2026.
+\end{thebibliography}
+\end{document}

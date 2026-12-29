@@ -12,6 +12,18 @@ $$
 
 Only the upper bound is claimed as a contribution. The lower bound comes from the complete family. Both questions remain open in this work.
 
+## Controlling replies to opposite requests, 29 December 2026
+
+[Paper](opposite/paper.pdf) · [Section 4 verification](opposite/check.py) · [Scope](opposite/README.md)
+
+The [sixth note](sixth/pivots.tex) excludes triples with three large intersections of total at most 7 using strict inequalities. In the limiting problem with costs just below 5 we lose strictness. In particular three intersections can all be above 2 with sum exactly 7 in the relaxed tests. Applying the same request to one pair at a time does not close this case.
+
+The new theorem starts with **any** pair of size $2+\delta\le p\le7/3-\delta$, in units of $k/6$. If the required extension is absent near $\tau/k=5/6$, replies to a class of requests have to saturate the allowed traces. Take two nearby choices and make another choice containing both complements on each side. The three-block cover then implies that the directed difference between the two exterior parts has size at most $4(p-2)$ in the limit. This controls the change of an intersection with a fixed fourth edge. The two ranges from the triple inequality have a gap larger by at least $17\delta/10$. The proof uses a finite chain of at most $\lceil4/\delta\rceil$ exchanges, followed by new requests in the opposite order. The estimates are uniform for fixed $\delta$ and do not require a fixed bound on the number of vertices.
+
+Two independent adversarial AI reviews checked the strict inequalities, the table of loads, the endpoint cases of the triple tests, the finite chains and the exact disjointness of triples in the limiting argument. The script tests the four-edge menus and affine bounds only. No human review or claim of priority is implied.
+
+**Next step.** A sequence near the bound may have no pair in the indicated interval, or may realize all required extensions. Analyze the endpoint sizes $2,7/3$ and the smaller intersections supplied by the theorem. A general improvement below $5/6$ would need to handle these cases too.
+
 ## A prescribed intersection via shattered traces, 29 December 2026
 
 [Paper](shattering/paper.pdf) · [Reproduction guide](shattering/README.md)
