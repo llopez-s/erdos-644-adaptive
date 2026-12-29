@@ -12,6 +12,14 @@ $$
 
 Only the upper bound is claimed as a contribution. The lower bound comes from the complete family. Both questions remain open in this work.
 
+## Random covers and seven simultaneous edges
+
+The [random pattern note](patterns/paper.md) of 29 December 2026 asks whether the last construction in the [density paper](resampling/paper.pdf) needs planted edges. It does not. In the independent model one can find exponentially many Fano witnesses with no edge shared. To bound the second moment one must count overlap in arbitrary positions, including permutations of the common sets. The symmetry group is transitive on labels and need not be transitive on triples of labels.
+
+The finite checks cover the orbit counts, projection sizes for five sample tables and the logarithmic margin used for the covering parameters. The mathematical argument underwent a separate adversarial AI reading, with no outstanding objection. There has been no independent human review and no assertion of priority.
+
+The next step is to control the number of simultaneous patterns for deterministic covering families. The proof uses independence for disjoint lists of edges and exact joint probabilities for overlapping lists. The covering property alone supplies neither. In particular the eligibility condition cannot be imposed on a family chosen after looking at the sample.
+
 ## Synchronizing two witnesses on a random set
 
 On 29 December 2026 the [coupling proof](resampling/paper.pdf) reduced the earlier error $4(k^2\log(8/\delta))^{1/3}$ to $4\sqrt{k\log(4/\delta)}$ and removed an additive one. The earlier argument paid for common ones by keeping the noise small. Instead use the fifth edge's spare avoidance capacity to miss an entire random agreement set. After the fifth edge is fixed, monotonicity lets the two witnesses agree everywhere outside that edge. Conditional couplings of two successful samples balance the disagreement count on the fifth edge and control their overlap elsewhere. The leading constant $\sqrt3$ is sharp for the whole-ground cube statement when $m=(3/2+o(1))k$ and $1\ll\log(1/\alpha)\ll k$. This is not a sharpness result for the block inequality.
