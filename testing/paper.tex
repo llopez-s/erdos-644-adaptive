@@ -1,0 +1,264 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=22mm,bottom=22mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,xcolor,fancyhdr,microtype}
+\usepackage[unicode,colorlinks,hypertexnames=false]{hyperref}
+\definecolor{ink}{HTML}{143B55}
+\definecolor{sea}{HTML}{0B665D}
+\hypersetup{linkcolor=ink,urlcolor=sea,citecolor=sea,
+ pdftitle={Testing earlier replies at bounded excess},
+ pdfauthor={OpenAI Codex (GPT-6), project directed by Lidia López Sanz}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\textsc{Testing earlier replies}}
+\fancyhead[R]{\small\color{ink}Erd\H os problem 644}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\newcommand{\pos}[1]{(#1)_+}
+\newcommand{\step}[1]{\par\smallskip\noindent\textbf{#1}\enspace}
+\newcommand{\HH}{\mathcal H}
+\DeclareMathOperator{\supp}{supp}
+\setlength{\emergencystretch}{1.2em}
+\allowdisplaybreaks[2]
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\small\color{sea}\sffamily ERD\H OS PROBLEM 644\quad / \quad TRANSVERSALS\quad / \quad 29 DECEMBER 2026\par}
+\vspace{1em}
+{\LARGE\color{ink}\bfseries Testing earlier replies\\[3pt]
+at bounded excess\par}
+\vspace{0.9em}
+{\normalsize Project directed by Lidia L\'opez Sanz\par}
+{\small Mathematical work and software by OpenAI Codex (GPT-6)\par}
+\end{center}
+
+
+\begin{abstract}
+Let every seven members of a family of \(k\)-sets on \(n\)
+points have a transversal of at most two points. For \(n-7k/4\)
+bounded above and large \(k\), we improve the coefficient of the
+excess from \(1/15\) to \(1/17\). The proof retains the reply to
+each common test and uses it twice in the next rounds. This forces
+a sequence of sets of bounded size to distinguish arbitrarily many
+ordered triples of indices.
+\end{abstract}
+
+\section{Result}
+Write \(P_7\) for the condition in the abstract, allowing
+repetitions, and let \(\tau\) be the minimum size of a set
+meeting every member of \(\HH\subseteq\binom Vk\), \(\abs V=n\).
+\begin{theorem}\label{main}
+For every fixed \(K>0\) and sufficiently large \(k\) in terms of \(K\),
+if \(n\le 7k/4+K\) and \(P_7\) holds, put
+\(\delta=1+(k\bmod 2)\). Then
+\[
+  \tau\le \max\left\{
+   \floor{\frac{3k+5}{4}},\
+   1+\floor{\frac{3k}4+\frac{n-7k/4-\delta}{17}}
+ \right\}.
+\]
+More precisely, if \(b=\tau-1\ge\floor{(3k+5)/4}\), then
+\[
+  g=4b-3k,\qquad r=n-k-b
+  \quad\text{satisfy}\quad r\ge 4g+\delta.
+\]
+\end{theorem}
+Testing seven distinct members also suffices since a family of
+at most six members has \(\tau\le6\).
+For \(k=4a\), the refined result gives \(\tau\le3a+1\)
+on at most \(7a+17\) points, for all large \(a\).
+Indeed \(b\ge3a+1\) would give \(g\ge4\) even and
+\(n\ge7a+18\). For \(k=4a+1\) one gets \(\tau\le3a+2\)
+on at most \(7a+24\) points, since \(b\ge3a+2\) would
+give \(g\ge5\) odd and \(n\ge7a+25\).
+
+We build on the trace method of~\cite{traces}. The theorem
+requires bounded excess. Neither question of
+Erd\H os problem 644~\cite{ep} is settled in general.
+
+\newpage
+\section{Two facts about available traces}
+
+Use a sequence of putative violations of the refined result
+with \(k\to\infty\). Every set of size at most \(b\) has a
+\emph{reply}, a member missing that set. Thus \(r\ge0\), and
+\[
+             n-7k/4=g/4+r,\qquad g\ge2.
+\]
+Pass to a subsequence on which \(g,r\) are constant.
+A small set \(M\subseteq V\) means a sequence with \(\abs M=o(k)\).
+A trace \(A\subseteq M\) is \emph{available} if a fraction
+\(\exp(-o(k))\) of all \(k\)-sets are members with intersection
+\(A\) with \(M\). We use the following facts.
+
+\step{Common test.}
+For each fixed finite nonempty list of available traces on \(M\),
+there is an available trace \(F\) on \(M\) with
+\[
+ \abs{M\setminus F}\le r,\qquad
+ \abs{A\setminus F}\le t_A
+ \quad\text{for every listed }A,
+\]
+where \(t_A\) is abundant, meaning that among ordered pairs of
+\(k\)-sets meeting in \(k-b-t_A\) points, a fraction
+\(\exp(-o(k))\) are pairs of members. This is the proof of
+\cite[Lemma 2]{traces}, which gives \(0\le t_A\le r\).
+For any small \(M\) some available trace misses at most \(r\)
+points of \(M\), by~\cite[Section 2]{traces}.
+
+Let \(t\) be the largest constant in \([0,r]\) abundant on any
+further subsequence, working on a subsequence realizing it.
+Such a value exists by~\cite[Section 2]{traces}.
+Each \(t_A\le t\) eventually,
+since otherwise a larger value recurs on a subsequence.
+The bounded case of~\cite[Section 6]{triples} gives
+\begin{equation}\label{strict}
+ r\ge 2g+2t+1-((g+t)\bmod 2)+\mathbf 1_{\{r-g\ \mathrm{even}\}} .
+\end{equation}
+Indeed, in the proof of Lemma 6 there, the reply meets the
+\(r-t\) exterior points in at least \(g+t+1-((g+t)\bmod 2)\)
+points. Lemma 5 there leaves at least \(g\) other exterior
+points, strictly more if \(r-g\) is even.
+
+\step{Extension.}
+For each fixed finite list of available traces \(A\) on \(M\)
+there is a small \(T_*\) outside \(M\) with the following
+property. For any available trace \(C_*\) on \(M\cup T_*\)
+containing \(T_*\), put \(C=C_*\cap M\).
+For each listed \(A\) we can find an available \(Q\) on \(M\) with
+\begin{equation}\label{claim}
+                  \abs{Q\setminus(A\cup C)}\ge g.
+\end{equation}
+The statement applies on further subsequences as well.
+
+Indeed use the pairs \((A,A)\) in~\cite[Sections 4--5]{traces}.
+The members realizing the two traces may be different.
+Since \(C_*\) contains \(T_*\), the uncovered set \(Z\) outside
+\(M\) is empty. Lemma 4 of that paper gives~\eqref{claim} except
+for a possible loss of one when \(g\) is even and \(g\ge4\).
+The next section removes the loss.
+
+\newpage
+\section{Repairing an odd discrepancy}
+
+Use \(z=\abs{M\setminus(A\cup C)}\) and
+\(e=(r-z)\bmod 2\). Recall the construction of
+\cite[Lemma 4]{traces}. Put \(q=k-b\).
+The three initial members have traces \(A,A,C\).
+For labels \(i=1,2,3\) prescribe \(d_i\) points in just the
+two members other than \(i\), with \(D=\sum_i d_i\).
+Any \(d_i=q+O(1)\) with \(D\equiv n-z-k\bmod 2\)
+can be used. The triple count is \((3k-n+z-D)/2\);
+the singleton counts are \((n-z-k-D)/2+d_i\).
+After the contributions on \(M\) are removed, the seven counts
+are all \(k/4+o(k)\). The abundance assertion in Section 5
+of~\cite{traces} applies.
+
+On the union of the three members the four further requests
+for \(X_1,X_2,X_3,H\) have loads
+\[
+                 k+2d_i-D\quad (i=1,2,3),\qquad D .
+\]
+When \(g\) is even and \(e=0\), use \(d_1=q\) and
+\(d_2=d_3=q+g/2\). Then \(D=b\), leaving \(g\) spare
+places on \(X_1\). This is the ordinary construction.
+When \(g\) is even and \(e=1\), use instead
+\[
+ d_1=q+1,\qquad d_2=d_3=q+g/2,\qquad D=b+1 .
+\]
+This has the required parity. Before the repair the three
+spare capacities are \(g-1,1,1\). On a uniformly selected
+point outside \(M\) belonging just to members 2 and 3,
+replace the required omissions \(X_1,H\) by \(X_1,X_2,X_3\).
+The omitted labels still contain a Fano line.
+This brings \(H\) down to \(b\) and leaves \(g-1,0,0\)
+places, respectively. All requests now fit.
+
+In both cases the reply to \(X_3\), taken first, contains
+at least \(g\) uncovered points. Otherwise add those it contains
+to the \(X_1\) request. Taking the remaining replies would
+contradict \(P_7\) by the Fano lines of~\cite[Lemma 4]{traces}.
+The \(X_3\) request has size \(b\). Its exterior part is
+uniform at its size before conditioning on success, by symmetry
+outside \(M\). Conditioning costs a factor \(\exp(o(k))\),
+so the density argument of~\cite[Lemma 4]{traces} still gives
+an available trace of this first reply. This proves~\eqref{claim} for even \(g\).
+For odd \(g\) the original lemma already gives it.
+
+\section{A finite observation}
+Suppose \(\abs{T_i}\le s\), \(\abs{D_i}\le r\) on the same
+ground set, \(1\le i\le m\), and
+\[
+      (T_i\cap D_j)\setminus T_h\ne\varnothing
+                   \qquad (i<j<h).
+\]
+Then \(m\le f(s)\), where \(f(0)=2\) and \(f(s)=2+r f(s-1)\)
+for positive integers \(s\). Indeed, for \(m\ge3\), every
+\(T_i\) before the last two indices meets \(D_{m-1}\setminus T_m\).
+
+\newpage
+Group the first \(m-2\) indices according to one such point,
+with at most \(r\) groups. Within a group remove the chosen
+point from all \(T_i\). It could not witness a triple in that
+group, since it belonged to the last \(T_h\) of the triple.
+Induction proves the bound, the case \(s=0\) being immediate.
+
+\section{Feeding the tests back}
+Choose \(m=f(r)+1\). We construct \(m\) rounds, passing
+to subsequences. Maintain a small \(M\) and an integer \(d\)
+such that every available trace on \(M\) misses at least
+\(d\) points eventually, also on all further subsequences.
+Initially \(M=\varnothing,\ d=0\). Necessarily \(d\le r\).
+
+At the start of a run take a list containing the empty trace on
+\(M\), available by taking replies to random \(b\)-sets containing
+\(M\), as in~\cite[Lemma 5]{traces}. At round \(j\) apply the
+extension step of Section 2 to the current list. Seek an
+available \(C_*\) missing at most \(d\) points on \(M\cup T_*\)
+on some subsequence. If impossible, enlarge \(M\) to
+\(M\cup T_*\), increase \(d\) by one and restart from scratch.
+The invariant holds by the impossibility on any subsequence.
+At most \(r\) restarts are possible. All lists have lengths
+bounded independently of \(k\).
+
+On success pass to that subsequence. The restriction
+\(C_j=C_*\cap M\) is available, so it misses exactly \(d\)
+points on \(M\) eventually and \(C_*\) contains \(T_*\).
+Put \(D_j=M\setminus C_j\). Add the new traces \(Q\)
+of~\eqref{claim} to the list. Apply the common test to the
+entire list and \emph{also add its output} \(F_j\).
+Put \(T_j=M\setminus F_j\), of size at most \(r\).
+In a completed run, for \(i<j<h\) the trace \(Q\) produced
+at round \(j\) for \(A=F_i\) satisfies
+\[
+           \abs{Q\cap T_i\cap D_j}\ge g,\qquad
+           \abs{Q\cap T_h}\le t ,
+\]
+where the second bound uses the test at round \(h\).
+For each sufficiently large index, Section 4 gives a
+triple with \(T_i\cap D_j\subseteq T_h\).
+Hence \(t\ge g\). In~\eqref{strict} we have
+\(2t+1-((g+t)\bmod 2)\ge2g+1\).
+Thus \(r\ge4g+1\), with equality impossible for odd \(g\)
+since then \(r-g\) would be even. As \(g\equiv k\bmod 2\),
+this proves the refined assertion.
+
+Finally \(4(n-7k/4-\delta)=g+4r-4\delta\ge17g\) whenever the refined
+assertion applies. Since \(b=3k/4+g/4\), the stated bound
+follows by integrality.\hfill\(\square\)
+
+\begin{thebibliography}{3}\small
+\bibitem{ep} T.~F. Bloom, \href{https://www.erdosproblems.com/644}{Erd\H os problem 644}.
+\bibitem{traces} L. L\'opez Sanz (project direction) and OpenAI Codex,
+\href{https://github.com/llopez-s/erdos-644-adaptive/tree/4021c6c8a1b34a6e4f607d4f383c609c7baedac4/outer}{Simultaneous traces and the excess over seven quarters},
+29 December 2026.
+\bibitem{triples} Same authors,
+\href{https://github.com/llopez-s/erdos-644-adaptive/tree/2228d6dac17871f1a8dccac56ac43c45c0e0ec79/triples}{Changing the cell counts of covering triples},
+29 December 2026.
+\end{thebibliography}
+\end{document}

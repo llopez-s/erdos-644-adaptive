@@ -12,6 +12,18 @@ $$
 
 Only the upper bound is claimed as a contribution. The lower bound comes from the complete family. Both questions remain open in this work.
 
+## Testing earlier replies at bounded excess, 29 December 2026
+
+[Proof](testing/paper.pdf) · [Guide and code](testing/README.md)
+
+**Change of strategy.** In [Simultaneous traces](outer/paper.pdf) the common test is applied once at the end. Here its output becomes an input at each later round. We use two members with the same earlier trace. A later test then controls all the replies accumulated so far. The proof uses the actual traces before any trimming.
+
+**Parity.** When $g$ is even and $r-z$ is odd, increase one double count by one and repair one point outside the prescribed set. The reassignment leaves $g-1$ spare places in a single request. This removes a loss of one for all even $g\ge4$. Two adversarial AI readings also pointed out the extra unit in the earlier bound on the exterior trace when $g+t$ is even. Restoring it gives $r\ge4g+1+(k\bmod 2)$.
+
+**Scope.** The number of rounds is fixed before $k$ tends to infinity. It can depend on the bound for $r$. The recurrence in Section 4 would require unboundedly many rounds for unbounded $r$, where the density estimates only justify fixed lists. The unrestricted coefficient and the limit question are unchanged.
+
+**Next step.** For growing $r$, examine the size of the intersections retained by the common tests, or replace the ordered triple argument by a bound that uses only a fixed number of rounds. A solution for arbitrary support still requires control of the density loss when a request has exponentially many possible answers.
+
 ## Simultaneous traces and the excess over seven quarters, 29 December 2026
 
 [Proof](outer/paper.pdf) · [Guide and code](outer/README.md)
