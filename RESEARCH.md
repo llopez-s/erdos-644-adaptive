@@ -12,6 +12,14 @@ $$
 
 Only the upper bound is claimed as a contribution. The lower bound comes from the complete family. Both questions remain open in this work.
 
+## Synchronizing two witnesses on a random set
+
+On 29 December 2026 the [coupling proof](resampling/paper.pdf) reduced the earlier error $4(k^2\log(8/\delta))^{1/3}$ to $4\sqrt{k\log(4/\delta)}$ and removed an additive one. The earlier argument paid for common ones by keeping the noise small. Instead use the fifth edge's spare avoidance capacity to miss an entire random agreement set. After the fifth edge is fixed, monotonicity lets the two witnesses agree everywhere outside that edge. Conditional couplings of two successful samples balance the disagreement count on the fifth edge and control their overlap elsewhere. The leading constant $\sqrt3$ is sharp for the whole-ground cube statement when $m=(3/2+o(1))k$ and $1\ll\log(1/\alpha)\ll k$. This is not a sharpness result for the block inequality.
+
+An independent AI reading identified a missing positivity condition on $\varepsilon$ in the first version's example and suggested two refinements. Rounding the contradiction threshold removes the additive one. Accounting separately for the entropy used on the two parts drops the $2L$ term if $8L\le m-k$. The revised paper includes these changes and a new construction. The second adversarial reading covered the complete revised manuscript and found no unresolved objection. The [finite checks](resampling/check.py) are independent of the mathematical proof. No independent human review or claim of priority.
+
+The next question is how to use $P_7$ to relate the locations of successful witnesses in different cubes. A counting argument using just the existence of an edge in every $(n-\tau+1)$-set gives too little density. Theorem 5 goes further. Random covering families with one prescribed largest edge-free set and seven additional edges violate $P_7$ while satisfying every one of the new density estimates. At $n=2k$ their transversal number can be $\lfloor5k/6-2\sqrt{k\log k}\rfloor$. This limits deductions from those estimates alone.
+
 ## Four balanced requests and two large intersections
 
 On 29 December 2026 the [balanced requests argument](halves/paper.pdf) improved the largest intersection bound from $13/36$ to $29/80$ and the sum bound, in the indicated range, from $13/18$ to $29/40$. All are conditional on a large transversal number.

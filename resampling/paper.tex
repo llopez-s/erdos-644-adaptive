@@ -1,0 +1,487 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=25mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,xcolor,fancyhdr,microtype}
+\usepackage[unicode,colorlinks,hypertexnames=false]{hyperref}
+\definecolor{ink}{HTML}{143B55}
+\definecolor{sea}{HTML}{0B665D}
+\hypersetup{linkcolor=ink,urlcolor=sea,citecolor=sea,
+ pdftitle={Synchronizing two witnesses on a random set},
+ pdfauthor={OpenAI Codex (GPT-6), project directed by Lidia López Sanz}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\textsc{Synchronizing two witnesses}}
+\fancyhead[R]{\small\color{ink}Erd\H os problem 644}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\newcommand{\pos}[1]{(#1)_+}
+\newcommand{\step}[1]{\par\smallskip\noindent\textbf{#1}\enspace}
+\newcommand{\HH}{\mathcal H}
+\DeclareMathOperator{\supp}{supp}
+\setlength{\emergencystretch}{1.2em}
+\allowdisplaybreaks[2]
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\small\color{sea}\sffamily ERD\H OS PROBLEM 644\quad / \quad TRANSVERSALS\quad / \quad 29 DECEMBER 2026\par}
+\vspace{1em}
+{\LARGE\color{ink}\bfseries Synchronizing two witnesses\\[3pt] on a random set\par}
+\vspace{0.9em}
+{\normalsize Project directed by Lidia L\'opez Sanz\par}
+{\small Mathematical work and software by OpenAI Codex (GPT-6)\par}
+\end{center}
+
+\begin{abstract}
+Let every seven members of a family of \(k\)-sets admit a transversal
+of at most two points. If on some \(w\ge7k/4\) points the family
+contains a fraction \(\delta>0\) of all \(k\)-sets, we bound its
+transversal number by \(3k/4+O(\sqrt{k\log(4/\delta)})\).
+This replaces a cube-root dependence on the logarithmic density loss
+by a square root. In a related statement about witnesses on the
+whole ground set we determine the leading error constant at a
+specified asymptotic scale. We first select a random set where
+two witnesses agree. After observing a fifth edge, we can extend
+that agreement to its entire exterior by monotonicity. A covering
+construction shows the limits of these density bounds taken together.
+\end{abstract}
+
+\section{Results}
+Let \(k\ge1\) be an integer. Assume \(P_7\), so any seven members, allowing repetitions,
+of a nonempty family \(\HH\) of \(k\)-sets on \(V\) can be hit by
+at most two points. Write \(\tau\) for the least size of a set
+meeting every member. A member is an edge. A \emph{witness}
+is any set containing an edge. Use natural logarithms.
+\begin{theorem}\label{block}
+If on a finite block of \(w\ge k\) points the fraction of \(k\)-sets in
+\(\HH\) is \(\delta>0\), then
+\[
+  \tau\le \ceil{k/2}+\pos{2k-w}
+                      +4\sqrt{k\log(4/\delta)} .
+\]
+\end{theorem}
+
+For example, if \(\varepsilon>0,\ w\ge7k/4\) and
+\(\tau\ge 3k/4+1+\varepsilon k\), then
+\(\delta\le4\exp(-\varepsilon^2k/16)\).
+The earlier error in~\cite{dense} was
+\(4(k^2\log(8/\delta))^{1/3}\).
+The conclusion concerns the entire family, including edges disjoint
+from the block. The density required for a sublinear error may fail
+in the general problem. Neither of the two asymptotic questions in
+Erd\H os problem 644 is resolved here.
+\newpage
+\begin{theorem}\label{cube}
+Take disjoint finite sets \(T,U\subseteq V\), with \(m=\abs U>0\).
+For a uniform random subset \(X\) of \(U\), put
+\[
+ \alpha=\Pr(T\cup X\text{ is a witness})>0,\quad
+ p=\min(1,k/m),\quad L=\log 2+(2/p)\log(1/\alpha).
+\]
+Then
+\[
+        \tau\le \abs T+\ceil{k/2}+\sqrt{2mL}.
+\]
+When \(V=T\cup U,\ m\ge4k/3\), one may replace the final
+square root by
+\[
+                       \sqrt{2(m-k)L}+2L+2 .
+\]
+If also \(8L\le m-k\), the term \(2L\) can be dropped.
+\end{theorem}
+\begin{corollary}\label{sharp}
+Suppose \(V=T\cup U,\ m=(3/2+o(1))k\) and
+\(a=\log(1/\alpha)\to\infty\) with \(a=o(k)\). Then
+\[
+       \tau\le \abs T+k/2+(\sqrt{3}+o(1))\sqrt{ka}.
+\]
+The coefficient \(\sqrt{3}\) is best possible under these hypotheses.
+\end{corollary}
+
+The inequality follows from \(L=(3+o(1))a\).
+For sharpness take \(k\) through multiples of four, \(k\ge64\), and
+\(n=7k/4-1\). The complete \(k\)-uniform family on \(n\) points
+has \(P_7\). Some point belongs to at least five of any seven
+members by averaging, and the remaining two intersect.
+It has \(\tau=3k/4\). Take
+\(\abs T=k/4-d,\ d=\floor{k^{2/3}}\), so \(m=3k/2+d-1\).
+Then
+\[
+ \alpha=\Pr\big(\mathrm{Bin}(m,1/2)\ge m/2+(d+1)/2\big),\qquad
+ a=(1+o(1))d^2/(3k).
+\]
+Indeed the tail is between its first term and \(m+1\) times
+that term. Stirling's formula and expansion of binary entropy at
+\(1/2\) give negative log
+\((d+1)^2/(2m)+O(\log m+d^4/m^3)\).
+The excess over \(\abs T+k/2\) is \(d\), as required.
+This example concerns the cube inequality, without a sharpness
+claim for the block constant.
+
+\begin{proof}[Proof of Theorem~\ref{block} from Theorem~\ref{cube}]
+If \(w>2k\), take a \(2k\)-subset of density at least \(\delta\)
+by averaging. Thus take \(k\le w\le2k\).
+Choose \(T\) of size \(2k-w\) in the block such that at least
+a fraction \(\delta\) of the \(k\)-sets there containing \(T\)
+are edges. Let \(U\) be the remaining \(m=2(w-k)\) points.
+A fair subset has size at least \(m/2\) with probability at least
+\(1/2\), and then a uniform \(m/2\)-subset of it is uniform in
+that layer. Hence \(\alpha\ge\delta/2\). Use \(m\le2k,\ p\ge1/2\)
+to get the claimed error. When \(m=0\), \(T\) is a witness
+and \(\tau\le\abs T+\ceil{k/2}\) by Lemma~\ref{finish} below.
+\end{proof}
+
+\newpage
+\section{The four witnesses}
+Put \(b=\tau-1\). This is finite since the union of a maximal
+disjoint subfamily meets every edge and has size at most \(2k\).
+Every set of size at most \(b\) has a reply, an edge missing it.
+We recall the final obstruction from~\cite{dense}.
+Take four witnesses \(A,B,C,D\) and put
+\[
+ I_1=(A\cap B)\cup(C\cap D),\quad
+ I_2=(A\cap C)\cup(B\cap D),\quad
+ I_3=(A\cap D)\cup(B\cap C).
+\]
+\begin{lemma}\label{finish}
+There is no edge \(F\) missing \(I_1\) with
+\[
+ \abs{I_2},\abs{I_3}\le b,\qquad
+ \abs{I_2}+\abs{I_3}+\abs{F\setminus(I_2\cup I_3)}\le2b .
+\]
+\end{lemma}
+\begin{proof}
+Distribute the final difference between \(I_2,I_3\) within the
+two capacities, and take replies \(G,H\) to the enlarged sets.
+Each triple
+\[
+        ABF,\ CDF,\ ACG,\ BDG,\ ADH,\ BCH,\ FGH
+\]
+has empty common intersection. These are the Fano lines.
+Coloring the seven labels by one of two points hitting each of them
+would give exactly seven same-color pairs by counting on lines,
+whereas any two color classes yield at least nine. Thus there
+is no transversal pair. Taking an edge inside each witness
+contradicts \(P_7\).
+\end{proof}
+In particular if \(T\) is a witness, take \(A=B=C=D=T\).
+If \(b\ge\abs T+\ceil{k/2}\), a reply to \(T\) violates the lemma.
+
+\step{Desired form of the witnesses.}
+Suppose \(F\) misses \(T\). Write \(P=U\cap F,\ Q=U\setminus F\),
+\(f=\abs P,\ s=\abs Q\). Complements below are taken within \(P\).
+Call \((x,z)\in 2^P\times 2^Q\) successful if
+\[
+                T\cup x\cup z,\qquad T\cup\bar x\cup z
+\]
+are both witnesses. Take two successful pairs \((x,z),(y,z')\)
+and use the displayed order for \(A,B\), then \(C,D\).
+Thus \(I_1\) misses \(F\), and
+\[
+ \abs{I_2}=\abs T+f-j+h,\qquad \abs{I_3}=\abs T+j+h,
+ \qquad j=\abs{x\triangle y},\quad h=\abs{z\cap z'} .
+\]
+The final difference in Lemma~\ref{finish} has size \(k-f\).
+Therefore with
+\(t=\max(j,f-j)-\ceil{f/2}\), we have
+\begin{equation}\label{need}
+               b<\abs T+\ceil{k/2}+t+h .
+\end{equation}
+We will find pairs for which \(t+h\) is small.
+
+\newpage
+\section{Choosing the agreement set}
+Assume for contradiction that
+\[
+ b\ge \abs T+\ceil{k/2}+\floor D
+\]
+as would follow by integrality from failure of the claimed bound,
+where \(D\) is the relevant error term from Theorem~\ref{cube}.
+In all versions \(D\ge\sqrt{mL/2}\), using
+\(m-k\ge m/4\) for the two sharper errors.
+
+\step{Reverse hypercontractivity.}
+We give the special case of the reverse Bonami--Beckner
+inequality~\cite{mors} used here. On a fair cube let \(X\) be
+uniform and form \(Z\) by flipping bits independently with
+probability \(p/2\), \(0<p\le1\). For nonnegative \(g,h\),
+\[
+ \mathbb E[g(X)h(Z)]\ge
+    (\mathbb E g^p)^{1/p}(\mathbb E h^p)^{1/p}.
+\]
+It suffices to prove the one-bit case, by conditioning on the
+first bit pair, applying induction on the other bits, then applying
+the one-bit case to the two conditional \(p\)-means.
+By scaling we can take values \(1\pm a,1\pm c\), respectively,
+with \(\abs a,\abs c\le1\), omitting the trivial zero functions.
+The left side is \(1+(1-p)ac\). This dominates
+\(\sqrt{(1-(1-p)a^2)(1-(1-p)c^2)}\) by squaring. It remains to show
+\[
+ \left(\frac{(1+a)^p+(1-a)^p}2\right)^{2/p}
+ \le 1-(1-p)a^2.
+\]
+Write \(\abs a=\tanh z\), with endpoints by continuity. Equivalently
+\((\cosh(pz))^{2/p}\le1+p\sinh^2 z\).
+At zero there is equality. Comparing logarithmic derivatives
+reduces to
+\((2-p)\sinh(pz)\le p\sinh((2-p)z)\),
+which follows from monotonicity of \(\sinh v/v\) for \(v>0\).
+
+
+\step{Random agreement.}
+Write
+\(\mathcal A=\{X\subseteq U:T\cup X\text{ is a witness}\}\).
+For \(X,Z\) as above, put \(Y=U\setminus Z\).
+Applying the inequality to the indicators of \(\mathcal A\)
+and its reflection gives
+\[
+             \Pr(X,Y\in\mathcal A)\ge\alpha^{2/p}=2e^{-L}.
+\]
+The agreement set \(S\) of \(X,Y\) consists of the flipped
+coordinates. It has mean size \(mp/2\le k/2\).
+Since \(\abs S>b-\abs T\) entails \(\abs S>k/2+D\),
+\[
+           \Pr(\abs S>b-\abs T)\le e^{-2D^2/m}\le e^{-L}.
+\]
+For instance, a centered Bernoulli has log moment generating function
+at most \(u^2/8\) at \(u\ge0\), by the variance bound \(1/4\)
+on its second derivative. Multiply over bits and use \(u=4D/m\).
+Thus there is a fixed \(S\) with \(\abs S\le b-\abs T\)
+on which the conditional probability of joint success is at least
+\(e^{-L}\).
+
+Take a reply \(F\) missing \(T\cup S\), so \(S\subseteq Q\)
+in Section 2. Conditional on the set \(S\), the bits of \(X\)
+are still independent fair bits. Those of \(Y\) are the same on
+\(S\) and opposite elsewhere. On any coordinate of \(Q\setminus S\),
+change opposite bits to equal bits. Holding all other bits fixed,
+write \(g_0,g_1\) and \(h_0,h_1\) for the two indicators
+of membership in \(\mathcal A\) as functions of their respective
+bits. The change in joint probability conditionally is
+\((g_1-g_0)(h_1-h_0)/2\ge0\) by monotonicity.
+Doing this on every such coordinate proves that the successful
+pairs in \(2^P\times2^Q\) have density at least \(e^{-L}\).
+
+\newpage
+\section{Coupling two successful pairs}
+Let \(\mathcal R\subseteq 2^P\times 2^Q\) be the successful pairs.
+We construct two jointly distributed uniform members of \(\mathcal R\)
+by sampling the coordinates in order, first \(P\), then \(Q\).
+At step \(i\) let \(a_i,b_i\) be the respective probabilities
+of a one under the uniform law on \(\mathcal R\), conditional on
+each sample's own preceding bits. For each realized joint past
+we may couple these two bits in any way preserving these marginals.
+
+Put \(u_i=\abs{a_i-1/2}+\abs{b_i-1/2}\).
+The following bound accounts for both samples.
+\begin{equation}\label{entropy}
+                         \sum_i\mathbb E u_i^2\le2L .
+\end{equation}
+Indeed, writing \(d(a)=a\log(2a)+(1-a)\log(2(1-a))\) with
+\(0\log0=0\), the chain rule gives
+\(\sum_i\mathbb E d(a_i)=\log(2^m/\abs{\mathcal R})\le L\).
+This follows also by multiplying the conditional probabilities
+along each path. The same holds for \(b_i\) and
+\(d(a)\ge2(a-1/2)^2\) by the second derivative bound \(d''\ge4\).
+Now use \((v+w)^2\le2(v^2+w^2)\).
+
+\step{Two choices of coupling.}
+To favor equal bits one can make their probability of differing
+equal to \(\abs{a_i-b_i}\), by comparing the same fresh uniform
+number with the two thresholds. To favor opposite bits compare
+the uniform number and its reflection with the thresholds.
+The probability of equality is then \(\abs{a_i+b_i-1}\).
+In either case failure of the favored relation has probability
+at most \(u_i\).
+
+On \(Q\) always favor opposite bits. This gives
+\[
+              \mathbb E h\le\sum_{i\in Q}\mathbb E u_i
+                           \le\sqrt{2sL}.
+\]
+For the first conclusion of Theorem~\ref{cube} favor opposite bits
+on exactly \(\floor{f/2}\) positions in \(P\), and equal bits
+on the rest of \(P\). The number of failures on \(P\) bounds
+\(t\). Hence Cauchy--Schwarz and~\eqref{entropy} give
+\[
+                \mathbb E(t+h)\le\sum_i\mathbb E u_i\le\sqrt{2mL}.
+\]
+Some outcome has \(t+h\le\floor D\), contradicting~\eqref{need}.
+
+\newpage
+\step{Adaptive balancing.}
+For the second conclusion \(V=T\cup U\), so \(f=k\) and \(s=m-k\).
+We give a different rule on \(P\) to avoid a square-root error
+from the first \(f\) positions. Let \(W_i\) be the absolute
+difference between the numbers of agreements and disagreements
+in the first \(i\) sampled positions of \(P\), with \(W_0=0\).
+If \(W_{i-1}>0\), favor the less frequent relation. Otherwise
+either rule gives \(W_i=1\).
+
+For each step take a fresh uniform \(Z_i\) on \([0,1]\).
+When \(W_{i-1}>0\), implement the chosen coupling so that an
+increase occurs for \(Z_i\le q_i\), where \(q_i\le u_i\) is
+its conditional failure probability. This is done by first choosing
+the relation and then sampling the bits conditional on that relation.
+Compare with a walk \(B_0=0\) that moves from zero to one and
+elsewhere moves up for \(Z_i\le1/4\), down otherwise.
+Pathwise,
+\[
+ W_f\le B_f+
+      2\sum_{i=1}^{f}\mathbf 1\{1/4<Z_i\le u_i\}.
+\]
+To see this inductively, the walks have the same parity. When
+\(W_{i-1}<B_{i-1}\) the next step cannot put \(W_i\) ahead.
+When \(W_{i-1}\ge B_{i-1}\), an increase of the difference
+requires the first walk to rise and the second to fall, which
+requires the displayed event.
+
+From positive states the conditional mean of \(2^{B_i}\) is
+\((7/8)2^{B_{i-1}}\), and from zero it is \(2\). Thus
+\(\mathbb E2^{B_i}\le9\) by induction and
+\(\mathbb E B_i\le\log_2 9<4\). Since \(\pos{u-1/4}\le u^2\),
+using independence of \(Z_i\) from the past and~\eqref{entropy}
+gives
+\[
+   \mathbb E t\le\tfrac12\mathbb E W_f
+       \le 2+\sum_{i=1}^f \mathbb E u_i^2\le 2+2L .
+\]
+Together with the same \(Q\) rule this gives
+\(\mathbb E(t+h)\le D=\sqrt{2(m-k)L}+2L+2\).
+In fact with \(J=\sum_{i\in P}\mathbb E u_i^2\), Cauchy--Schwarz
+on \(Q\) gives \(\mathbb E(t+h)\le 2+J+\sqrt{s(2L-J)}\).
+For \(s\ge8L\) this is nonincreasing in \(J\in[0,2L]\), giving
+the smaller error \(D=2+\sqrt{2sL}\).
+In each case \(t+h\le\floor D\) is possible, contradicting~\eqref{need}.
+\hfill\(\square\)
+
+\newpage
+\section{Can covering alone supply enough density?}
+Here is a limitation of the two inequalities. It uses actual families
+with exactly specified transversal number. We drop \(P_7\) in
+this section.
+
+\begin{theorem}\label{limitation}
+Let \(k\) be a sufficiently large multiple of four. Take integers
+\(b_0,n\) such that
+\[
+  3k/4\le b_0\le 5k/6,\qquad
+  3b_0-k/2+6\sqrt{k\log k}\le n\le2k .
+\]
+There is a family of \(k\)-sets on \(n\) points with
+\(\tau=b_0\) that violates \(P_7\) but satisfies the bounds
+of Theorems~\ref{block} and~\ref{cube} on \emph{every} block
+and every admissible pair \(T,U\) on this ground set.
+\end{theorem}
+For instance take \(n=2k\) and
+\(b_0=\floor{5k/6-2\sqrt{k\log k}}\).
+Thus even all these inequalities and the existence of replies
+to every set of size below \(\tau\) are insufficient to improve
+the leading coefficient \(5/6\) in a general upper bound.
+This construction does not disprove the conjecture.
+
+\begin{proof}
+Put \(r=n-b_0\), so \(k+6\sqrt{k\log k}\le r\le 5k/4\).
+Fix a set \(D_0\) of \(r\) points. Select each \(k\)-set not contained
+in \(D_0\) independently with probability
+\[
+                        \pi=4k/\binom{r}{k}.
+\]
+This is below one for large \(k\). Each \((r+1)\)-set contains
+at least \(\binom r{k-1}\ge\binom rk\) eligible edges by fixing
+one point outside \(D_0\). With probability at least
+\(1-2^n e^{-4k}\) every such set contains a selected edge.
+Then the largest set containing no edge has size \(r\), so
+\(\tau=b_0\).
+
+Add seven prescribed edges, all eligible. Take seven disjoint
+groups of \(k/4\) points, each meeting the complement of \(D_0\).
+Index them by the seven Fano points from Section 2.
+For each line take the union of the four groups off the line.
+Every pair of points misses one of these seven edges, since
+at most two groups are involved and their indices lie on a line.
+These additions preserve the claimed transversal number.
+
+\step{Uniform control.}
+Consider disjoint \(T,U\) of sizes \(t,m\) with
+\(t<b_0-k/2\) and \(m\ge k-t\). Write
+\[
+ M=n-t,\quad z=M-2b_0,\quad
+ B=\min\{z^2/(2m),\,m/8,\,k/8\}.
+\]
+We have \(2k/3\le m\le M\le 2k\) and
+\(6\sqrt{k\log k}\le z\le k/2\).
+
+\newpage
+Let \(Y\) be \(T\) together with a fair subset of \(U\).
+For \(j=\abs Y\le r\), take
+\(u=\min(1,2z/m)\). By successive binomial ratios,
+\[
+ \binom jk/\binom rk\le ((r-k)/r)^{r-j}\le e^{u(j-r)}.
+\]
+We have \(r-\mathbb E_Y\abs Y=(z+M-m)/2\ge z/2\).
+Also \(uz/2-mu^2/8\ge B\), by the two cases for \(u\).
+Let \(R\) be the sum over randomly selected edges \(E\) of
+\(\Pr_Y(E\subseteq Y,\ \abs Y\le r)\).
+Then using the Bernoulli moment bound from Section 3 gives
+\[
+ \mathbb E R\le4k\,\mathbb E_Y e^{u(\abs Y-r)}
+    \le 4k e^{-uz/2+mu^2/8}\le4k e^{-B},
+ \qquad
+ \Pr_Y(\abs Y>r)\le e^{-B}.
+\]
+
+Each independent summand of \(R\) lies in \([0,c]\), where
+\(c=2^{-(k-t)}\le2^{-2k/3}\). For \(0\le x\le1\),
+\(e^x\le1+(e-1)x\). Thus with \(H=k^2e^{-B}\) we obtain
+\[
+ \Pr(R>H)\le \exp\big(((e-1)\mathbb E R-H)/c\big)
+           \le\exp(-H/(2c))
+\]
+for all sufficiently large \(k\), uniformly in \(T,U\).
+As \(B\le k/8\), the last probability is doubly exponentially small.
+A union bound over at most \(3^n\) pairs is sufficient.
+As \(e^{-B}+7c\le H\), the large values of \(\abs Y\) and the
+prescribed edges give at most another \(H\).
+Fix a realization with the covering property in which
+\(\alpha=\Pr_Y(Y\text{ is a witness})\le2k^2e^{-B}\) for all these pairs.
+
+\step{Checking all the inequalities.}
+For positive \(\alpha\) we must have \(m\ge k-t\), and
+if \(t\ge b_0-k/2\) there is nothing to check in
+Theorem~\ref{cube}. Otherwise put \(D_*=b_0-t-k/2\). We have
+\[
+      D_*\le k/3,\qquad z-D_*\ge6\sqrt{k\log k},
+      \qquad a=\log(1/\alpha)\ge B-3\log k.
+\]
+In the first cube bound
+\[
+  \sqrt{2mL}\ge\sqrt{4mB}-\sqrt{24k\log k},\qquad
+  \sqrt{4mB}=\min\{\sqrt{2}z,m/\sqrt{2},\sqrt{mk/2}\}.
+\]
+Each term in the minimum exceeds \(D_*+\sqrt{24k\log k}\)
+for large \(k\), since \(m\ge2k/3\). For the sharper
+bound \(m=M\ge 3k/2\), so \(B=z^2/(2m)\). Then
+\[
+ \sqrt{2(m-k)L}\ge
+ z\sqrt{2(m-k)/k}-\sqrt{24k\log k}>D_*
+\]
+by \(L\ge 2(m/k)a\) and \(m\le2k\).
+The deduction of Theorem~\ref{block} from the first cube
+bound used only averaging for \(w>k\), and the block
+inequality at \(w=k\) holds trivially for this value of \(\tau\).
+\end{proof}
+
+\begin{thebibliography}{2}
+\bibitem{dense} L.~L\'opez Sanz (project direction) and OpenAI Codex,
+\href{https://github.com/llopez-s/erdos-644-adaptive/tree/b6a792745929b1ae9ed0eff506b6777082338d98/density}{Dense blocks in the seven-edge transversal problem}, 29 December 2026.
+\bibitem{mors} E. Mossel, R. O'Donnell, O. Regev, J. Steif and B. Sudakov,
+\emph{Non-interactive correlation distillation, inhomogeneous Markov chains,
+and the reverse Bonami--Beckner inequality},
+\href{https://arxiv.org/abs/math/0410560}{arXiv:math/0410560, Cor.~3.3, Eq.~(2)}.
+\end{thebibliography}
+\end{document}

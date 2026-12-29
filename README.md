@@ -2,7 +2,7 @@
 
 **Partial result on [Erdős Problem 644](https://www.erdosproblems.com/644) · 29 December 2026**
 
-[Main result (PDF)](sixth/paper.pdf) · [Verification guide](sixth/README.md) · [Numerical statement in Lean](sixth/Statement.lean) · [Eight local edges](eight/paper.pdf) · [Eight prescribed edges](obstruction/paper.pdf) · [Almost cores](cores/paper.pdf) · [Ordered chains](chains/paper.pdf) · [First paper](paper.pdf) · [Seven-tenths occupancy](seven-tenths/paper.pdf) · [Shattered traces](shattering/paper.pdf) · [Opposite requests](opposite/paper.pdf) · [An unavoidable triple](threshold/paper.pdf) · [Projected traces](projection/paper.pdf) · [Fractional transversals](fractional/paper.pdf) · [Reallocating queries](reallocation/paper.pdf) · [Six exact lines](six-lines/paper.pdf) · [Dense blocks](density/paper.pdf) · [Parity layers](parity/paper.pdf) · [Pairs with a fixed union](sections/paper.pdf) · [A gap above one third](exchange/paper.pdf) · [Repeated coverage](iteration/paper.pdf) · [Covering triples](triples/paper.pdf) · [Simultaneous traces](outer/paper.pdf) · [Tests at bounded excess](testing/paper.pdf) · [Changing one trace](turning/paper.pdf) · [Two largest intersections](weighted/paper.pdf) · [Moving the intersection](moving/paper.pdf) · [Retaining both replies](feedback/paper.pdf) · [Three-edge unions](saturation/paper.pdf) · [Balanced requests](halves/paper.pdf) · [Research notes](RESEARCH.md) · [Problem tracker](https://erdosproblemaday.com/problem/644)
+[Main result (PDF)](sixth/paper.pdf) · [Verification guide](sixth/README.md) · [Numerical statement in Lean](sixth/Statement.lean) · [Eight local edges](eight/paper.pdf) · [Eight prescribed edges](obstruction/paper.pdf) · [Almost cores](cores/paper.pdf) · [Ordered chains](chains/paper.pdf) · [First paper](paper.pdf) · [Seven-tenths occupancy](seven-tenths/paper.pdf) · [Shattered traces](shattering/paper.pdf) · [Opposite requests](opposite/paper.pdf) · [An unavoidable triple](threshold/paper.pdf) · [Projected traces](projection/paper.pdf) · [Fractional transversals](fractional/paper.pdf) · [Reallocating queries](reallocation/paper.pdf) · [Six exact lines](six-lines/paper.pdf) · [Dense blocks](density/paper.pdf) · [Parity layers](parity/paper.pdf) · [Pairs with a fixed union](sections/paper.pdf) · [A gap above one third](exchange/paper.pdf) · [Repeated coverage](iteration/paper.pdf) · [Covering triples](triples/paper.pdf) · [Simultaneous traces](outer/paper.pdf) · [Tests at bounded excess](testing/paper.pdf) · [Changing one trace](turning/paper.pdf) · [Two largest intersections](weighted/paper.pdf) · [Moving the intersection](moving/paper.pdf) · [Retaining both replies](feedback/paper.pdf) · [Three-edge unions](saturation/paper.pdf) · [Balanced requests](halves/paper.pdf) · [Density via coupling](resampling/paper.pdf) · [Research notes](RESEARCH.md) · [Problem tracker](https://erdosproblemaday.com/problem/644)
 
 Suppose every subfamily of at most seven edges in a $k$-uniform hypergraph has a transversal of at most two points. For every integer $k \ge 1$ the sixth note gives
 
@@ -22,6 +22,18 @@ Taking all $k$-subsets on $\lceil7k/4\rceil-1$ points gives a lower leading coef
 | [Third](seven/paper.pdf) | $\lceil 67k/80\rceil+1$ | Cutting three intersections while covering a prescribed trace of an earlier reply |
 | [Second](supplement/paper.pdf) | $\lceil 346k/413\rceil+1$ | Two gaps in the intersection sizes and a simultaneous restriction on three contacts |
 | [First](paper.pdf) | $\lceil 31k/37\rceil+1$ | Coordinated choices of disjoint and nested traces and a pair of static and adaptive tests |
+
+## Synchronizing two witnesses on a random set
+
+If a block of $w\ge k$ points contains a positive fraction $\delta$ of its possible $k$-sets as edges of a $P_7$ family, the [coupling argument](resampling/paper.pdf) gives
+
+$$
+ \tau\le \lceil k/2\rceil+(2k-w)_+ +4\sqrt{k\log(4/\delta)} .
+$$
+
+In particular, for $w\ge7k/4$ this gives the conjectured leading upper bound whenever $\log(1/\delta)=o(k)$. This improves the [cube-root error](density/paper.pdf). Theorem 2 gives a different estimate on a Boolean cube, with a sharp leading error constant in the regime of Corollary 3.
+
+Theorem 5 proves a limitation. Without $P_7$, on $2k$ points there are families with $\tau=(5/6-o(1))k$ satisfying **all** the numerical inequalities in Theorems 1 and 2 simultaneously. Thus using only these inequalities and the ability to avoid all sets of size below $\tau$ cannot lower the unrestricted leading coefficient. The example violates $P_7$. Both general questions in Erdős 644 remain open here. See the [proof and checks](resampling/README.md).
 
 ## Four balanced requests and two large intersections
 
