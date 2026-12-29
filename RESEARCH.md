@@ -12,6 +12,12 @@ $$
 
 Only the upper bound is claimed as a contribution. The lower bound comes from the complete family. Both questions remain open in this work.
 
+## A weighted bound for the two largest intersections
+
+On 29 December 2026 the [weighted bound](weighted/paper.pdf) extended the choice of a new trace after an earlier reply. In units of $k/6$ the minimizing profile has largest two entries $2+p,2+q$. In the case $3p+4q<1$, the third entry $1+u$ must satisfy $p\le u\le p+q$. A first attempt kept the same target size as in the middle endpoint proof. The available portion of the second edge can be too small for that choice. The replacement now has target size $2+u$, and its actual first contact can drift between $2+p$ and $2+u$. Splitting the common part of the first two edges in an additional assignment gives a lower bound that survives this drift.
+
+The [checks](weighted/README.md) include all 40 prices. An independent AI reading checked the limiting steps, the dependencies used, 102 pairs of options and the linear inequalities with open endpoints. It reported no remaining objection. There is no claim of priority or human peer review. The case $3p+4q\ge1$ is compatible with the earlier necessary conditions for an unavoidable triple. Excluding such profiles, or obtaining a global argument that bypasses them, remains open.
+
 ## A larger intersection when the middle one approaches one third
 
 On 29 December 2026 the [new argument](turning/paper.pdf) uses an edge whose intersection with the first edge can be changed after inspecting a reply. This avoids estimates for the density of a chosen trace. A trial that fixed the replacement in advance allowed both lower bounds to charge the same part of the reply. In the proof the larger part of that overlap is removed, giving the inequality $w\le 2+2p$ in units of $k/6$. The three mask assignments then exclude $0<p<1/3$ when the middle entry is exactly 2 in the limit.
