@@ -12,6 +12,20 @@ $$
 
 Only the upper bound is claimed as a contribution. The lower bound comes from the complete family. Both questions remain open in this work.
 
+## A stricter fractional obstruction, 29 December 2026
+
+[Paper](fractional/paper.pdf) · [Verification guide](fractional/README.md)
+
+For $\tau/k\to\alpha$ with $3/4<\alpha\le5/6$, set $x=\alpha-3/4$ and $a=1-4x/3$. The [fractional bound of Moreno Ruiz](https://github.com/f3rnandomoreno/erdos-644-transversal-bounds/blob/master/fractional/fractional.tex) gives $\liminf\tau^*\ge1+\alpha/a$. We obtain $\liminf\tau^*>1+\alpha/(a-x/500)$.
+
+Simply bounding the exterior of a single edge loses information about the distribution of fractional weight. Varying the last reserve in the path construction forces three large exterior traces with small common intersection. Put the heaviest points of an anchor in the first query. Account for the missing weight of the three replies jointly. This produces a smaller core in which every member must have a large trace.
+
+Inside that core use seven overlapping targets, one per Fano position, with a private allowance for each. The four-block test on a triple limits the overlap outside the core whenever two targets meet slightly below $a/2$. Forbidding all earlier exterior points is too expensive. Instead forbid only overlaps of two previous replies that would complete a line. The needed extra allowances are proportional to $0,0,0,0,2,2,7$. The proof pays for all integer adjustments using spare space at least $63e/200$ in normalized units, where $e=x/500$.
+
+Two adversarial AI reviews examined both drafts. The revised path lemma specifies integer reserves, the allocation uses the parity of $k+r$, and the deficit calculation is exact. The two checkers include a rational optimization and all 5,040 Fano orders. The allocation example checks sizes alone.
+
+**Next step.** The joint restriction on three exterior traces is also available for unweighted cores. Determine whether varying the partitions can force distinct replies with incompatible exterior intersections. No general reduction to the needed core is known.
+
 ## Counting projected traces, 29 December 2026
 
 [Paper](projection/paper.pdf) · [Verification guide](projection/README.md) · [Earlier range](shattering/README.md)

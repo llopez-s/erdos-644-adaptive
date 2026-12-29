@@ -1,0 +1,386 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=25mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,xcolor,fancyhdr,microtype}
+\usepackage[unicode,colorlinks,hypertexnames=false]{hyperref}
+\definecolor{ink}{HTML}{143B55}
+\definecolor{sea}{HTML}{0B665D}
+\hypersetup{linkcolor=ink,urlcolor=sea,citecolor=sea,
+ pdftitle={A stronger fractional obstruction for seven local edges},
+ pdfauthor={OpenAI Codex (GPT-6), project directed by Lidia López Sanz}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\textsc{Fractional transversals}}
+\fancyhead[R]{\small\color{ink}Erd\H os problem 644}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\newcommand{\pos}[1]{(#1)_+}
+\newcommand{\step}[1]{\par\smallskip\noindent\textbf{#1}\enspace}
+\newcommand{\HH}{\mathcal H}
+\DeclareMathOperator{\supp}{supp}
+\setlength{\emergencystretch}{1.2em}
+\allowdisplaybreaks[2]
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\small\color{sea}\sffamily ERD\H OS PROBLEM 644\quad / \quad TRANSVERSALS\quad / \quad 29 DECEMBER 2026\par}
+\vspace{1em}
+{\LARGE\color{ink}\bfseries A stronger fractional obstruction\\[3pt] for seven local edges\par}
+\vspace{0.9em}
+{\normalsize Project directed by Lidia L\'opez Sanz\par}
+{\small Mathematical work and software by OpenAI Codex (GPT-6)\par}
+\end{center}
+
+\begin{abstract}
+Let any seven or fewer members of a family of \(k\)-sets have a
+transversal of size at most two. If the transversal number divided
+by \(k\) tends to \(\alpha>3/4\), we improve the necessary lower
+bound on the fractional transversal number of Moreno Ruiz. At
+\(\alpha=5/6\) the bound increases from \(31/16\) to \(30997/15997\).
+We use the exterior intersections of three replies to a path of
+queries, then construct seven replies whose exterior incidences
+avoid the lines of the Fano plane.
+\end{abstract}
+
+\section{Statement}
+For a finite family \(\HH\) of \(k\)-sets write \(P_7\) if every
+list of seven members, allowing repetitions, has a transversal of
+at most two points. Write \(\tau\) for the least size of a transversal
+of \(\HH\), and \(\tau^*\) for the minimum of \(w(V)\) over
+nonnegative point weights with \(w(F)\ge1\) for every member \(F\).
+Here \(w(S)\) denotes the sum of weights on \(S\).
+\begin{theorem}\label{main}
+Along any sequence with \(P_7,\ k\to\infty\) and
+\(\tau/k\to\alpha\in(3/4,5/6]\), put
+\[
+ x=\alpha-3/4,\qquad d=4x/3,\qquad a=1-d,\qquad e=x/500 .
+\]
+Then
+\[
+                 \liminf \tau^* > 1+\frac{\alpha}{a-e}.
+\]
+\end{theorem}
+The same statement holds if the local test requires seven distinct
+members since eventually \(\tau>6\).
+The general bound in \cite{sixth} gives the upper endpoint of the
+interval. The earlier necessary bound in \cite{frac} was
+\(1+3\alpha/(6-4\alpha)=1+\alpha/a\). At \(5/6\) the increase
+in the displayed threshold is \(45/255952\).
+This does not show that such sequences exist. Both unrestricted
+questions of Erd\H os problem 644~\cite{ep} remain open here.
+
+\step{Strategy.}
+A modified reserve for the last query in \cite{path} forces
+three large exterior traces with small common intersection.
+This localizes almost all fractional weight on a smaller core.
+A pair of replies with controlled core intersection must then
+have small exterior overlap. Only certain overlaps need to be
+excluded in the construction of the seven final edges.
+
+\section{The three exterior traces}
+For a fixed family put \(B=\tau-1\).
+Every query of at most \(B\) points misses some member, called a reply.
+Take a member \(A\), a disjoint \(B\)-set \(T\), and
+\(R=V\setminus(A\cup T)\).
+Let every member use at most \(b\) points of \(R\).
+Partition \(A\) into \(A_0,\dots,A_3\) and \(T\) into \(T_1,T_2,T_3\).
+For each pair \(ij\) form a query \(X_{ij}\) from
+\(A_i,A_j\) and the part of \(T\) indicated below.
+Allow a further reserve in the last three queries, with \(b,r\) nonnegative integers.
+\[
+\begin{array}{c|cccccc}
+ ij&01&02&13&03&12&23\\ \hline
+ \text{part of }T &1&2&2&3&3&1\\
+ \text{reserve}&0&0&0&b&b&r
+\end{array}
+\]
+
+\begin{lemma}\label{path}
+If each query including its reserve has size at most \(B\), let
+\(P,Q,S\) be the intersections with \(R\) of any replies to the
+first three queries, in order. Then
+\[
+ \min\{\abs P,\abs Q,\abs S\}>r,\qquad \abs{P\cap Q\cap S}< b-r .
+\]
+\end{lemma}
+\begin{proof}
+Follow the exclusions of Moreno Ruiz~\cite{path}.
+In query \(03\) forbid \(P\cap Q\) and as much of \(S\) as
+possible within the reserve \(b\). In \(12\) forbid \(P\cap S\)
+and as much of \(Q\) as possible. Let \(U,W\) be the respective
+replies. With
+\(y=\abs{(P\cap Q)\setminus S}\) and
+\(z=\abs{(P\cap S)\setminus Q}\),
+the cost of forbidding \((S\cap U)\cup(Q\cap W)\) in row \(23\)
+is at most
+\[
+       L=\pos{y+\abs S-b}+\pos{z+\abs Q-b}.
+\]
+If \(L\le r\), take that reply. A pair hitting the seven members
+must use a point in some \(A_i\). It misses all three replies
+incident to \(i\). A second point of \(A\) or \(T\) misses at least
+one of those three, and the exclusions ensure that no point of
+\(R\) belongs to all three. This contradicts \(P_7\).
+Hence \(L>r\). Now \(L\le y+z\le\abs P-\abs{P\cap Q\cap S}\).
+Also \(L\le\abs S\), since if the first summand vanishes then
+\(L\le z\le\abs S\), and otherwise
+\(L\le y+z+\abs S-b\le\abs S\).
+Interchanging \(Q,S\) gives the other inequality.
+\end{proof}
+
+\section{Concentrating the weight}
+Suppose Theorem~\ref{main} fails and pass to a subsequence with
+\(\tau^*\to 1+u\le1+\alpha/(a-e)\).
+Use optimal weights \(w\) and let \(T\) consist of \(B\) heaviest
+points. Take a reply \(A\) to \(T\).
+Write \(\mu=\min_T w\) and \(u_k=\tau^*-1\).
+As \(1\le w(A)\le k\mu\) and \(B\mu\le u_k\), we can pass to a
+subsequence with
+\[
+ k\mu\to\nu,\qquad 1\le\nu\le u/\alpha\le1/(a-e),
+ \qquad \alpha\le u\le16/17.
+\]
+Use \(R\) as in Section 2. For every member \(F\) we have
+\[
+ 1\le w(F)\le \abs{F\cap(A\cup T)}\mu+u_k-B\mu .
+\]
+Indeed the total excess on \(T\) above \(\mu\), plus \(w(R)\),
+is at most \(u_k-B\mu\). This is the weight estimate of \cite{frac}.
+Thus we can take
+\[
+ b=\ceil{k-B-(1-u_k)/\mu},\qquad
+ b/k\to 1-\alpha-(1-u)/\nu=d+h.
+\]
+Here \(-d\le h\le e\), using \(\nu\le u/\alpha\).
+Set
+\[
+ r=4B-3k-2b-16,\qquad r/k\to d-2h\in[d-2e,3d].
+\]
+In particular \(0<r<k\) eventually.
+
+\step{Allocating the queries.}
+Since \(k+r\) is even, take \(M=(k+r)/2\) and put the
+\(M\) heaviest points of \(A\) in \(A_0\cup A_1\).
+Divide this set and its complement in \(A\) as evenly as possible
+into their two parts. Before rounding these halves, the capacities
+for \(T_1,T_2,T_3\) are
+\[
+       B-M,\qquad B-k/2,\qquad B-k/2-b .
+\]
+They sum to \(B+8\) and are positive by a linear margin.
+After rounding, the first is unchanged since \(M=k-M+r\).
+The other two decrease by at most one each, taking the smaller
+allowance in each column pair. Fill the first two capacities
+exactly and give the remainder to \(T_3\), which has positive
+size for large \(k\) and fits within its capacity.
+Put the heaviest points of \(T\)
+in \(T_2\), the next heaviest in \(T_1\), the rest in \(T_3\).
+
+Lemma~\ref{path} yields \(b>r\), hence \(0\le h\le e\).
+Denote the first three full replies by \(F_1,F_2,F_3\).
+Each has at most \(k-r\) points on \(A\cup T\), and their common
+intersection in \(R\) has fewer than \(b-r\) points. Put
+\[
+ m=a+2h=\lim (k-r)/k,\qquad
+ \xi=(u-\alpha\nu)/\nu .
+\]
+The following bound will be used together with the path estimates:
+\begin{equation}\label{xi}
+ \xi=\frac{u(a-h)-\alpha}{1-u}
+       \le \frac{u(e-h)}{1-u}\le16(e-h).
+\end{equation}
+
+\step{Losses in the three replies.}
+Set \(\Delta=w(A)-1,\ E=w(T)-B\mu\) and
+\[
+ L_i=(k-r-\abs{F_i\cap(A\cup T)})\mu
+        +\sum_{v\in A\cap F_i}(\mu-w_v).
+\]
+All are nonnegative. By writing out \(w(F_i)\ge1\),
+\begin{equation}\label{losses}
+ L_i+\Delta+\sum_{v\in T\setminus F_i}(w_v-\mu)
+       +w(R\setminus F_i)
+ \le (k-r-B)\mu+u_k-1\ \longrightarrow\ 3h\nu .
+\end{equation}
+Pass to a further subsequence with \(L_1/\nu\to p\in[0,3h]\).
+Summing \eqref{losses}, the missed excess on \(T\) is at least \(E\).
+Indeed the three queries count \(T_2\) twice and \(T_1\) once.
+The coefficients in decreasing order have average at least one
+eventually, since \((2\abs{T_2}+\abs{T_1})/k\to\alpha+d+h>\alpha\).
+They are paired with the excesses in decreasing order.
+The missed weight on \(R\) is at least \(w(R)-(b-r)\mu\) by
+Lemma~\ref{path}. As \(\Delta+E+w(R)=u_k-B\mu\) and
+\((b-r)\mu\to3h\nu\), this proves
+\begin{equation}\label{joint}
+                         p+\xi\le12h .
+\end{equation}
+
+\step{A smaller core.}
+Let \(A'\) consist of the \(k-r\) heaviest points of \(A\), resolving
+ties consistently with \(A_0\cup A_1\). Put \(C=T\cup A'\).
+Writing \(N=k-r-M>0\) for large \(k\), its deficit satisfies
+\[
+ D':=(k-r)\mu-w(A')\le\frac{k-r}{N}L_1 .
+\]
+Indeed \(F_1\) avoids \(A_0\cup A_1\) and can use at most
+\(B-\abs{T_1}=M\) points of \(T\). Thus
+\[
+ N-\abs{A\cap F_1}\le k-r-\abs{F_1\cap(A\cup T)} .
+\]
+We may keep \(N\) points of \(A\cap F_1\) or complete it to
+\(N\) points of \(A\) outside \(A_0\cup A_1\), paying at most
+\(\mu\) per added point. The resulting deficit is at most \(L_1\).
+The best \(N\) available points, namely
+\(A'\setminus(A_0\cup A_1)\), do at least as well.
+The first \(M\) points have no larger average deficit.
+The ratio tends to \(m/(3m/2-1)\le8/3\), since \(m\ge8/9\).
+For every \(F\),
+\[
+ 1\le w(F)\le \abs{F\cap C}\mu+E+w(R)+w(A\setminus A')
+ = \abs{F\cap C}\mu+1+u_k-B\mu-(k-r)\mu+D'.
+\]
+It follows uniformly that
+\[
+ \frac{\abs C}k\to\alpha+a+2h,\qquad
+ \frac{\abs{F\cap C}}k\ge m-\xi-\tfrac83p-o(1)\ge a-s-o(1),
+\]
+where
+\begin{equation}\label{s}
+ s=6h+\min\{9h,16(e-h)\}.
+\end{equation}
+Indeed use \(p\le3h\) with \eqref{xi}, and then separately use
+\(p\le3h\) with \eqref{joint}.
+
+\section{Small overlaps outside the core}
+From now on all sizes in inequalities are divided by \(k\)
+unless explicitly stated otherwise.
+First, three members of empty common intersection have union of
+size at least \(2\alpha-o(1)\). We recall the argument
+of \cite{sr}. Assign each point of the union to a member missing
+it and split each of the three resulting groups in halves up to
+rounding. Take four blocks, one half per group, according to
+\(000,011,101,110\). Each pair hitting the triple lies in the
+union and in different groups, hence belongs to a common block.
+If all blocks had at most \(B\) points in ordinary cardinalities,
+four replies would contradict \(P_7\). Each block has half the
+normalized union size up to \(o(1)\), proving the claim.
+
+Take two members \(F,G\) and set
+\(H=\abs{F\cap G\cap C}/k,\ q=\abs{(F\cap G)\setminus C}/k\),
+with the divisions shown explicitly. For any fixed \(\gamma>0\),
+\begin{equation}\label{pair}
+ H\le a/2-2h-3s-\gamma+o(1)
+    \quad\Longrightarrow\quad H+q\le a/2+s+o(1).
+\end{equation}
+Indeed \(q\le d+s+o(1)\), giving
+\(H+q\le(1+d)/2+o(1)\le5/9+o(1)<\alpha\).
+Thus we can query all of \(F\cap G\)
+and use the remaining budget to forbid as much of
+\(C\setminus(F\cup G)\) as possible.
+This last set has size at most \(\alpha+m-2(a-s)+H+o(1)\).
+A reply has at most \(d+s+o(1)\) outside \(C\).
+The three members have empty common intersection, hence
+\[
+ 2\alpha\le 2+d+s-H-q
+       +\pos{m-2(a-s)+2H+q}+o(1).
+\]
+If the positive part is active the right side is at most
+\(2+d-a/2-\gamma+o(1)=2\alpha-\gamma+o(1)\).
+The other case gives \eqref{pair}.
+
+\section{Seven targets}
+Choose \(\gamma=e/100\) and put
+\[
+ H_0=a/2-2h-3s-\gamma,\qquad
+ \beta=6h+6s+2\gamma,\qquad
+ (\lambda_i)_{i=1}^7=(0,0,0,0,2,2,7).
+\]
+We have \(H_0>0\) since \(e\le1/6000,\ s\le15e\).
+We use the Fano incidence pattern as in \cite{fano}, with adaptive
+exclusions for the exterior. Label the seven positions by the nonzero vectors of
+\(\mathbb F_2^3\), putting the four with first coordinate one first.
+A line is a triple summing to zero. The seven complements of lines
+each have size four. Each position belongs to four complements,
+each pair to two. Use in \(C\) one disjoint group of size \(H_0/2\)
+for each complement, assigning the group to those four positions.
+Add private groups of size \((1+\lambda_i)\beta\) at position \(i\).
+The resulting targets \(U_i\) have sizes \(m+\lambda_i\beta\)
+and pairwise intersection size \(H_0\), up to rounding.
+
+\step{Space.}
+The normalized space required is \(7H_0/2+18\beta\).
+Its excess over \(\alpha+m\) is
+\[
+ -2x+99h+\tfrac{195}{2}s+\tfrac{65}{2}\gamma .
+\]
+By \eqref{s},
+\[
+ 99h+\tfrac{195}{2}s
+ =684h+\tfrac{195}{2}\min\{9h,16(e-h)\}
+ \le\tfrac{24984}{25}e < 2x ,
+\]
+where the maximum occurs at \(h=16e/25\).
+Since \(2x=1000e\), at least \(63e/200\) of normalized
+space remains after paying \(65\gamma/2\).
+In ordinary cardinalities use \(\floor{kH_0/2}\) in each
+shared group and adjust each private group to give target size
+\(\abs C-B+\ceil{k\lambda_i\beta}\).
+This changes normalized sizes by \(o(1)\).
+
+\newpage
+\step{Replies.}
+At step \(i\), query \(C\setminus U_i\).
+This leaves \(\ceil{k\lambda_i\beta}\) points of budget.
+For every line whose last position is \(i\), also forbid the
+common exterior points of its two earlier replies. To check the
+cost, any two earlier replies \(F_j,F_l\) had core intersection
+at most \(H_0+o(1)\) and at least
+\[
+ H_0-2(2h+s)-(\lambda_j+\lambda_l)\beta-o(1),
+\]
+because each uses at least \(a-s-o(1)\) of its own target.
+By \eqref{pair} their exterior intersection is at most
+\((1+\lambda_j+\lambda_l)\beta-\gamma+o(1)\).
+There are no lines within the first four positions.
+Each of positions 5 and 6 completes two pairs among the first
+four. Position 7 completes two more such pairs and the pair \(5,6\).
+Hence the multipliers sum to \(2,2,7\), respectively.
+The fixed margin pays for all errors. This constructs all seven
+members with the stated exclusions.
+
+Every point now misses a line of positions. For a core point this
+follows from its group. For an exterior point its incidence set
+contains no line. Any such set lies in the complement of a line.
+Indeed fewer than three positions extend to a noncollinear triple,
+and a noncollinear triple forms a basis. Only the sum of all three
+can be added without making a line. The three pairwise sums form
+the missed line. As any two lines meet, two points cannot hit the
+seven replies, contradicting \(P_7\).
+This proves Theorem~\ref{main}. \hfill\(\square\)
+
+\step{Checks.}
+The accompanying programs verify the affine maximum using rational
+vertices, enumerate all orders of the seven positions, and check
+the incidence and path calculations on finite inputs.
+At \(\alpha=5/6\) and \(h=16e/25\), the target sizes are realized
+at integer scale \(3\,600\,000\), with 189 core points left over.
+This is a check of the target allocation only.
+The proof does not depend on these computations.
+
+\begin{thebibliography}{6}\small\setlength{\itemsep}{2pt}
+\bibitem{ep} T.~F. Bloom, \href{https://www.erdosproblems.com/644}{Erd\H os Problem 644}.
+\bibitem{frac} F. Moreno Ruiz,
+\href{https://github.com/f3rnandomoreno/erdos-644-transversal-bounds/blob/master/fractional/fractional.tex}{Integral and fractional transversals under \(P_7\)}, 22 December 2026.
+\bibitem{path} F. Moreno Ruiz,
+\href{https://github.com/f3rnandomoreno/erdos-644-transversal-bounds/blob/8a769f7b22a9a407a1772ae05d1e70293a575449/addenda/path.pdf}{A path bound for anchored almost-cores}, 22 December 2026.
+\bibitem{sr} A. Srivastava, \href{https://github.com/cartiyoungercousin/erdos644/blob/17918477a813cf1ef76d862fb677d8a5fee18fc8/reports/PAPER.tex}{Transversals of uniform families with property \((7,2)\)}, research draft (2026), Lemma P1.
+\bibitem{sixth} L.~L\'opez Sanz (project direction) and OpenAI Codex,
+\href{https://github.com/llopez-s/erdos-644-adaptive/tree/183f0aaa4934000832d40355d5a288ca630e5f0c/sixth}{A \(5/6\) bound for uniform families with property \((7,2)\)}, 28 December 2026.
+\bibitem{fano} J.~C. Osorio Oviedo, \href{https://github.com/osvo/erdos-644-three-blocks/blob/af7ad4a9e9bd52f271ec91a11d7d71d00075d742/threeblocks.tex}{Seven edges in three arbitrary blocks}, December 2026.
+\end{thebibliography}
+\end{document}
