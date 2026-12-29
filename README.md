@@ -2,7 +2,7 @@
 
 **Partial result on [Erdős Problem 644](https://www.erdosproblems.com/644) · 29 December 2026**
 
-[Main result (PDF)](sixth/paper.pdf) · [Verification guide](sixth/README.md) · [Numerical statement in Lean](sixth/Statement.lean) · [Eight local edges](eight/paper.pdf) · [Eight prescribed edges](obstruction/paper.pdf) · [Almost cores](cores/paper.pdf) · [Ordered chains](chains/paper.pdf) · [First paper](paper.pdf) · [Seven-tenths occupancy](seven-tenths/paper.pdf) · [Shattered traces](shattering/paper.pdf) · [Opposite requests](opposite/paper.pdf) · [An unavoidable triple](threshold/paper.pdf) · [Projected traces](projection/paper.pdf) · [Fractional transversals](fractional/paper.pdf) · [Reallocating queries](reallocation/paper.pdf) · [Six exact lines](six-lines/paper.pdf) · [Dense blocks](density/paper.pdf) · [Parity layers](parity/paper.pdf) · [Pairs with a fixed union](sections/paper.pdf) · [A gap above one third](exchange/paper.pdf) · [Repeated coverage](iteration/paper.pdf) · [Covering triples](triples/paper.pdf) · [Simultaneous traces](outer/paper.pdf) · [Tests at bounded excess](testing/paper.pdf) · [Changing one trace](turning/paper.pdf) · [Two largest intersections](weighted/paper.pdf) · [Research notes](RESEARCH.md) · [Problem tracker](https://erdosproblemaday.com/problem/644)
+[Main result (PDF)](sixth/paper.pdf) · [Verification guide](sixth/README.md) · [Numerical statement in Lean](sixth/Statement.lean) · [Eight local edges](eight/paper.pdf) · [Eight prescribed edges](obstruction/paper.pdf) · [Almost cores](cores/paper.pdf) · [Ordered chains](chains/paper.pdf) · [First paper](paper.pdf) · [Seven-tenths occupancy](seven-tenths/paper.pdf) · [Shattered traces](shattering/paper.pdf) · [Opposite requests](opposite/paper.pdf) · [An unavoidable triple](threshold/paper.pdf) · [Projected traces](projection/paper.pdf) · [Fractional transversals](fractional/paper.pdf) · [Reallocating queries](reallocation/paper.pdf) · [Six exact lines](six-lines/paper.pdf) · [Dense blocks](density/paper.pdf) · [Parity layers](parity/paper.pdf) · [Pairs with a fixed union](sections/paper.pdf) · [A gap above one third](exchange/paper.pdf) · [Repeated coverage](iteration/paper.pdf) · [Covering triples](triples/paper.pdf) · [Simultaneous traces](outer/paper.pdf) · [Tests at bounded excess](testing/paper.pdf) · [Changing one trace](turning/paper.pdf) · [Two largest intersections](weighted/paper.pdf) · [Moving the intersection](moving/paper.pdf) · [Research notes](RESEARCH.md) · [Problem tracker](https://erdosproblemaday.com/problem/644)
 
 Suppose every subfamily of at most seven edges in a $k$-uniform hypergraph has a transversal of at most two points. For every integer $k \ge 1$ the sixth note gives
 
@@ -22,6 +22,17 @@ Taking all $k$-subsets on $\lceil7k/4\rceil-1$ points gives a lower leading coef
 | [Third](seven/paper.pdf) | $\lceil 67k/80\rceil+1$ | Cutting three intersections while covering a prescribed trace of an earlier reply |
 | [Second](supplement/paper.pdf) | $\lceil 346k/413\rceil+1$ | Two gaps in the intersection sizes and a simultaneous restriction on three contacts |
 | [First](paper.pdf) | $\lceil 31k/37\rceil+1$ | Coordinated choices of disjoint and nested traces and a pair of static and adaptive tests |
+
+## Moving the intersection in a triple of edges
+
+The [moving intersection proof](moving/paper.pdf) strengthens the bound on good triples near the upper coefficient. Under $P_7$ and $\tau\ge(5/6-o(1))k$, let $X_1\ge X_2\ge X_3$ be the pairwise intersection sizes in any triple with empty common intersection. Then
+
+$$
+ X_1\ge(4/9-o(1))k\qquad\text{or}\qquad
+ X_1+X_2\ge(13/18-o(1))k .
+$$
+
+In particular $X_1\ge(13/36-o(1))k$. The proof uses a finite chain of replacements to prescribe an intersection after seeing a fourth edge. The [exact checks](moving/README.md) cover the additional assignments and linear implications. This still leaves open whether the hypothesis on $\tau$ is attainable.
 
 ## A weighted bound for the two largest intersections
 

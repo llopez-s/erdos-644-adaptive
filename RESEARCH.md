@@ -12,6 +12,12 @@ $$
 
 Only the upper bound is claimed as a contribution. The lower bound comes from the complete family. Both questions remain open in this work.
 
+## Moving the intersection in a triple of edges
+
+On 29 December 2026 the [moving intersection proof](moving/paper.pdf) replaced the one-step change in the preceding note by a sequence of changes. In units of $k/6$, minimize the sum of the two largest entries under the cutoff $7/3$. Assume these entries are $2+p,2+q$ and $L=p+q<1/3$. Taking a replacement before the fourth edge permits counting two overlapping portions of that edge. When the count gives no contradiction, the first trace must fill its target. A second request returns to the minimizing profile and allows changing up to $2L$ of the trace. Iterating this operation a finite number of times permits a target chosen after the fourth edge. The final count only needs to bound how much of that edge lies outside the first two.
+
+The [checker](moving/README.md) reads one new assignment and two earlier ones. An independent adversarial AI reading covered 124 pairs of mask options across five assignments including the earlier tests, 270 linear implications from the proof and dependencies, the limiting choices and the two orders of selecting edges. It reported no outstanding objection. There is no claim of human review or priority. The argument does not eliminate the profiles with $L\ge1/3$ allowed by the earlier existence theorem. A next question is whether further replies can exclude the branch with a large second contact without needing $3L<1$.
+
 ## A weighted bound for the two largest intersections
 
 On 29 December 2026 the [weighted bound](weighted/paper.pdf) extended the choice of a new trace after an earlier reply. In units of $k/6$ the minimizing profile has largest two entries $2+p,2+q$. In the case $3p+4q<1$, the third entry $1+u$ must satisfy $p\le u\le p+q$. A first attempt kept the same target size as in the middle endpoint proof. The available portion of the second edge can be too small for that choice. The replacement now has target size $2+u$, and its actual first contact can drift between $2+p$ and $2+u$. Splitting the common part of the first two edges in an additional assignment gives a lower bound that survives this drift.
