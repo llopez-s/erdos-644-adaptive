@@ -12,6 +12,20 @@ $$
 
 Only the upper bound is claimed as a contribution. The lower bound comes from the complete family. Both questions remain open in this work.
 
+## Reallocating three queries, 29 December 2026
+
+[Paper](reallocation/paper.pdf) · [Verification guide](reallocation/README.md)
+
+The [fractional note](fractional/paper.pdf) sought almost-equality information from three exterior traces. In the unweighted case an attempt to control just their common intersection left the two extreme overlaps possible. The new argument uses the freedom to assign points to the last three queries after two actual replies are known.
+
+Start with an anchor $A$ and $B=\tau-1$ further points $T$, and write $b$ for the largest number of points of a member outside $A\cup T$. In the contrary range an application of the path argument to a single member forces a gap in its intersection with $T$. Choose two members using this gap. On some points of $T$ we already know the first row is absent. Reassigning these points from rows 03 and 12 to row 23 saves one place per point. Splitting $A$ according to the observed exterior intersection directs that saving to the necessary rows.
+
+The result is $\tau\le\lfloor3k/4+2b/3+5/4\rfloor$. A first version used padding to a multiple of four. The residue argument from the adversarial review removes it. Two readers checked the final general argument. All reviews were by separate AI contexts. The [small-family experiment](reallocation/families.py) also checks the actual hypotheses through six vertices. Its 287 equalities concern the rounded inequality. Two disjoint singletons give exact equality even before rounding and in the fractional formula.
+
+The resulting necessary bound $\liminf\tau^*\ge1+8\alpha/(17-12\alpha)$ supersedes the earlier one for $3/4<\alpha\le5/6$. It is a lower bound. It does not force a core with $b=o(k)$.
+
+**Next step.** The proof only asks for control of the exterior of the first three replies. A bound on their relevant overlaps for some choice of $A$ and $T$ might replace a uniform bound on the exterior. No such general guarantee has been proved here.
+
 ## A stricter fractional obstruction, 29 December 2026
 
 [Paper](fractional/paper.pdf) · [Verification guide](fractional/README.md)

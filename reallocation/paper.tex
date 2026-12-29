@@ -1,0 +1,348 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=25mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,xcolor,fancyhdr,microtype}
+\usepackage[unicode,colorlinks,hypertexnames=false]{hyperref}
+\definecolor{ink}{HTML}{143B55}
+\definecolor{sea}{HTML}{0B665D}
+\hypersetup{linkcolor=ink,urlcolor=sea,citecolor=sea,
+ pdftitle={Reallocating queries in a transversal bound},
+ pdfauthor={OpenAI Codex (GPT-6), project directed by Lidia López Sanz}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\textsc{Reallocating queries}}
+\fancyhead[R]{\small\color{ink}Erd\H os problem 644}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\newcommand{\pos}[1]{(#1)_+}
+\newcommand{\step}[1]{\par\smallskip\noindent\textbf{#1}\enspace}
+\newcommand{\HH}{\mathcal H}
+\DeclareMathOperator{\supp}{supp}
+\setlength{\emergencystretch}{1.2em}
+\allowdisplaybreaks[2]
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\small\color{sea}\sffamily ERD\H OS PROBLEM 644\quad / \quad TRANSVERSALS\quad / \quad 29 DECEMBER 2026\par}
+\vspace{1em}
+{\LARGE\color{ink}\bfseries Reallocating queries in\\[3pt] a transversal bound\par}
+\vspace{0.9em}
+{\normalsize Project directed by Lidia L\'opez Sanz\par}
+{\small Mathematical work and software by OpenAI Codex (GPT-6)\par}
+\end{center}
+
+\begin{abstract}
+Let every seven or fewer members of a family of \(k\)-sets admit
+a two-point transversal. Suppose a core consists of one member
+and \(\tau-1\) further points, where \(\tau\) is the transversal
+number. If each member has at most \(b\) points outside the core,
+then \(\tau\le 3k/4+2b/3+O(1)\).
+This reduces the coefficient of \(b\) in the path bound of
+Moreno Ruiz from \(3/4\) to \(2/3\).
+For finite families with \(k\to\infty\) and \(\tau/k\to5/6\)
+this yields \(\liminf\tau^*\ge41/21\) for the fractional
+transversal number.
+\end{abstract}
+
+\section{Results}
+Write \(\tau\) for the least size of a set intersecting each member
+of a nonempty family \(\HH\) of \(k\)-sets on \(V\), \(k\ge1\).
+Assume \(P_7\), so any seven members, with repetitions allowed,
+can be met by at most two points. Put \(B=\tau-1\). This is finite
+since the union of a maximal collection of pairwise disjoint members
+is a transversal and there can be at most two such members.
+
+\begin{theorem}\label{anchor}
+Let \(A\in\HH\), let \(T\) consist of \(B\) points outside \(A\),
+and put \(R=V\setminus(A\cup T)\).
+If \(\abs{F\cap R}\le b\) for every \(F\in\HH\), then
+\[
+ \tau\le \floor{\frac{3k}4+\frac{2b}3+\frac54} .
+\]
+\end{theorem}
+Here \(b\) is a nonnegative integer. The path argument of
+Moreno Ruiz~\cite{path} gives \(3(k+b)/4+5/4\) when \(b\le k\).
+We use the same path of three initial replies but change the
+allocation after seeing two of them. A gap in their possible
+intersections with \(T\) supplies room to make this change.
+We also use a modification of the last reserve from~\cite{prior}.
+
+\begin{theorem}\label{frac}
+Suppose \(\HH\) is finite. Let \(w\) be a nonnegative weight on the
+vertices with \(w(F)\ge1\) on every member and \(w(V)=1+u\le2\).
+Then
+\[
+             \tau\le\frac{(17k+15)u+8}{12u+8}.
+\]
+\end{theorem}
+Here \(w(S)\) denotes the total weight on \(S\).
+No core assumption is needed in Theorem~\ref{frac}.
+The additive \(5/4\) and the constant \(15\) are optimal in
+these forms. For \(k=1\) take two disjoint singletons, \(T\)
+the point outside the anchor and weight one at both points.
+Both bounds give \(\tau=2\).
+We leave open the two general questions in Erd\H os problem
+644~\cite{ep}. We do not establish that cores with \(b=o(k)\)
+always exist.
+
+\newpage
+\section{The allocation rule}
+
+A set of at most \(B\) points misses some member, called a reply.
+We label six members by the pairs \(ij\) of distinct indices in
+\(\{0,1,2,3\}\). Use the following partitions and mandatory exclusions.
+\[
+ A=A_0\dot\cup A_1\dot\cup A_2\dot\cup A_3,\qquad
+ T=T_1\dot\cup T_2\dot\cup T_3,\qquad E\subseteq T_3.
+\]
+Every row \(ij\) misses \(A_i\cup A_j\). It must also miss the
+indicated points in \(T\).
+\[
+\begin{array}{c|cccccc}
+ ij & 01 & 02 & 13 & 03 & 12 & 23\\ \hline
+ \text{exclusion in }T &
+ T_1 & T_2 & T_2 & T_3\setminus E & T_3\setminus E & T_1\cup E
+\end{array}
+\]
+Require row \(01\) also to miss \(E\).
+We shall use actual members for some initial rows. For these it
+suffices to check the exclusions directly, regardless of their cost.
+
+\begin{lemma}\label{budget}
+Suppose rows \(01,02,13\) have been chosen. Write \(P,Q,S\) for
+their respective intersections with \(R\).
+Assume \(b_0\ge\max(\abs P,\abs Q,\abs S)\).
+Let the capacities remaining out of \(B\) in rows \(03,12,23\),
+after the mandatory exclusions, be at least
+\(b_0+v,b_0+w,r\), respectively, for nonnegative integers
+\(b_0,v,w,r\). Then
+\[
+ r<\pos{y-v}+\pos{z-w},\qquad
+ y=\abs{(P\cap Q)\setminus S},\qquad
+ z=\abs{(P\cap S)\setminus Q}.
+\]
+\end{lemma}
+\begin{proof}
+In row \(03\) forbid \(P\cap Q\) and as much of \(S\) as possible
+within \(b_0+v\). In \(12\) forbid \(P\cap S\) and as much of
+\(Q\) as possible within \(b_0+w\). Take replies \(U,W\), respectively.
+Then
+\[
+ \abs{S\cap U}\le\pos{\abs S-b_0+y-v}\le\pos{y-v},
+ \qquad
+ \abs{Q\cap W}\le\pos{\abs Q-b_0+z-w}\le\pos{z-w}.
+\]
+If the claimed inequality failed, row \(23\) could forbid
+\((S\cap U)\cup(Q\cap W)\) in its remaining space.
+
+The resulting six rows together with \(A\) have no two-point
+transversal. Indeed a point in \(A_i\) misses all three rows
+incident to \(i\). No other point can hit those three.
+Each point of \(A\) misses at least one of them, as any two
+stars intersect. Each point of \(T\) misses both rows of a
+perfect matching, using \(01,23\) for points in \(E\).
+For points of \(R\) the exclusions in \(03,12\) break the stars
+at \(0,1\), respectively, and \(23\) breaks the other two.
+This contradicts \(P_7\).
+\end{proof}
+
+\newpage
+\section{An intersection gap}
+Put \(\ell=\floor{k/2}\) and \(H=\ceil{k/2}\).
+We have \(B\le k\). Otherwise take a member and a disjoint reply
+to it. Split each into halves as evenly as possible. Each union
+of a part from the first with a part from the second has size
+at most \(2H\le k+1\le B\), so has a reply. These four replies
+together with the original two contradict \(P_7\).
+
+Suppose contrary to Theorem~\ref{anchor} that
+\(B>3k/4+2b/3+1/4\). Write
+\[
+ k=4K+a,\quad b=3D+q,\quad B=3K+2D+s,\qquad
+ 0\le a\le3,\quad 0\le q\le2 .
+\]
+Then \(s\ge s_0=1+\floor{(9a+8q+3)/12}\).
+Put \(n=1\) if \(a=3\) and \(n=0\) otherwise. We record the
+rounding inequalities used below. Each follows by substitution
+of \(s_0\) from the table.
+\[
+\begin{array}{c|ccc}
+ &q=0&q=1&q=2\\ \hline
+ a=0&1&1&2\\
+ a=1&2&2&3\\
+ a=2&2&3&4\\
+ a=3&3&4&4
+\end{array}
+\qquad
+\begin{aligned}
+ s&\ge a,\qquad 2s\ge a+\ceil{a/2}+1+q,\\
+ v_0&:=2s-a-q-2n\ \ge\max(1,q-2n),\\
+ w_0&:=2s-2a-q+2n\ \ge\max(q,2n).
+\end{aligned}
+\]
+Since \(B\le k\), we have \(2D\le K+a-s\le K\).
+Set
+\[
+ L=\ell-D,\quad M=H+D,\qquad
+ t_1=B-M,\quad t_2=B-H,\quad t_3=M+H-B .
+\]
+The three \(t_i\) sum to \(B\) and are nonnegative.
+Indeed \(B-M=K+D+s-\ceil{a/2}\ge0\), \(t_2\ge t_1\) and
+\(t_3\ge H-L\) by \(B\le k\). Also \(t_1\le L\).
+
+\begin{lemma}\label{gap}
+Every member \(F\) satisfies \(\abs{F\cap T}<L\) or
+\(\abs{F\cap T}>M\).
+\end{lemma}
+\begin{proof}
+Assume \(L\le\abs{F\cap T}\le M\).
+Use \(F\) in row \(01\). Choose \(T_1\) disjoint from \(F\) and
+the remaining parts arbitrarily, with \(\abs{T_i}=t_i\).
+Take \(E=\varnothing\).
+For \(f=\abs{F\cap A}\), split \(F\cap A\) into \(A_2,A_3\)
+of sizes \(\ceil{f/2},\floor{f/2}\), respectively.
+Split the rest of \(A\) into \(A_0,A_1\) of sizes
+\(H-\abs{A_2},\ell-\abs{A_3}\). Both are nonnegative since \(f\le k\).
+Choose replies in \(02,13\) at cost at most \(H+t_2=B\).
+
+In \(03,12\) the two sums of part sizes in \(A\) are at most
+\(\ell+1\) each. Both rows have room for \(b\) exterior points since
+\[
+ B-t_3-\ell-1-b=2s-a-\ceil{a/2}-1-q\ge0.
+\]
+Row \(23\) has room for \(M-f\ge\abs{F\cap R}\), using
+\(k-L=M\). This contradicts Lemma~\ref{budget} with
+\(b_0=b,\ v=w=0\), since \(y+z\le\abs P\).
+\end{proof}
+
+\newpage
+\section{Changing the allocation}
+For every \(L\)-set \(J\subseteq A\) and every \(t_1\)-set \(I\subseteq T\)
+the query \((A\setminus J)\cup I\) costs \(M+t_1=B\).
+Every reply uses at most \(L\) points of \(A\) and at most
+\(M\) points of \(T\). By Lemma~\ref{gap} it uses fewer than \(L\)
+of \(T\).
+
+Fix such a reply \(F\). Choose an \(L\)-set \(J'\subseteq A\)
+meeting \(J\) in exactly \(K-D\) points. This requires
+\(L-K+D=\ell-K\le M\) points outside \(J\).
+Take a second reply \(G\) by the same rule with \(J'\), using
+a \(t_1\)-set \(I'\) in \(T\) that covers as much of \(F\cap T\)
+as possible. Then
+\[
+   \abs{F\cap G\cap T}\le L-t_1 .
+\]
+
+\step{Reassigning the points of \(T\).}
+Use \(F,G\) as rows \(01,02\). Choose new parts of \(T\) of
+sizes \(t_i\). Put \(e=H-L\).
+Among \(H\)-sets \(Y\subseteq T\) containing \(G\cap T\),
+the largest possible number of points outside \(F\) is
+\[
+ \min\{\abs{T\setminus F},H-\abs{F\cap G\cap T}\}
+ \ \ge\ \min\{B-L,H-L+t_1\}=t_1+e .
+\]
+Indeed start with \(G\cap T\) and add points outside \(F\) first.
+Take \(T_2=T\setminus Y\), choose disjoint subsets \(T_1,E\)
+of \(Y\setminus F\) of sizes \(t_1,e\), and set \(T_3=Y\setminus T_1\).
+Thus the first two rows satisfy the exclusions in \(T\).
+The \(e\) points of \(E\) cost one place each in row \(23\)
+and free one place each in both \(03\) and \(12\).
+
+\step{Reassigning the points of \(A\).}
+Write \(P=F\cap R,\ Q=G\cap R,\ j=\abs{P\cap Q}\).
+Set \(c=\min(D+n,\floor{j/2})\) and take
+\[
+ \abs{A_3}=K+n-c,\quad \abs{A_2}=L-\abs{A_3},\quad
+ \abs{A_1}=H-\abs{A_3},\quad \abs{A_0}=\ell-\abs{A_2}.
+\]
+Put \(A_2\cup A_3=J\) and arrange \(J'\subseteq A_1\cup A_3\).
+Indeed \(K-D\le\abs{A_3}\le K+n\le L\), and
+\(\abs{A_1}\ge H-K-n\ge\ell-K=\abs{J'\setminus J}\).
+Here \(K+n\le L\) uses \(D\le K\) and \(n\le\floor{a/2}\).
+Thus the first two rows meet all the requirements.
+Choose row \(13\) by a query costing \(H+t_2=B\).
+
+\step{Finishing the allocation.}
+Since \(t_3-e=k-B\), the remaining capacities are
+\[
+\begin{array}{c|l}
+03&B-\abs{A_0}-\abs{A_3}-(t_3-e)=b+2c+v_0\\
+12&B-\abs{A_1}-\abs{A_2}-(t_3-e)=b+2D-2c+w_0\\
+23&B-L-t_1-e=D .
+\end{array}
+\]
+Put \(v=2c+v_0,\ w=2D-2c+w_0\), both nonnegative as \(w_0\ge2n\).
+Write \(h=j-2c\). We have \(h\ge0\), and either \(h\le1\)
+or \(c=D+n\) and \(h\le D+q-2n\). Thus \(h\le D+v_0\).
+Using \(y\le j,\ z\le b-j\) in Lemma~\ref{budget} with \(b_0=b\)
+yields
+\[
+ D<\pos{h-v_0}+\pos{D+q-h-w_0}
+ \le\pos{h-v_0}+\pos{D-h}\le D ,
+\]
+where the last step splits at \(h=D\). This contradiction proves
+Theorem~\ref{anchor}. \hfill\(\square\)
+\newpage
+\section{Fractional transversals}
+\begin{proof}[Proof of Theorem~\ref{frac}]
+If \(B=0\) the bound is immediate.
+Otherwise let \(T\) consist of \(B\) heaviest points and \(A\)
+be a member disjoint from \(T\). Set \(\mu=\min_{v\in T} w_v\).
+As \(w(A)\ge1\),
+\[
+             1/k\le\mu,\qquad B\mu\le u .
+\]
+In particular \(u>0\). As in Moreno Ruiz~\cite{fractional}, the
+excess weight above \(\mu\) on \(T\) plus the total weight on \(R\)
+is at most \(u-B\mu\). With \(b=\max_F\abs{F\cap R}\), apply
+the cover condition to an edge attaining this maximum to obtain
+\[
+  1\le (k-b-B)\mu+u,\qquad
+  b\le k-B-(1-u)/\mu\le k-B/u .
+\]
+Here we used \(u\le1\).
+Theorem~\ref{anchor} gives
+\[
+ B\le 3k/4+2b/3+1/4
+     \le 3k/4+2(k-B/u)/3+1/4 .
+\]
+Hence \((12u+8)B\le(17k+3)u\), proving the claim.
+\end{proof}
+
+\begin{corollary}
+For finite families as above with \(k\to\infty\) and
+\(\tau/k\to\alpha\in(3/4,5/6]\), write \(\tau^*\) for the
+minimum fractional cover weight. Then
+\[
+                 \liminf\tau^*\ge 1+\frac{8\alpha}{17-12\alpha}.
+\]
+\end{corollary}
+\begin{proof}
+The right side is at most \(41/21<2\). If the lower limit is
+below two, apply Theorem~\ref{frac} to optimal covers on a
+subsequence attaining the lower limit, divide by \(k\) and take
+limits. Solving for \(u\) gives the formula.
+\end{proof}
+Writing \(x=\alpha-3/4\), the denominator in the expression
+\(1+\alpha/(1-3x/2)\) for this threshold replaces \(1-4x/3\)
+in~\cite{fractional} and \(1-4x/3-x/500\) in~\cite{prior}.
+At \(\alpha=5/6\) these earlier thresholds are \(31/16\) and
+\(30997/15997\). This comparison concerns necessary conditions
+only. We have no example with \(\alpha>3/4\).
+
+\begin{thebibliography}{4}\small\setlength{\itemsep}{2pt}
+\bibitem{ep} T.~F. Bloom, \href{https://www.erdosproblems.com/644}{Erd\H os Problem 644}.
+\bibitem{path} F. Moreno Ruiz,
+\href{https://github.com/f3rnandomoreno/erdos-644-transversal-bounds/blob/8a769f7b22a9a407a1772ae05d1e70293a575449/addenda/path.pdf}{A path bound for anchored almost-cores}, 22 December 2026.
+\bibitem{fractional} F. Moreno Ruiz,
+\href{https://github.com/f3rnandomoreno/erdos-644-transversal-bounds/blob/master/fractional/fractional.tex}{Integral and fractional transversals under \(P_7\)}, 22 December 2026.
+\bibitem{prior} L.~L\'opez Sanz (project direction) and OpenAI Codex,
+\href{https://github.com/llopez-s/erdos-644-adaptive/tree/14e717e7fd299ce8806bd14f0849a4f89160a762/fractional}{A stronger fractional obstruction for seven local edges}, 29 December 2026.
+\end{thebibliography}
+\end{document}
