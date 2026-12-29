@@ -1,0 +1,396 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=25mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,xcolor,fancyhdr,microtype}
+\usepackage[unicode,colorlinks,hypertexnames=false]{hyperref}
+\definecolor{ink}{HTML}{143B55}
+\definecolor{sea}{HTML}{0B665D}
+\hypersetup{linkcolor=ink,urlcolor=sea,citecolor=sea,
+ pdftitle={A strict bound on the union of three edges},
+ pdfauthor={OpenAI Codex (GPT-6), project directed by Lidia López Sanz}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\textsc{The union of three edges}}
+\fancyhead[R]{\small\color{ink}Erd\H os problem 644}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\newcommand{\pos}[1]{(#1)_+}
+\newcommand{\step}[1]{\par\smallskip\noindent\textbf{#1}\enspace}
+\newcommand{\HH}{\mathcal H}
+\DeclareMathOperator{\supp}{supp}
+\setlength{\emergencystretch}{1.2em}
+\allowdisplaybreaks[2]
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\small\color{sea}\sffamily ERD\H OS PROBLEM 644\quad / \quad TRANSVERSALS\quad / \quad 29 DECEMBER 2026\par}
+\vspace{1em}
+{\LARGE\color{ink}\bfseries A strict bound on the union\\[3pt]
+of three edges\par}
+\vspace{0.9em}
+{\normalsize Project directed by Lidia L\'opez Sanz\par}
+{\small Mathematical work and software by OpenAI Codex (GPT-6)\par}
+\end{center}
+
+\begin{abstract}
+Let every seven members of a family of \(k\)-sets admit a transversal
+of at most two points, and suppose the transversal number of the
+family is at least \((5/6-o(1))k\). We prove that any three members
+with empty common intersection have union of size at least
+\((5/3+1/858-o(1))k\). If the largest pairwise intersection is at most
+\((1/2+o(1))k\), the gain over \(5/3\) increases to \(1/66\).
+The argument uses the amount a fourth edge is forced to occupy
+inside a prescribed set. Near the exceptional profile
+\((2/3,1/3,1/3)\) we prescribe a different reply after seeing the first.
+\end{abstract}
+
+\section{Statement}
+An edge is a member of the family. Write \(\tau\) for the minimum
+cardinality of a set meeting all edges. Assume \(P_7\), meaning
+that any seven edges, allowing repetitions, admit a transversal of
+at most two points. A \emph{good} triple of edges has empty common
+intersection. We state the result in units of \(k/6\).
+
+\begin{theorem}\label{main}
+Along any sequence of \(k\)-uniform families with \(P_7\),
+\(k\to\infty\), \(\liminf 6\tau/k\ge5\), take good triples
+whose three scaled pairwise intersection sizes have limits.
+Write \(p\) for the largest limit and \(10+d\) for the limiting
+scaled size of their union. Then
+\[
+ d\ge\frac1{143},\qquad
+ p<4-3d\ \Longrightarrow\ d\ge\frac1{33},\qquad
+ p\le3\ \Longrightarrow\ d\ge\frac1{11}.
+\]
+\end{theorem}
+
+For example, for each \(\varepsilon>0\) there are \(\eta>0\)
+and \(k_0\) such that at \(k\ge k_0,\ \tau\ge(5/6-\eta)k\)
+the first conclusion holds with \(d\) replaced by \(d+\varepsilon\)
+for actual scaled sizes. Otherwise take a converging subsequence
+of counterexamples. Testing seven distinct edges suffices too, since
+we can require \(\tau>6\).
+The theorem strengthens the union bound of~\cite{op} in this regime.
+The result leaves the unrestricted upper coefficient of \(5/6\)
+in~\cite{sixth} unchanged and both questions in Erd\H os problem 644 open.
+
+\newpage
+\section{A test on a fourth edge}
+Write \(AB=A\cap B\) and \(\abs A\) for the limit of \(6\#A/k\)
+after passage to subsequences whenever necessary. All prescriptions
+refer to finitely many sets. A request to miss a set of size below
+\(5\) has a reply, an edge avoiding it. At size \(5\) we can trim
+a vanishing mass first, retaining any specified part of size strictly
+below \(5\). Splits into prescribed sizes can be rounded within regions
+while keeping all their points. Any disjointness needed for a good
+triple will hold exactly.
+
+For \(j\) fixed edges, a cover of all their transversal pairs by
+\(7-j\) blocks of sizes strictly below \(5\) is impossible. Here
+both points of each pair must lie in some one block. One reply per
+block would contradict \(P_7\).
+
+Write \(P_1,P_2,P_3\) for the doubles (pairwise intersections) of
+a good triple, \(Q_i\) for the private part of the edge opposite
+\(P_i\), and \(U\) for the union. Their sizes satisfy
+\[
+ \sum p_i=8-d,\qquad q_i=p_i-2+d,\qquad \abs U=10+d,
+ \qquad p_i=\abs{P_i},\quad q_i=\abs{Q_i}.
+\]
+We use \(d\ge0\) from~\cite[Lemma 2]{op}. Indeed, split the
+\(P_i\) in halves assigned to blocks \(12/34,13/24,14/23\),
+respectively, giving the points in \(Q_i\) the rule for the next
+double cyclically. The four loads are \((10+d)/2\), and all
+transversal pairs are covered.
+
+For a fourth edge \(R\), let \(a_i,b_i\) be the sizes of its hits
+in \(P_i,Q_i\), possibly increased within those regions. Put
+\[
+ r=\sum_i(a_i+b_i),\qquad z_i=2a_i+\sum_{j\ne i} b_j.
+\]
+\begin{lemma}\label{sat}
+The simultaneous inequalities below are impossible.
+\begin{equation}\label{cut}
+ r<5-d,\qquad p_i+r-5<z_i<4\quad (i=1,2,3).
+\end{equation}
+In particular, suppose the hits have upper bounds within their
+regions with
+\begin{equation}\label{cap}
+ \widehat r=5+d,\qquad p_i+3d<\widehat z_i<4\quad(i=1,2,3).
+\end{equation}
+Then \(\abs{RU}\ge5-d\).
+\end{lemma}
+\begin{proof}
+Use three blocks. Treat the increased hits as actual hits.
+In \(P_i\) give the hits to both blocks other than \(i\), and the rest
+to \(i\). Give every point of \(Q_i\) to one of the other two blocks,
+and the hits also to \(i\). Two distinct doubles need covering
+when at least one point is hit, as do an opposite double and private
+part under the same condition. The assignments cover all these pairs.
+
+Before distributing the \(Q_i\) among their two options, block \(i\)
+has remaining capacity
+\[
+ c_i=5-p_i-\sum_j a_j+2a_i-b_i=5-p_i-r+z_i .
+\]
+Under~\eqref{cut} we have \(c_i>0\),
+\(c_j+c_l-q_i=4-z_i>0\) for \(\{i,j,l\}=\{1,2,3\}\), and
+\(\sum_i(c_i-q_i)=5-d-r>0\).
+These are the flow conditions with strict margins. Each single supply
+\(q_i\) can use the other two capacities, and any two supplies together
+can use all three. Decrease each capacity slightly and apply max-flow
+min-cut, then round. This gives a forbidden cover.
+
+If \(\abs{RU}<5-d\), increase hits towards the upper bounds to
+\(r=5-d-\delta\) for small \(\delta>0\). Then
+\(z_i\ge\widehat z_i-4d-2\delta>p_i-d-\delta\)
+for sufficiently small \(\delta\), giving~\eqref{cut}.
+\end{proof}
+
+\newpage
+\section{Replacing two edges}
+Name the original edges \(A,B,E\) so that
+\(P_1=AB,\ P_2=AE,\ P_3=BE,\ p_1=p\).
+In this section take \(d<1/11\) and \(p<4-3d\).
+In particular \(p\ge(8-d)/3,\ p_2,p_3\le3\).
+Put \(t=(p+d)/2\).
+
+\step{Two replies.}
+In \(U\) allow two replies \(H_1,H_2\) the same targets of
+size \(t\) in \(P_1\) and half of each of \(Q_2,Q_3\).
+On \(E\) give them complementary halves of each of \(P_2,P_3,Q_1\).
+Request the remaining points of \(U\) for each reply. In either
+case the allowed size outside \(E\) is \(2+d\), hence the cost is
+\(5\). Increase \(t\) by a vanishing mass if needed to ensure the
+two replies are exactly disjoint on \(E\).
+For both replies the bounds in Lemma~\ref{sat} have
+\[
+ \widehat z_1=(4+p+3d)/2,\qquad
+ \widehat z_i=(4+p_i+d)/2\quad(i=2,3).
+\]
+Thus~\eqref{cap} holds. Each reply misses at most \(2d\) of its
+allowed points. The good triple \(E,H_1,H_2\) has sum of doubles at
+least \(6+(2+d)-4d=8-3d\), by counting losses on \(E\) and
+the common target outside \(E\) together.
+The first two contacts with \(E\) are at most \(3\) each and sum
+to at least \(6-4d\). As the sum of all three is at most \(8\),
+the third is at most \(2+4d<3\).
+
+\step{Four replies when \(p\le3\).}
+We give a second construction. Use the same sizes as before for
+\(H_1,H_2\), but change the locations in \(Q_2,Q_3\).
+On \(P_1\) allow the first two replies the same part of size \(t\)
+and \(H_3,H_4\) the complement. On \(A\setminus B\) split each
+region in halves with allowed indices \(14/23\). On \(B\setminus A\)
+use \(13/24\). On \(Q_1\) allow \(H_1,H_2\) complementary halves.
+Allow \(H_3,H_4\) size \(q_1/2+d\) each there with overlap \(2d\).
+This is possible since \(q_1>2d\). All costs are \(5\).
+To handle rounding and the actual value of \(\tau\), first increase
+the common target of the first two in \(P_1\) by a vanishing mass
+as necessary, and then enlarge the last two targets in \(Q_1\)
+by a vanishing mass if needed. All index restrictions on \(A,B\)
+and the disjointness of \(H_1,H_2\) on \(E\) are exact.
+
+\newpage
+The first two replies still satisfy~\eqref{cap}. For each of
+the last two,
+\[
+ \widehat z_1=(4+p-d)/2,\qquad
+ \widehat z_i=(4+p_i+3d)/2\quad(i=2,3).
+\]
+Since \(p\le3\) and \(7d<1\), these satisfy~\eqref{cap} too.
+Each reply therefore has at most \(1+d\) outside \(U\).
+We claim
+\[
+                 \abs{AB\cup H_1H_2\cup H_3H_4}\ge5 .
+\]
+Otherwise take a reply \(C\) missing this union. On the seven labels
+\(A,B,C,1,2,3,4\), with \(i\) denoting \(H_i\), the triples
+\[
+           ABC,\ C12,\ C34,\ A13,\ A24,\ B14,\ B23
+\]
+all have empty common intersection. These are the Fano lines.
+One of the two points in a transversal pair must meet an entire
+line. Indeed a two-coloring of the seven labels with no monochromatic
+line would have exactly seven same-color pairs by counting on lines,
+whereas the two color classes yield at least nine. This proves the claim.
+
+The overlaps of \(H_1,H_2\) and of \(H_3,H_4\) inside \(U\)
+lie in \(P_1\), apart from size \(2d\) at most on \(Q_1\).
+Subtracting also the exterior overlap of the last two gives
+\[
+              \abs{H_1H_2\setminus U}\ge4-p-3d .
+\]
+The good triple \(E,H_1,H_2\) again has maximum at most \(3\),
+since the two contacts with \(E\) are at most \(3\) and sum to
+at least \(6-4d\). Counting their losses together with losses
+in the common part of \(P_1\) gives a new deficit \(d'\) with
+\[
+ 8-d'\ge6+t-4d+4-p-3d,\qquad
+ d'\le(13d+p-4)/2\le(13d-1)/2.
+\]
+
+\step{Iteration.}
+If \(p\le3,\ d<1/11\), this last construction increases
+\(1/11-d\) by a factor at least \(13/2\). Finitely many repetitions
+on successive subsequences yield negative deficit, impossible.
+This proves the last conclusion of Theorem~\ref{main}. If
+\(p<4-3d\) and \(d<1/33\), the two-reply construction gives maximum
+at most \(3\) and deficit at most \(3d<1/11\), again impossible.
+
+\newpage
+\section{Near the profile \((4,2,2)\)}
+Suppose \(d<1/143\), so \(p\ge4-3d\) by Section 3.
+Choose \(d<\theta<1/143\). Write
+\[
+ \begin{array}{cccc}
+ P=AB,& X=AE,& Y=BE,& Z=E\setminus(A\cup B),\\
+ p=4-c,& x=2+u,& y=2+v,& z=2-u-v
+ \end{array}
+\]
+for the sets and their sizes in order. Then
+\[
+ u+v=c-d,\qquad -d\le u,v\le c\le3d,
+\]
+by nonnegativity of the private parts.
+Every reply in this section avoids \(A\setminus(P\cup X)\)
+and \(B\setminus(P\cup Y)\).
+First we work with replies \(J\) also missing \(X\).
+Thus \(A,E,J\) is good, with profile in some order
+\[
+              x,\qquad h=\abs{AJ}=\abs{PJ},\qquad s=\abs{EJ}.
+\]
+We will always have \(h\le 2+9\theta,\ s\le3\).
+
+\begin{lemma}\label{contacts}
+Under these bounds, \(s\ge2\) and
+\[
+ h\ge2\ \Longrightarrow\ h+s\ge5-|u|,
+ \qquad
+ h<2\ \Longrightarrow\ h\le s-1+|u| .
+\]
+\end{lemma}
+\begin{proof}
+If \(s<2\), the maximum is below \(8/3\) and the two largest
+entries sum to at most \(4+12\theta<13/3\), contradicting
+\cite[Theorem 1]{moving}. All entries are below \(4\), so test
+\(\mathrm{(S)}\) in~\cite[Lemma 2]{op} gives
+\[
+ x+h+s-5\le 2\pos{u}+2\pos{h-2}+2(s-2) .
+\]
+Rearrangement proves both implications.
+\end{proof}
+
+\step{First prescription.}
+Allow a reply \(R\) arbitrary prescribed portions of \(P,Y\)
+of respective sizes
+\[
+           2+d+5\theta,\qquad 1+u+v-5\theta
+\]
+and all of \(Z\), requesting the rest of \(U\).
+The allowed size is \(5+d\), hence the cost is \(5\).
+For this and subsequent prescriptions a vanishing enlargement on \(P\)
+suffices for rounding and any shortfall of \(\tau\).
+We claim \(\abs{AR}\ge2\).
+If smaller, increase the size on \(P\) to \(2-\mu\)
+for sufficiently small \(\mu>0\), taking the other allowed sizes
+in full. In Lemma~\ref{sat} this gives
+\[
+ r=5-5\theta-\mu,\qquad
+ (z_1,z_2,z_3)=(4-2\mu,\ 2-u-v,\ 4+u+v-10\theta).
+\]
+All three are below \(4\), and their excesses over \(p_i+r-5\)
+are
+\[
+  c+5\theta-\mu,\qquad
+  5\theta+\mu-2u-v,\qquad 2+u-5\theta+\mu .
+\]
+They are positive since \(2u+v\le5d\) and \(c\ge-d\).
+This gives~\eqref{cut}, impossible. Thus Lemma~\ref{contacts} yields
+\begin{equation}\label{R}
+    \abs{AR}+\abs{ER}\ge5-|u|,\qquad
+    \abs{R\setminus(A\cup E)}\le1+|u|.
+\end{equation}
+
+\newpage
+\step{Second prescription.}
+Allow \(H\) size \(2+d+8\theta\) in \(P\), all of \(Y\),
+and size \(1-v-8\theta\) in \(Z\). These targets again have total
+size \(5+d\). Write \(h=\abs{AH},s=\abs{EH}\).
+We claim \(h\ge2\). Otherwise \(s\le3-8\theta\) and
+Lemma~\ref{contacts} gives \(h\le2-8\theta+|u|\).
+Now choose \(R\) by the first prescription, minimizing the overlap
+of its allowed portion of \(P\) with the actual \(PH\).
+Write
+\[
+     a=\abs{ARH},\qquad b=\abs{ERH},\qquad
+     f=\abs{RH\setminus(A\cup E)} .
+\]
+Then
+\[
+\begin{aligned}
+ a&\le\pos{h+2+d+5\theta-p}\le4\theta,\\
+ b&\le(1+u+v-5\theta)+(1-v-8\theta)=2+u-13\theta,\\
+ f&\le1+|u| .
+\end{aligned}
+\]
+The bound on \(b\) uses the allowed part of \(R\) in \(Y\)
+and that of \(H\) in \(Z\).
+
+Use three blocks for \(A,E,R,H\), starting with
+\[
+    AE\cup RH,\qquad AR\cup EH,\qquad ER\cup AH .
+\]
+Give each point belonging only to \(A\) or only to \(E\)
+any one block. These rules cover all transversal pairs. Two doubles
+meeting all four labels correspond to one of the displayed matchings.
+Any triple point is in all blocks, and only \(ARH,ERH\)
+can occur as triples since \(AE\) is avoided.
+The initial block sizes satisfy
+\[
+\begin{aligned}
+ x+a+b+f &\le5+2u+|u|-9\theta<5,\\
+ \abs{AR}+s &\le5+d-3\theta<5,\\
+ \abs{ER}+h &<5-5\theta .
+\end{aligned}
+\]
+Including the two singleton regions, the total is
+\[
+ 12-x+2a+2b+f\le15+u+|u|-18\theta<15.
+\]
+Thus the free additions fit with strict margins. This contradiction
+proves \(h\ge2\), so \(h+s\ge5-|u|\).
+
+\step{Final pair.}
+Choose \(H_1\) by the second prescription and \(H_2\) by the same
+prescription interchanging \(A,B\) and \(u,v\). Allow the same
+target in \(P\), and take disjoint targets in \(Z\), possible since
+their sizes sum to \(z-16\theta\). Thus \(E,H_1,H_2\) is good.
+Writing \(8-d'\) for its sum of doubles, we have
+\[
+\begin{aligned}
+ 8-d' &\ge\abs{EH_1}+\abs{EH_2}+\abs{PH_1}+\abs{PH_2}
+                -(2+d+8\theta)\\
+       &\ge 8-|u|-|v|-d-8\theta > 8-13\theta .
+\end{aligned}
+\]
+Indeed \(|u|+|v|\le4d\) by the bounds on \(u,v,u+v\).
+The first two contacts are at most \(3\) and each is at least
+\(3-12\theta\). The third is at most \(2+24\theta<3\) by
+\(d'\ge0\). But \(d'<13\theta<1/11\) now contradicts Section 3.
+This finishes the proof of Theorem~\ref{main}.\hfill\(\square\)
+
+\begin{thebibliography}{3}
+\bibitem{sixth} L.~L\'opez Sanz (project direction) and OpenAI Codex,
+\href{https://github.com/llopez-s/erdos-644-adaptive/tree/1a2e9fa378479fb31db4800f6fb0c4f3201840be/sixth}{A \(5/6\) bound for uniform families with property \((7,2)\)}, 28 December 2026.
+\bibitem{op} Same authors,
+\href{https://github.com/llopez-s/erdos-644-adaptive/tree/1a2e9fa378479fb31db4800f6fb0c4f3201840be/opposite}{Opposite requests and three intersecting edges}, 29 December 2026.
+\bibitem{moving} Same authors,
+\href{https://github.com/llopez-s/erdos-644-adaptive/tree/1a2e9fa378479fb31db4800f6fb0c4f3201840be/moving}{Moving the intersection in a triple of edges}, 29 December 2026.
+\end{thebibliography}
+\end{document}

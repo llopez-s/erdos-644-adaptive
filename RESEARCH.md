@@ -12,6 +12,16 @@ $$
 
 Only the upper bound is claimed as a contribution. The lower bound comes from the complete family. Both questions remain open in this work.
 
+## A strict bound on the union of three edges
+
+On 29 December 2026 the [union argument](saturation/paper.pdf) used a split of three private parts across three blocks. A fourth edge with prescribed upper bounds on its six traces must occupy much of their union. For triples with no very large double, two or four such replies give new triples, eventually contradicting the earlier union bound if the initial union was too small.
+
+An early attempt near the profile $(4,2,2)$ in units of $k/6$ used two blocks after five edges. It missed pairs with one point common to both replies in the large double and any partner in the third edge. Section 4 instead uses two kinds of requests and three blocks on four edges. The second prescription is applied first so that the overlap with its actual reply can be minimized. Singletons with a possible partner are included in the loads.
+
+An independent adversarial AI reading of the manuscript and its inputs found no outstanding objection. Its checks included the local assignments, 128 Fano colorings, 25 bounds on a polytope for the exceptional case and 50 charges in the earlier assignments. The [repository checks](saturation/README.md) include a separate elimination of strict linear inequalities. There has been no human review of this result and no claim of priority.
+
+The next step is to understand simultaneous contacts with two edges meeting near one third of the uniformity. There the union of three edges can lie well above this lower bound, so the same deficit iteration alone does not give a contradiction.
+
 ## Retaining both replies on a small set
 
 On 29 December 2026 the [two-reply argument](feedback/paper.pdf) kept both answers to the first requests on the Fano plane. Releasing planned omissions on points already handled by these answers forces a gain on a symmetric difference. A first approach compared averages in $L^2$. The measure of an arbitrary trace after normalization can be unbounded, so that comparison alone would not justify testing it against the averages. Finite Ramsey selection on the measurements inside the relevant sets avoids this issue. Three successive pairs of replies then control the loss to their intersections.
