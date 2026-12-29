@@ -1,0 +1,276 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=25mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,xcolor,fancyhdr,microtype}
+\usepackage[unicode,colorlinks,hypertexnames=false]{hyperref}
+\definecolor{ink}{HTML}{143B55}
+\definecolor{sea}{HTML}{0B665D}
+\hypersetup{linkcolor=ink,urlcolor=sea,citecolor=sea,
+ pdftitle={Projected traces and prescribed intersections},
+ pdfauthor={OpenAI Codex (GPT-6), project directed by Lidia López Sanz}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\textsc{Projected traces}}
+\fancyhead[R]{\small\color{ink}Erd\H os problem 644}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\newcommand{\pos}[1]{(#1)_+}
+\newcommand{\step}[1]{\par\smallskip\noindent\textbf{#1}\enspace}
+\newcommand{\HH}{\mathcal H}
+\DeclareMathOperator{\supp}{supp}
+\setlength{\emergencystretch}{1.2em}
+\allowdisplaybreaks[2]
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\small\color{sea}\sffamily ERD\H OS PROBLEM 644\quad / \quad TRANSVERSALS\quad / \quad 29 DECEMBER 2026\par}
+\vspace{1em}
+{\LARGE\color{ink}\bfseries Projected traces and\\[3pt] prescribed intersections\par}
+\vspace{0.9em}
+{\normalsize Project directed by Lidia L\'opez Sanz\par}
+{\small Mathematical work and software by OpenAI Codex (GPT-6)\par}
+\end{center}
+\begin{abstract}
+Let every seven members of a family of \(k\)-sets on \(n\) points
+admit a transversal of at most two points. We prove that the transversal
+number is at most \(\ceil{(n+2k+2)/5}\) for \(n\le179k/96\).
+A projection permits counting distinct traces by reserving a part
+of the ground set for omissions from a covering witness. We obtain
+a sufficient condition for a prescribed pair intersection that also
+applies without any local transversal hypothesis.
+\end{abstract}
+
+\section{The range}
+Write \(\tau\) for the least cardinality of a set of points meeting every
+member of a family \(\HH\subseteq\binom Vk\) on \(n\) points.
+Assume \(P_7\) when any list of seven members, allowing repetitions,
+can be met by at most two points.
+
+\begin{theorem}\label{main}
+For \(k\ge1\) and \(P_7\), if \(n\le179k/96\), then
+\[
+             \tau\le \ceil{\frac{n+2k+2}{5}} .
+\]
+This holds also when only lists of seven distinct members are tested.
+\end{theorem}
+The range in our earlier note~\cite{traces} was \(n\le163k/88\).
+For example at \(k=9600\) the largest allowed \(n\) rises from \(17781\)
+to \(17900\), giving \(\tau\le7421\) at the latter endpoint.
+The coefficient of \(n-7k/4\) in the real bound
+\(3k/4+(n-7k/4)/5+6/5\) remains \(1/5\).
+The additive \(6/5\) is attained at \(k=5,n=9\) by the complete
+family~\cite[Section 1]{traces}.
+We use the pair-to-triple reduction of Srivastava~\cite{sr}, with
+the parity rounding in~\cite{traces}. This leaves both questions
+of Erd\H os problem 644~\cite{ep} open for unrestricted ground sets.
+
+\step{The new step.}
+Suppose every \((k+r)\)-set \(U\) contains a member \(X(U)\).
+Counting members alone loses a factor \(\binom{k+r}{r}\), the number
+of possible sets of omissions \(U\setminus X(U)\).
+Set aside \(t\) points and project away those coordinates.
+When all omissions lie there, the witness is completely specified
+on the remaining points of \(U\). We can count distinct traces
+with a gain of \(\binom tr\), while reducing the number of coordinates
+in the shattering test.
+\newpage
+\section{The projection lemma}
+
+A family shatters \(R\) if its traces on \(R\) are all subsets of \(R\).
+On \(M\) points, a family with more than
+\(\sum_{j=0}^{r-1}\binom Mj\) members shatters an \(r\)-set
+by the Sauer--Shelah lemma~\cite{sauer,shelah}.
+Indeed the number of shattered sets is at least the number of members.
+To see this, split the family at one point and erase that point to
+obtain families \(A,B\). Sets shattered by \(A\cup B\) remain shattered,
+and sets shattered by \(A\cap B\) give additional shattered sets
+by adjoining the point. Induct from the empty ground set and use
+\(\abs{A\cup B}+\abs{A\cap B}=\abs A+\abs B\).
+
+\begin{lemma}\label{project}
+Suppose every \((k+r)\)-subset of an \(n\)-point set \(V\)
+contains a member of \(\HH\subseteq\binom Vk\), with \(0\le r\le n-k\).
+Fix \(0\le i<k\), put \(d=k-i\), and choose an integer \(t\) satisfying
+\[
+ r\le t\le n-k,\qquad 0\le D:=d+r-t\le M:=n-k-t.
+\]
+If
+\[
+ \binom MD\binom tr >
+   \binom{k+r}{r}\sum_{j=0}^{r-1}\binom Mj, \tag{1}\label{count}
+\]
+two members have intersection of size exactly \(i\).
+\end{lemma}
+
+\begin{proof}
+Fix one witness \(X(U)\in\HH\) inside each \((k+r)\)-set \(U\).
+Choose a uniform ordered partition of \(V\) into parts \(I,Q,T,L\)
+of respective sizes \(i,d,t,M\). Project onto \(L\) the members
+containing \(I\) and avoiding \(Q\), obtaining the family
+\[
+  \mathcal F=\{X\cap L:X\in\HH,\ I\subseteq X,\ X\cap Q=\varnothing\}.
+\]
+Conditionally on the partition choose a uniform \(D\)-set \(J\subseteq L\)
+and form \(U=I\cup T\cup J\). Its size is \(k+r\).
+Given \(U\), the part \(T\) is uniform among its \(t\)-subsets by symmetry.
+The probability that \(T\) contains \(U\setminus X(U)\) is therefore
+\(\binom tr/\binom{k+r}r\). In this event \(X(U)\) contains \(I\),
+avoids \(Q\) and has trace \emph{exactly} \(J\) on \(L\).
+Thus
+\[
+ \frac{\mathbb E\abs{\mathcal F\cap\binom LD}}{\binom MD}
+   =\Pr(J\in\mathcal F)\ge\binom tr\big/\binom{k+r}{r}.
+\]
+This counts different traces, even if a trace has many witnesses.
+
+Fix a partition exceeding the shattering threshold, and take a
+shattered \(r\)-set \(R\subseteq L\). Choose \(Y\in\HH\) inside
+\(I\cup Q\cup R\). As \(\abs{I\cup Q}=\abs Y=k\),
+\(\abs{I\setminus Y}\le\abs{R\cap Y}\).
+Choose a subset \(S\) of \(R\cap Y\) of size \(\abs{I\setminus Y}\).
+By shattering, some \(X\in\HH\) contains \(I\), avoids \(Q\)
+and meets \(R\) exactly in \(S\). Then
+\(\abs{X\cap Y}=\abs{I\cap Y}+\abs S=i\).
+\end{proof}
+\newpage
+\section{An exact sufficient range}
+Use the homogeneous function
+\(E(b,a)=b\log b-a\log a-(b-a)\log(b-a)\) for \(0<a<b\),
+with natural logarithms.
+
+\begin{lemma}\label{range}
+Let \(m=n-k\) and let \(k\ge1,\ m\ge r\ge0\) be integers with
+\[
+ 4m\ge3k+5r+2,\qquad r\le 11k/120-2/5 .
+\]
+Then \eqref{count} holds for
+\(d=\ceil{(k+r)/2},\ i=k-d,\ t=\floor{5k/16}\).
+\end{lemma}
+\begin{proof}
+Here \(3r\le t\), \(D=d+r-t>r\) and
+\[
+ M-D=m-d-r\ge(k-r)/4\ge2r .
+\]
+These estimates also give the size requirements of Lemma~\ref{project}.
+For \(r=0\) the sum is empty, so assume \(r>0\).
+
+\step{The real parameters.}
+For \(0<x\le11/120\) put \(c=5/16\), \(b=7/16+5x/4\)
+and \(a=3/16+3x/2\). Define
+\[
+ F(x)=E(b,a)-E(b,x)+E(c,x)-E(1+x,x).
+\]
+Direct differentiation gives
+\[
+ \exp F'(x)=
+ \frac{\big((b-x)(b-a)\big)^{1/4}(c-x)x}{a^{3/2}(1+x)}
+ <(1/8)^{1/4}\left(\frac{16}{3}\right)^{3/2}\frac5{16}\frac1{10}
+ <\frac14 ,
+\]
+using \(b-x<1/2,\ b-a\le1/4,\ x<1/10\).
+At \(x=11/120\) we have
+\[
+ \exp(480F(x))=
+ \frac{221^{221}\,44^{44}\,480^{480}\,150^{150}}
+      {156^{156}\,109^{109}\,524^{524}\,106^{106}}>1 .
+\]
+This integer comparison is checked in the accompanying script.
+Taking \(x=r/k\) gives \(kF(x)>(2/5)\log4>\log(3/2)\).
+
+\step{Rounding.}
+At \((kb,ka)\), increase both arguments of \(E(M,D)-E(M,r)\)
+by \(D-ka\ge0\), then increase only the first to \(M\).
+The net increases satisfy
+\[
+ (M-kb)-(D-ka)=m-d-r-(k-r)/4\ge0 .
+\]
+The two directional derivatives are
+\(\log((M-r)/D)\) and \(\log((M-r)/(M-D))\)
+at the current arguments, both positive since \(M-D>r\) and \(D>r\).
+Reducing \(kc\) to \(t\) costs at most \(\log(3/2)\) in \(E(t,r)\)
+as \(t\ge3r\). Thus by homogeneity
+\[
+       E(M,D)-E(M,r)>E(k+r,r)-E(t,r).
+\]
+
+\step{Binomial ratios.}
+The function \(\log((k+r-u)/(t-u))\) is increasing on \([0,r]\),
+so its left sum at unit steps gives
+\[
+ \log\frac{\binom{k+r}{r}}{\binom tr}\le
+ \int_0^r\log\frac{k+r-u}{t-u}\,du = E(k+r,r)-E(t,r).
+\]
+\newpage
+The function \(\log((M-u)/u)\) is decreasing on \([r,D]\).
+Its left sum exceeds \(\log(\binom MD/\binom Mr)\) by the telescoping
+term \(\log(D/r)\). Hence
+\[
+ \log\frac{\binom MD}{\binom Mr}\ge
+ E(M,D)-E(M,r)-\log(D/r),
+ \qquad
+ \frac{\binom MD}{\binom Mr}>\frac rD\frac{\binom{k+r}{r}}{\binom tr}.
+\]
+Successive ratios in the lower tail going down from \(\binom Mr\)
+are at most \(r/(M-r+1)\), giving
+\[
+ \sum_{j=0}^{r-1}\binom Mj\le
+ \frac r{M-2r+1}\binom Mr\le\frac rD\binom Mr .
+\]
+Together these give \eqref{count}.
+\end{proof}
+
+\section{From the pair to seven edges}
+\begin{proof}[Proof of Theorem~\ref{main}]
+Put \(T=\ceil{(n+2k+2)/5}\) and suppose \(\tau>T\).
+Then \(n\ge k+T\) and every \((k+r)\)-set contains a member,
+where \(m=n-k,\ r=m-T\). Indeed the complementary \(T\)-set misses
+some member. We have
+\[
+ 4m\ge3k+5r+2,\qquad
+ 5r\le4n-7k-2\le11k/24-2 .
+\]
+Lemmas~\ref{project} and~\ref{range} yield \(X,Y\) meeting in
+\(k-d\) points. Their symmetric difference has size \(2d\ge k+r\),
+so it contains a member \(Z\). These three edges have empty common
+intersection and union of size
+\[
+ u=k+d=\ceil{(3k+r)/2}\le2T-1
+\]
+since \(4T\ge3k+r+2\).
+
+Assign each point of the union to one of \(X,Y,Z\) missing it.
+Split each resulting group as evenly as possible into halves 0 and 1,
+giving 1 to the larger half in case of inequality.
+Form four blocks by taking one half per group according to the
+patterns \(000,011,101,110\).
+A pair hitting the three edges lies inside the union and uses two
+different groups, hence lies together in a block.
+At most two halves in each block are larger than half their group size,
+so every block has size at most \(\floor{(u+2)/2}\le T\).
+Each misses a member. The four replies and the three original members
+contradict \(P_7\).
+
+With seven distinct members required, the same proof applies when
+there are at least seven, by extending shorter lists. A nonempty
+family with at most six members has \(k\le n<2k\), so any pair
+intersects and three points suffice. For \(k\ge3\), \(T\ge3\).
+For \(k=1,2\), use \(\tau\le n-k+1\le T\).
+\end{proof}
+
+\begin{thebibliography}{5}\small\setlength{\itemsep}{2pt}
+\bibitem{ep} T.~F. Bloom, \href{https://www.erdosproblems.com/644}{Erd\H os Problem 644}.
+\bibitem{traces} L.~L\'opez Sanz (project direction) and OpenAI Codex,
+\href{https://github.com/llopez-s/erdos-644-adaptive/tree/bddb5f15cc5cde8f10b0a761f20b437bcaacd517/shattering}{Shattered traces and transversals of seven sets}, 29 December 2026.
+\bibitem{sr} A. Srivastava, \href{https://github.com/cartiyoungercousin/erdos644/blob/17918477a813cf1ef76d862fb677d8a5fee18fc8/reports/PAPER.tex}{Transversals of uniform families with property $(7,2)$}, research draft (2026), Lemma P1 and Theorem 9.6.
+\bibitem{sauer} N. Sauer, \href{https://doi.org/10.1016/0097-3165(72)90019-2}{On the density of families of sets},
+\emph{J. Combin. Theory Ser. A} \textbf{13} (1972), 145--147.
+\bibitem{shelah} S. Shelah, \href{https://doi.org/10.2140/pjm.1972.41.247}{A combinatorial problem. Stability and order
+for models and theories in infinitary languages}, \emph{Pacific J. Math.}
+\textbf{41} (1972), 247--261.
+\end{thebibliography}
+\end{document}

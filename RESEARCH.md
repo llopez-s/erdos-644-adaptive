@@ -12,6 +12,22 @@ $$
 
 Only the upper bound is claimed as a contribution. The lower bound comes from the complete family. Both questions remain open in this work.
 
+## Counting projected traces, 29 December 2026
+
+[Paper](projection/paper.pdf) · [Verification guide](projection/README.md) · [Earlier range](shattering/README.md)
+
+To force a pair meeting in $i$ points, suppose each $(k+r)$-set contains a member. Set $d=k-i$, choose a reserve of $t$ points with $r\le t\le n-k$, and write $M=n-k-t$ and $0\le D=d+r-t\le M$. A sufficient condition is
+
+$$
+\binom MD\binom tr>\binom{k+r}{r}\sum_{a=0}^{r-1}\binom Ma .
+$$
+
+Counting full members in the link loses the factor $\binom{k+r}{r}$. Instead fix one witness per $(k+r)$-set and randomly place its omissions in the reserve. When all omissions fall there, the witness realizes a prescribed trace on the remaining coordinates. The count is of distinct traces. Projecting gains the factor $\binom tr$ and reduces the number of coordinates in the Sauer–Shelah threshold.
+
+Taking $t=\lfloor5k/16\rfloor$ yields the bound $\lceil(n+2k+2)/5\rceil$ through $n=179k/96$ whenever the endpoint is integral. The proof covers all smaller $n$. The integer comparison uses a scale of 480. The margin from the derivative pays for rounding the size of the reserve. Checks include size parameters through $k=500$ and explicit constructions on 8 and 41 points. Two independent adversarial AI reviews examined the counting and the real and integer inequalities. No priority claim is intended.
+
+**Next step.** The current reduction chooses two members whose symmetric difference contains at least $k+r$ points and then chooses a third inside. Improving the slope requires saving points in the union of the three members or changing the final four requests. The projection step by itself only extends the range.
+
 ## Existence of an asymmetric triple, 29 December 2026
 
 [Paper](threshold/paper.pdf) · [Verification guide](threshold/README.md) · [Exact computations](threshold/check.py)
