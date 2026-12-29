@@ -12,6 +12,18 @@ $$
 
 Only the upper bound is claimed as a contribution. The lower bound comes from the complete family. Both questions remain open in this work.
 
+## Exact bound for parity layers, 29 December 2026
+
+[Proof](parity/paper.pdf) · [Reproduction](parity/README.md)
+
+For $k\ge2048$, the maximum over complete layers specified by binary linear equations and ground set sizes $n\le11k/6$ is $\lfloor(3k+5)/4\rfloor$. This removes class and dimension restrictions in this range. See the [earlier class conditions](https://github.com/cartiyoungercousin/erdos644/blob/17918477a813cf1ef76d862fb677d8a5fee18fc8/reports/PAPER.tex#L395-L405) and the [reports B1, S0 and S1](https://github.com/cartiyoungercousin/erdos644/blob/17918477a813cf1ef76d862fb677d8a5fee18fc8/reports/PAPER.tex#L648-L671). The final example for multiples of four uses [the original odd-intersection layer](https://doi.org/10.1016/S0012-365X(99)00114-4).
+
+**Route.** Two pairs with the same symmetric difference would be useful if their uncovered parts were almost disjoint. An abundance of pairs gives no such control. Instead choose three members covering an interior set and having the same prescribed count in each of the three exact double patterns. The remaining four requests fit after a single change in one residue case. Only the first member uses exterior points. A basis of the exterior quotient can be left out of one request without changing what that request forces.
+
+The core maximizes its size minus three times its augmented rank. Counting exterior traces in a pool of twice the necessary trace size controls the dimension lost on passing to the core. Three disjoint affine bases suffice. Reserving disjoint pairs in advance would consume two points per direction. Reserving just the bases and finding the partners afterwards lets us impose the pattern counts and the three label sums successively.
+
+**Boundary.** The proof does not apply to a family merely contained in a parity layer. Testing whether the same three-member criterion can be reached with nonlinear membership rules is the next question. The numerical examples verify the construction for concrete layers. They provide no information about priority or formal proof status.
+
 ## Dense blocks, 29 December 2026
 
 [Proof](density/paper.pdf) · [Reproduction](density/README.md)

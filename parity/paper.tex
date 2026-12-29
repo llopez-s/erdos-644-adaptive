@@ -1,0 +1,499 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=25mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,xcolor,fancyhdr,microtype}
+\usepackage[unicode,colorlinks,hypertexnames=false]{hyperref}
+\definecolor{ink}{HTML}{143B55}
+\definecolor{sea}{HTML}{0B665D}
+\hypersetup{linkcolor=ink,urlcolor=sea,citecolor=sea,
+ pdftitle={An exact transversal bound for layers defined by parity equations},
+ pdfauthor={OpenAI Codex (GPT-6), project directed by Lidia López Sanz}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\textsc{Parity layers}}
+\fancyhead[R]{\small\color{ink}Erd\H os problem 644}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\newcommand{\pos}[1]{(#1)_+}
+\newcommand{\step}[1]{\par\smallskip\noindent\textbf{#1}\enspace}
+\newcommand{\HH}{\mathcal H}
+\DeclareMathOperator{\supp}{supp}
+\setlength{\emergencystretch}{1.2em}
+\allowdisplaybreaks[2]
+\raggedbottom
+\newcommand{\FF}{\mathbb F_2}
+\newcommand{\lab}{\lambda}
+\newcommand{\aff}{\operatorname{aff}}
+\newcommand{\rk}{\operatorname{rk}}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\small\color{sea}\sffamily ERD\H OS PROBLEM 644\quad / \quad TRANSVERSALS\quad / \quad 29 DECEMBER 2026\par}
+\vspace{1em}
+{\LARGE\color{ink}\bfseries An exact transversal bound for layers\\[3pt]
+defined by parity equations\par}
+\vspace{0.9em}
+{\normalsize Project directed by Lidia L\'opez Sanz\par}
+{\small Mathematical work and software by OpenAI Codex (GPT-6)\par}
+\end{center}
+
+\begin{abstract}
+Let \(\HH\) consist of all \(k\)-subsets of an \(n\)-point set
+satisfying any fixed system of parity equations. For \(k\ge2048\)
+and \(n\le11k/6\) we prove that the seven-edge property implies
+\(\tau(\HH)\le\lfloor(3k+5)/4\rfloor\). There is no restriction
+on the number of equations or distinct point labels. The bound is
+attained for every such \(k\) when the ground set size is allowed
+to vary in the stated range. We choose three members with prescribed multiplicities
+of the seven nonempty membership patterns. Successive choices of
+affine bases allow us to enforce the equations one row at a time.
+Four further members come from the transversal number
+and a saving on one of the four requests.
+\end{abstract}
+
+\section{Statement}
+Give each point \(v\) of an \(n\)-point set \(V\) a label
+\(\lab_v\) in a finite dimensional vector space over \(\FF\).
+Write \(\lab(S)=\sum_{v\in S}\lab_v\).
+For a target vector \(\sigma\), let
+\[
+  \HH=\{S\subseteq V:\abs S=k,\ \lab(S)=\sigma\}.
+\]
+Thus membership on the \(k\)-th layer is specified by a single
+system of binary linear equations, possibly inhomogeneous.
+Let \(\tau\) be the minimum size of a set meeting all members.
+Property \(P_7\) means that any seven members can be met by
+at most two points, with repetitions allowed in the list.
+
+\begin{theorem}\label{main}
+If \(k\ge2048,\ n\le11k/6\) and \(\HH\) has \(P_7\), then
+\[
+                         \tau\le\floor{(3k+5)/4}.
+\]
+The bound also holds when testing only seven distinct members.
+For each such \(k\) it is attained at some \(n\le11k/6\).
+\end{theorem}
+
+The erdos644 project~\cite{sr} studied the same coset layers.
+Its Theorem \(9'\) uses restrictions on point classes and its
+reported result B1 uses a bound on codimension. Its S0 and S1
+treat special choices of shift or parameter range. Those three
+reports are marked as not independently verified. We replace
+these restrictions by counts forced by \(\tau\). We use the idea of
+switching disjoint pairs from its Theorem D and the Fano colouring
+criterion. The general questions of Erd\H os problem 644~\cite{ep}
+remain open here. The argument requires all \(k\)-sets obeying the
+chosen equations to be included.
+
+\newpage
+\section{A sufficient configuration of three members}
+Assume for contradiction that \(\tau>b=\floor{(3k+5)/4}\).
+If only seven distinct members are tested, then there are at
+least seven, since \(\tau\le\abs{\HH}\). We may therefore use \(P_7\)
+with repetitions. Put
+\[
+ q=k-b,\qquad g=4b-3k\in\{2,3,4,5\},\qquad r=n-k-b.
+\]
+We have \(k=4q+g,\ b=3q+g\).
+Every set of at most \(b\) points misses some member. Hence
+\(0\le r\le k/12\) and every \(k+r\) points contain a member.
+
+Suppose \(V=R\dot\cup M\), with \(m=\abs M\), and there is a
+set \(P\subseteq M\) of size \(c\) such that
+\begin{equation}\label{discount}
+ E\in\HH,\ E\cap(M\setminus P)=\varnothing\quad\Longrightarrow
+                   \quad E\cap M=\varnothing .
+\end{equation}
+Thus a request to miss a set containing all of \(M\) can be
+made at a cost reduced by \(c\), by omitting \(P\) from the request.
+
+\begin{lemma}\label{three}
+There cannot be three members \(A,B,C\) with the following properties.
+\begin{enumerate}
+\item On \(M\), only \(A\) may occur, with \(z=\abs{M\setminus A}\le c\).
+\item \(A,B,C\) cover \(R\). Each of the three patterns on \(R\)
+belonging to exactly two specified members occurs \(d=q+\eta\) times,
+with a common \(\eta\in\{0,1\}\).
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Use four more labels \(X_A,X_B,X_C,T\).
+For each point specify which of the four new members must omit it.
+For this table only, treat all points of \(M\) as belonging to
+\(A\) alone, including the \(z\) points that do not.
+Permute \(A,B,C\) in the table as necessary.
+\[
+\begin{array}{c|ccc}
+\text{membership}&A&BC&ABC\\\hline
+\text{required omissions}& X_A & X_A,T & X_A,X_B,X_C
+\end{array}
+\]
+Each singleton or double in the table denotes exact membership.
+The request sizes for \(X_A,X_B,X_C,T\) are
+\(k-d+z,k-d,k-d,3d\), respectively.
+The first includes all of \(M\), so its cost is at most \(k-d\).
+Now \(k-d=b-\eta\). If \(3d>b\), then \(\eta=1\) and \(3d=b+1\).
+At one \(BC\) point replace the request for \(X_A,T\) by a request
+for all three \(X\)'s. This brings every cost within \(b\).
+
+Choose one member per request. At each point the omitted labels
+contain a line of the Fano plane whose lines are
+\[
+ BCX_A,\ AX_AT\quad\text{and their cyclic images},\qquad X_AX_BX_C.
+\]
+Two points cannot cover all seven labels, since any two lines
+intersect. This contradicts \(P_7\).
+\end{proof}
+\newpage
+\section{Separating a set with three affine bases}
+For nonempty \(S\) let its affine dimension be the dimension of
+the span of the differences \(\lab_v+\lab_w\), \(v,w\in S\).
+An affine basis is a basis taken from the augmented labels
+\((1,\lab_v)\), so its size is one more than the affine dimension.
+Write \(D\) for the affine dimension of \(V\).
+
+\step{Dimension bound.}
+Write \(E(a,h)=a\log a-h\log h-(a-h)\log(a-h)\), with logarithms
+to base two and \(0\log 0=0\). We use
+\(2^{E(a,h)}/(a+1)\le\binom ah\le2^{E(a,h)}\) for integral
+\(0\le h\le a\), by the largest term of the binomial distribution
+of mean \(h\) on \(a\) trials.
+There are at most \(2^{n-D-1}\) members, since the augmented
+label sum is fixed. Counting pairs of a member and a containing
+\((k+r)\)-set gives
+\[
+ 2^{n-D-1}\ge\abs\HH\ge\binom nk\big/\binom{k+r}k.
+\]
+We claim
+\begin{equation}\label{D}
+                         D\le17k/40+r/4.
+\end{equation}
+Indeed \(n-E(n,k)\) decreases for \(k<n<2k\), so use
+\(n\ge7k/4+r\) in that expression. With \(x=r/k\),
+\[
+ \frac{D-r/4}{k}
+ \le 7/4+3x/4-E(7/4+x,1)+E(1+x,1)+\frac{\log(2k+1)}k .
+\]
+The part before the last term increases on \([0,1/12]\), since
+its derivative in the interior is
+\(3/4+\log((3/4+x)(1+x)/(x(7/4+x)))>0\).
+At \(1/12\) that part is below \(5/12\), equivalently
+\(2^{67}10^{40}13^{52}<22^{88}\). The last term is at most \(1/128\)
+for \(k\ge2048\), giving \eqref{D}.
+
+\step{Choice of \(R\).}
+Let \(\rk(S)\) be the rank of the augmented labels, zero on
+the empty set. Choose \(R\subseteq V\) maximizing
+\(\abs R-3\rk(R)\). This maximum is positive by \eqref{D} and
+\(n\ge7k/4\). Write \(e=\rk(R)-1,\ c=D-e,\ M=V\setminus R,\ m=\abs M\).
+Comparison with \(V\), and then with each \(S\subseteq R\), gives
+\begin{equation}\label{pack}
+  m\le3c,\qquad
+  \abs{R\setminus S}\ge3(\rk(R)-\rk(S)).
+\end{equation}
+
+The second inequality gives three disjoint affine bases of \(R\)
+by the base packing theorem of Edmonds~\cite{pack}. Here is the
+short argument. Choose three disjoint independent sets of maximum
+total size in \(R\). Allow exchanges of one selected point with
+an unselected point preserving independence of its set. Let \(L\)
+consist of the points unselected in some reachable configuration,
+including the initial one.
+\newpage
+In each configuration every unselected point lies in the span
+of each independent set, by maximality. Its expression there uses
+only points of \(L\), since each point used can be exchanged out.
+In each set the span contributed by its points in \(L\) therefore
+stays unchanged under each exchange. It contains every point of
+\(L\), by considering a configuration leaving that point unselected.
+Hence the total size is \(\abs{R\setminus L}+3\rk(L)\ge3\rk(R)\).
+This proves the assertion.
+
+\section{Controlling the exterior}
+Translate all labels by a fixed label of \(R\), adjusting the
+target by \(k\) times that label. Take the span of the translated
+labels as the ambient vector space and let \(G\) be the span of
+those in \(R\). The dimensions are \(D,e\), respectively.
+The labels on \(M\) span the quotient by \(G\), of dimension \(c\).
+Choose \(P\subseteq M\) projecting to a basis.
+
+\begin{lemma}\label{exterior}
+One has \(m\le b,\ \sigma\in G,\ c\le r\), and \eqref{discount} holds.
+There exists \(U\subseteq M\) containing \(M\setminus P\) with
+\(\lab(U)\in G\).
+\end{lemma}
+\begin{proof}
+Suppose \(m>b\), and put \(w=m-b\). Then \(c\ge m/3>r\).
+If \(w<c\), take all of \(R\) together with any \(w\) points of \(P\).
+These \(k+r\) points contain a member. Thus the projected target
+is in the span of each \(w\)-subset of a basis, so is zero.
+Taking \(P\) together with \(k+r-c\) points of \(R\) now forces
+a member inside fewer than \(k\) points of \(R\), impossible.
+Here \(c\le D<k\) by \eqref{D}.
+
+If \(w\ge c\), we have \(c\ge b/2\ge3k/8\) since
+\(b+c\le m\le3c\). Put \(a=w-r\).
+We have \(w\le2a\le m\), since \(w\ge2r\) and
+\(m\le3D<2b\). Choose \(2a\) points of \(M\) containing \(P\).
+Every \(w\)-subset of them, together with \(R\), contains a member.
+Its exterior part has at least \(a\) points since \(\abs R=k-a\).
+There are at most \(2^{2a-c}\) possible exterior parts in this
+pool by the projected equation. Each is contained in at most
+\(\binom ar\) of the \(w\)-subsets. Thus
+\[
+ \binom{2a}w\le2^{2a-c}\binom ar,\qquad
+ \binom{2a}a\le2^{2a-c}\binom wr.
+\]
+But \(w\le3D-b<3k/5\) and
+\(E(3/5,1/12)<7/20\), equivalently \(36^{36}<2^{21}5^5 31^{31}\).
+Increase \(w\) first to \(3k/5\), then \(r\) to \(k/12\). The second
+inequality gives
+\[
+ c\le\log(2a+1)+E(w,r)\le k/128+7k/20<3k/8,
+\]
+another contradiction.
+
+So \(m\le b\) and \(\abs R\ge k+r\), implying \(\sigma\in G\).
+Independence of \(P\) gives \eqref{discount}. Use \(P\) with
+\(k+r-c\) points of \(R\). A member inside this union is
+confined to the \(k+r-c\) points, so \(c\le r\).
+Add to \(M\setminus P\) the unique subset of \(P\) cancelling
+its projected sum, giving \(U\).
+\end{proof}
+\newpage
+\section{Reserving points for a later choice}
+A bin is a set of points of \(R\) from which a prescribed number
+must be selected. We will assign a few points to bins before
+assigning the other points. The following lemma explains why this
+can keep all label sums available. We include the details of the
+disjoint pair argument, extending the single-bin observation
+in the proof of Theorem D of~\cite{sr}.
+
+\begin{lemma}\label{reserve}
+Take \(j\in\{1,2,3\}\) bins and real numbers \(p_i\ge0\)
+with \(\sum_i p_i\ge e\). Given an affine basis of \(R\)
+and \(j-1\) further distinct points of \(R\), one can assign
+these \(e+j\) points to the bins, at most \(p_i+j\) to bin \(i\),
+with this guarantee. Add any further points of \(R\) to the bins,
+keeping all points distinct. If both the prescribed selected
+and unselected counts in each bin are at least \(p_i+j+1\)
+and add up to its size, the selected points can have any
+desired total label in \(G\).
+\end{lemma}
+
+\begin{proof}
+Distribute the \(e+1\) basis points with at most
+\(\floor{p_i}+1\) in each bin. This is possible since the
+sum of those capacities is an integer greater than \(e\).
+If \(h\) bins are used, within-bin differences span dimension
+\(e+1-h\) by affine independence. As long as they do not
+span \(G\), take a fresh extra point. Some difference between
+it and a basis point is outside the present span, since all
+basis differences together span \(G\). Put it in the bin
+of that basis point. This needs at most \(j-1\) extra points.
+Place any unused extras arbitrarily.
+
+Choose a basis of \(G\) consisting of these within-bin differences.
+The number \(l_i\) of chosen pairs in bin \(i\) is at most
+the number of reserved points there, by their affine rank. After the other points
+have been assigned, we can obtain a basis of differences using
+\(l_i\) \emph{disjoint} pairs per bin. Indeed, maximize the number
+of distinct endpoints subject to these pair counts and independence.
+If one point \(v\) occurs twice in a bin, say in \(vx,vy\),
+the bin has at least two unused points \(u,w\), by its size.
+
+Take coordinates in the difference basis, retaining just the two
+coordinates for \(vx,vy\), and translate by the image of \(v\).
+Then \(v,x,y\) have images \(00,10,01\).
+If an unused point has first bit zero we may replace \(vx\)
+by the pair joining \(x\) to this point. It gives a basis and
+uses one more endpoint. The same applies with the second bit
+and \(y\). Hence both \(u,w\) have image \(11\).
+Replacing \(vx,vy\) by \(xu,yw\) exchanges the two coordinate
+directions in this projection and preserves independence,
+again increasing the number of endpoints. This proves disjointness.
+
+Select one point per pair and fill the remaining counts arbitrarily
+from unpaired points. Switching endpoints can add any combination
+of the basis vectors to the sum.
+\end{proof}
+\newpage
+\section{The required sizes}
+Write \(u=\abs U,\ z=m-u\), so \(0\le z\le c\le r\) and
+\(u\le3c-z\). We will take \(U\) in \(A\), no exterior points in
+\(B,C\), and no empty membership pattern on \(R\).
+Choose \(\eta\in\{0,1\}\) making \(g-r+z-3\eta\) even. The
+intended multiplicities on \(R\) are
+\[
+\begin{array}{c|ccccccc}
+ \text{pattern}&A&B&C&AB&AC&BC&ABC\\\hline
+ \text{size}&L-u&L&L&d&d&d&H
+\end{array}
+\quad
+\begin{aligned}
+ L&=q+(g+r-z-\eta)/2,\\
+ d&=q+\eta,\\
+ H&=q+(g-r+z-3\eta)/2.
+\end{aligned}
+\]
+They add to \(n-m\), and the row sizes in \(R\) are \(k-u,k,k\).
+Write
+\[
+ N_{10}=L-u+d,\quad N_{01}=L+d,\quad
+ N_{11}=d+H,\quad N_{00}=L
+\]
+for the bin sizes according to the bits for \(A,B\).
+
+\step{Budgets.}
+Put \(E_0=17k/40+r/4-c\ge e\).
+We need three real budgets \(p_{10},p_{01},p_{11}\) summing
+to \(E_0\) for the choice of \(C\), and two \(s_1,s_0\) summing
+to \(E_0\) for the choice of \(B\). The following table specifies
+them by affine interpolation. In the first column \(100\)
+means \(r=k/12,\ c=z=0\), and likewise for the other rows in
+units of \(k/12\). The budgets and last column are in units of
+\(k/1200\).
+\[
+\begin{array}{c|rrr|rr|r}
+ (r,c,z)&p_{10}&p_{01}&p_{11}&s_1&s_0&\text{minimum}\\\hline
+ 000&96&150&264&300&210&30\\
+ 100&120&240&175&342&193&28\\
+ 110&24&186&225&108&327&23\\
+ 111&48&138&249&180&255&45
+\end{array}
+\]
+For \(0\le z\le c\le r\le k/12\) the following expressions
+are all at least \(23k/1200-4>32\).
+\[
+\begin{aligned}
+ &\min(L-u,d)-p_{10},\quad \min(L,d)-p_{01},\quad
+       \min(H,d)-p_{11},\\
+ &N_{10}-p_{10}-s_1,\quad N_{11}-p_{11}-s_1,\quad
+       N_{01}-p_{01}-s_0,\quad N_{00}-s_0,\\
+ &k-u-p_{10}-p_{11}-s_1-E_0,\qquad
+          N_{01}+N_{00}-p_{01}-s_0-E_0.
+\end{aligned}
+\]
+To check, replace \(u\) by its upper bound \(3c-z\), which can
+only decrease these expressions. First set \(g=\eta=0,\ q=k/4\)
+in the size formulas. Direct substitution gives the last column
+as the minimum of the expressions and the five budgets. Each
+term before taking minima is affine, so the four vertices suffice.
+Restoring \(g,\eta,q\) changes each of \(L,d,H\) by at most
+\(5/4\), hence each expression by at most four.
+\newpage
+\section{Choosing the three members}
+\begin{proof}[Upper bound in Theorem~\ref{main}]
+Use three disjoint affine bases of \(R\), one each for \(A,B,C\).
+Set aside three extra points outside them. They exist since
+\(\abs R=n-m\ge7k/4-3c\) and
+\(3(e+1)\le 3(17k/40+k/48-c)+3\).
+
+\step{Reserve for \(C\).}
+Use its basis and two extra points in Lemma~\ref{reserve}
+with the three budgets \(p_{10},p_{01},p_{11}\).
+This fixes the first two bits \(A,B\) on those points,
+at most \(p_{ij}+3\) in each bin \(ij\). These are the three
+bins where the last bit will be free to vary. In bin \(00\)
+all points must belong to \(C\).
+
+\step{Reserve for \(B\).}
+Use its basis and the last extra point with the two budgets
+\(s_1,s_0\), fixing the bit for \(A\) on those points.
+At most \(s_i+2\) are put in bin \(i\). These bins exclude
+the points already reserved for \(C\).
+
+\step{Choose \(A\).}
+On the remaining points select the number needed to bring the
+first bit count in \(R\) to \(k-u\). Both the selected and
+unselected counts still needed exceed \(e+2\), by the last
+line of the budget inequalities, allowing for the two reservations.
+The remaining points include the basis for \(A\), so use
+Lemma~\ref{reserve} for one bin with budget \(e\).
+Prescribe the sum on these points so that the whole of \(A\),
+including its prescribed points in \(R\) and \(U\) outside \(R\),
+has sum \(\sigma\). This is possible since \(\sigma,\lab(U)\in G\).
+
+\step{Choose \(B\).}
+On the points outside the reservation for \(C\), use the two
+bins now defined by the bit for \(A\). The counts needed to reach
+\(N_{ij}\) equal those sizes less the numbers already reserved
+for \(C\) in the corresponding bins. The second line of the
+budget inequalities gives the required margins \(s_i+3\)
+even after the subtraction. By the guarantee for \(B\), complete
+the counts, subtracting from \(\sigma\) the fixed contribution of
+reserved points in bins \(11,01\).
+
+\step{Choose \(C\).}
+Include bin \(00\). In the other three bins the first line of the
+budget inequalities gives the selected and unselected margins
+\(p_{ij}+4\). Apply the guarantee for \(C\) to meet the prescribed
+pattern counts and total label \(\sigma\), accounting for bin \(00\).
+
+All three rows are therefore members of \(\HH\).
+Lemma~\ref{exterior} supplies \eqref{discount} and Lemma~\ref{three}
+gives the contradiction, proving the upper bound.
+\end{proof}
+
+\newpage
+\section{Attainment}
+We include the examples to specify the exact maximum as the
+ground set size varies. In each case \(n\le11k/6\).
+
+\step{\(k=4t\).}
+Use the construction of Fon-Der-Flaass, Kostochka and
+Woodall~\cite[Theorem 1]{fkw}. On \(7t+1\) points fix a set of
+\(4t\) points and take all \(4t\)-sets meeting it in odd size.
+This is one parity equation. Their theorem gives \(P_7\)
+and transversal number \(3t+1\) for \(t\ge10\).
+
+\step{\(k=4t+2\) or \(4t+3\).}
+Take the complete layer on \(n=\ceil{7k/4}-1\) points.
+Since \(7k>4n\), some point belongs to at least five of any
+seven rows. The remaining two can be met by one more point
+since \(n<2k\). The transversal number is \(n-k+1\), as required.
+
+\step{\(k=4t+1\).}
+Use the complete layer on \(7t+2\) points. Its transversal
+number is \(3t+2\). Suppose some list of seven rows has no
+two-point transversal. Every point belongs to at most four
+rows, as any two rows intersect. The total deficit from four
+is one. Thus the lists of omitted indices form a multiset of
+\(7t+1\) triples and one four-set \(Q\), all pairwise intersecting.
+Index \(i\) belongs to \(D_i=3t+1-\mathbf1_{i\in Q}\)
+of the triples.
+
+For an occurring triple \(S\) of multiplicity \(h\), intersection
+with every triple and with \(Q\) gives
+\[
+ 7t+1+2h\le\sum_{i\in S}D_i=9t+3-\abs{S\cap Q}\le9t+2.
+\]
+Thus \(h\le t\). Take a pair \(ij\) occurring in the greatest
+number \(\lambda\) of triples, with multiplicity.
+At an index outside \(Q\) the six pair counts sum to \(6t+2\),
+so \(\lambda\ge t+1\). Hence there are two different triples
+\(ijx,ijy\). All triples avoiding \(i,j\) contain \(x,y\).
+The pair \(xy\) therefore occurs at least
+\[
+             7t+1-D_i-D_j+\lambda\ge t-1+\lambda>\lambda
+\]
+times, a contradiction. Complete layers are obtained by using
+zero point labels and zero target. This finishes the proof of
+Theorem~\ref{main}.
+
+\begin{thebibliography}{9}
+\bibitem{ep} T. Bloom, \href{https://www.erdosproblems.com/644}{Erd\H os problem 644}.
+\bibitem{sr} erdos644 project,
+\emph{Transversals of uniform families with property \((7,2)\)},
+\href{https://github.com/cartiyoungercousin/erdos644/blob/17918477a813cf1ef76d862fb677d8a5fee18fc8/reports/PAPER.tex}{Coset families and Results not independently verified}.
+\bibitem{pack} G. C\u alinescu, C. Chekuri and J. Vondr\'ak,
+\href{https://theory.stanford.edu/~jvondrak/data/pack_bases.pdf}{Disjoint bases in a polymatroid}, introduction.
+\bibitem{fkw} D. G. Fon-Der-Flaass, A. V. Kostochka and D. R. Woodall,
+\href{https://doi.org/10.1016/S0012-365X(99)00114-4}{Transversals in uniform
+hypergraphs with property \((7,2)\)}, Discrete Mathematics 207 (1999), 277--284.
+\end{thebibliography}
+\end{document}
