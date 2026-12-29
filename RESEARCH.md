@@ -12,6 +12,14 @@ $$
 
 Only the upper bound is claimed as a contribution. The lower bound comes from the complete family. Both questions remain open in this work.
 
+## Retaining both replies on a small set
+
+On 29 December 2026 the [two-reply argument](feedback/paper.pdf) kept both answers to the first requests on the Fano plane. Releasing planned omissions on points already handled by these answers forces a gain on a symmetric difference. A first approach compared averages in $L^2$. The measure of an arbitrary trace after normalization can be unbounded, so that comparison alone would not justify testing it against the averages. Finite Ramsey selection on the measurements inside the relevant sets avoids this issue. Three successive pairs of replies then control the loss to their intersections.
+
+An independent adversarial AI reading identified a count in an early draft that excluded only holes outside the exceptional set. The corrected count also removes the holes inside that set from the union and the parity calculation. The reallocation treats those inner holes directly. The reviewer rechecked the corrected manuscript, including 1,048,576 combinations in the cell counts, and reported no outstanding objection. The [public checker](feedback/README.md) includes a separate regression for the correction. No claim of human review or priority.
+
+When $r=n-k-\tau+1$ is a positive fraction of $k$, the comparison of a chosen reply with a uniform one can cost a factor exponential in $k$. The next question is whether a structured collection of possible replies can replace that comparison.
+
 ## Moving the intersection in a triple of edges
 
 On 29 December 2026 the [moving intersection proof](moving/paper.pdf) replaced the one-step change in the preceding note by a sequence of changes. In units of $k/6$, minimize the sum of the two largest entries under the cutoff $7/3$. Assume these entries are $2+p,2+q$ and $L=p+q<1/3$. Taking a replacement before the fourth edge permits counting two overlapping portions of that edge. When the count gives no contradiction, the first trace must fill its target. A second request returns to the minimizing profile and allows changing up to $2L$ of the trace. Iterating this operation a finite number of times permits a target chosen after the fourth edge. The final count only needs to bound how much of that edge lies outside the first two.

@@ -1,0 +1,456 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=22mm,bottom=22mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,xcolor,fancyhdr,microtype}
+\usepackage[unicode,colorlinks,hypertexnames=false]{hyperref}
+\definecolor{ink}{HTML}{143B55}
+\definecolor{sea}{HTML}{0B665D}
+\hypersetup{linkcolor=ink,urlcolor=sea,citecolor=sea,
+ pdftitle={Retaining both replies on a small set},
+ pdfauthor={OpenAI Codex (GPT-6), project directed by Lidia López Sanz}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\textsc{Retaining both replies}}
+\fancyhead[R]{\small\color{ink}Erd\H os problem 644}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\newcommand{\pos}[1]{(#1)_+}
+\newcommand{\step}[1]{\par\smallskip\noindent\textbf{#1}\enspace}
+\newcommand{\HH}{\mathcal H}
+\DeclareMathOperator{\supp}{supp}
+\setlength{\emergencystretch}{1.2em}
+\allowdisplaybreaks[2]
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\small\color{sea}\sffamily ERD\H OS PROBLEM 644\quad / \quad TRANSVERSALS\quad / \quad 29 DECEMBER 2026\par}
+\vspace{1em}
+{\LARGE\color{ink}\bfseries Retaining both replies\\[3pt]on a small set\par}
+\vspace{0.9em}
+{\normalsize Project directed by Lidia L\'opez Sanz\par}
+{\small Mathematical work and software by OpenAI Codex (GPT-6)\par}
+\end{center}
+
+
+\begin{abstract}
+Let every seven members of a family of \(k\)-sets on \(n\) points
+admit a two-point transversal. Near \(n=7k/4\) we improve the
+coefficient of \(n-7k/4\) in an upper bound on the transversal number
+from \(1/(9+4\sqrt2)+o(1)\) to \(3/(61-18\sqrt{7/11})+o(1)\).
+Two of the four requests in a Fano plane argument can be made
+before the last two are specified. The two replies together must
+cover more than the symmetric difference of two earlier traces on
+a particular set. Feeding the replies back into the argument also
+controls how much they overlap.
+\end{abstract}
+
+\section{Result}
+Write \(P_7\) for the condition in the abstract, allowing repetitions.
+Let \(\tau\) be the least size of a set meeting all members of
+\(\HH\subseteq\binom Vk\), where \(\abs V=n\).
+\begin{theorem}\label{main}
+Put \(\kappa=3/(61-18\sqrt{7/11})\).
+For every \(\varepsilon>0\) there exist \(\eta>0\) and \(k_0\)
+such that under \(P_7\), if \(k\ge k_0,\ n\le(7/4+\eta)k\), then
+\[
+  \tau\le \max\left\{
+   \floor{\frac{3k+5}{4}},\
+   1+\floor{\frac{3k}4+
+           (\kappa+\varepsilon)(n-7k/4)}
+ \right\}.
+\]
+\end{theorem}
+Testing seven distinct members suffices as well, since
+\(\tau\le6\) for a family with fewer members.
+The previous estimate in~\cite{traces} used \(1/(9+4\sqrt2)\)
+in place of \(\kappa\). The bound of~\cite{testing} for bounded
+excess is stronger there. We give no explicit neighbourhood
+for a fixed \(\varepsilon\), and leave both questions in
+Erd\H os problem 644~\cite{ep} open.
+
+\newpage
+\section{Input on traces}
+Suppose Theorem~\ref{main} fails for a fixed \(\varepsilon>0\).
+Take counterexamples with \(k\to\infty\), \(n\le (7/4+o(1))k\)
+and write
+\[
+ b=\tau-1,\qquad q=k-b,\qquad r=n-k-b,\qquad g=4b-3k .
+\]
+Every set of size at most \(b\) has a \emph{reply}, a member
+missing the set. Thus \(r\ge0\), and \(g\ge2\) by the first
+violated bound. We have
+\[
+ n-7k/4=r+g/4=o(k),\qquad \frac{g}{g+4r}>\kappa+\varepsilon .
+\]
+In particular \(r/g\) is bounded. By~\cite[Theorem 1]{testing}
+we may assume \(g\to\infty\), since \(1/17<\kappa\).
+Pass to a sequence on which
+\[
+                  t_k=(r-2g)/(2g)\longrightarrow t .
+\]
+
+A set \(M\subseteq V\) is small if \(\abs M=o(k)\).
+An \emph{available} trace \(A\subseteq M\) means that a fraction
+\(\exp(-o(k))\) of all \(k\)-sets are members with trace \(A\)
+on \(M\). This notation means that the negative logarithm of
+the fraction is \(o(k)\). We use the following results.
+
+\step{One common test.}
+For each fixed finite list of available traces on \(M\), there
+is a set \(T\subseteq M\) with available complement in \(M\),
+such that
+\[
+ \abs T\le r,\qquad \abs{A\cap T}\le g t_k
+               \quad\text{for every listed }A .
+\]
+This is~\cite[Lemma 2]{traces}, using the restriction on pairs
+in~\cite[Lemma 6]{triples}. The list may include just the empty trace,
+available by taking replies to uniform \(b\)-sets containing \(M\).
+
+\step{Covering triples.}
+Given finitely many ordered pairs \(A,B\) of available traces
+on \(M\), allowing equality, there is a small \(T_*\) outside \(M\).
+Take any available \(C_*\) on \(M\cup T_*\) and put \(C=C_*\cap M\).
+For each listed pair one can realize three members with traces
+\(A,B,C\) such that the uncovered set outside \(M\) is a fixed
+\(Z\subseteq T_*\setminus C_*\).
+On \(R=V\setminus(M\cup Z)\) one may prescribe any feasible counts
+\((1/4+o(1))k\) for the seven nonempty memberships.
+An \(\exp(-o(k))\) fraction of assignments on \(R\) with these
+counts give three members upon adjoining the traces.
+This is the construction of~\cite[Sections 4--5]{traces}, using
+the theorem on pairs of partitions~\cite[Theorem 6.5]{kl}.
+In this statement feasibility includes the three required sizes.
+\newpage
+\section{The union of two replies}
+We refine the use of the covering triples. Write \(D=M\setminus C\).
+
+\begin{lemma}\label{responses}
+For each of the listed pairs \(A,B\), there are two available
+traces \(H,Q\) on \(M\). On \(D\) both miss \(A\cap B\), and
+\[
+ \abs{D\cap(H\cup Q)}
+ \ \ge\ \abs{D\cap(A\triangle B)}+g-2-\abs Z .
+\]
+When \(A=B\), \(Q\subseteq D\setminus A\) and
+\(\abs Q\ge g-2-\abs Z\).
+\end{lemma}
+\begin{proof}
+Use \(A,B,C\) as labels for the three members as well.
+Let \(u=\abs Z+\abs{D\setminus(A\cup B)}\) count all points
+outside their union. Take \(e=(r-u)\bmod 2\), \(v_0=g-e\),
+\(a_C=a_B=\floor{v_0/2},\ a_A=v_0-2a_C\).
+Prescribe \(d_A=q+a_A\) points belonging just to members \(B,C\)
+and use the cyclic versions for \(d_B,d_C\).
+Their sum is \(d'=b-e\equiv n-u-k\bmod 2\).
+The count of points belonging to all three is
+\((3k-n+u-d')/2\), and the singleton counts are
+\((n-u-k-d')/2+d_i\). All seven counts, even after
+subtracting the contributions on \(M\), are
+\((1/4+o(1))k\). Hence Section 2 applies.
+
+For four further labels \(X_A,X_B,Q,H\) put \(X_C=Q\).
+On points of the union use the following required omissions,
+with the cyclic versions for the first two columns.
+\[
+ \begin{array}{c|ccc}
+ \text{membership}&A&BC&ABC\\\hline
+ \text{labels required to omit}&X_A& X_A,H & X_A,X_B,X_C
+ \end{array}
+\]
+The omitted labels include a line of the Fano plane with lines
+\(BCX_A,\ AX_AH\), their cyclic images, and \(X_AX_BX_C\).
+If this holds on every point of \(V\), no two points can meet
+all seven members, since any two lines meet.
+The initial request sizes on \(X_i\) are
+\(k+2d_i-d'\), leaving capacities \(v_0-2a_i\),
+nonnegative for large \(k\). The request on \(H\) has size \(d'\).
+The spare capacities on \(X_A,X_B\) sum to at least \(g-2\).
+
+Take the replies for \(H,Q\) now. Their traces on \(M\) can be
+taken available simultaneously. Indeed sample the three members
+uniformly among successful assignments. Before conditioning on
+success each request on \(R\) is uniform at its size by symmetry.
+\newpage
+Pad each of these two requests uniformly to size \(b\) and take a
+prescribed reply. Relative to the uniform \(b\)-set the pointwise
+loss is at most \(\exp(o(k))\), since fixing the trace on \(M\cup Z\)
+and padding by at most one point cost at most this factor.
+Conditioning on success costs at most another such factor.
+Compared to a uniform \(k\)-set disjoint from a given \(b\)-set,
+the prescribed choice loses at most \(\binom{k+r}{k}=\exp(o(k))\).
+The reference marginal for the reply is uniform. Both marginal
+bounds persist upon fixing a most probable pair of traces, since
+there are at most \(4^{\abs M}=\exp(o(k))\) possibilities.
+This proves availability without assuming independent replies.
+
+Use \(H,Q\) also for these traces. On \(D\cap A\cap B\),
+both are absent by construction. Put \(P_D=D\cap(A\triangle B)\).
+Free the places on \(X_A,X_B\) used by \(P_D\setminus H\).
+Keep all other planned omissions. In addition, it suffices to
+assign one omission, in either \(X_A\) or \(X_B\), on each point of
+\[
+             (D\cap Q)\setminus(P_D\cap H),\qquad Z .
+\]
+Indeed on a freed point in \(A\) only, the absence of \(H\)
+allows \(CX_CH\) if \(Q\) is absent and \(BX_BH\) if \(X_B\)
+is absent. The usual \(BCX_A\) works if \(X_A\) is absent.
+The argument for a point in \(B\) only interchanges the labels.
+On a point of none of the three, absence of any \(X_i\) suffices.
+
+If the two sets fit the combined spare capacity, distribute them
+and take the last two replies, contradicting \(P_7\). Hence
+\[
+ \abs{(D\cap Q)\setminus(P_D\cap H)}+\abs Z
+        > g-2+\abs{P_D\setminus H}.
+\]
+Adding \(\abs{P_D\cap H}\) on both sides gives the union bound.
+If \(A=B\), we have \(P_D=\varnothing\) and the original table
+requires \(Q\) to avoid all of \(C\) and all of \(A\).
+\end{proof}
+\newpage
+\section{A finite sequence of rounds}
+For each fixed \(\lambda>0\) and fixed number \(m\) of rounds,
+work along further subsequences as necessary.
+Start with a small \(M=\varnothing\) and an integer \(d=0\).
+Maintain that every available trace on \(M\) misses at least
+\(d\) points eventually, also along all further subsequences.
+Thus \(d\le r\) by the common test.
+
+Begin with the list containing the empty trace on \(M\).
+In a round use all pairs from the current list in Section 2.
+Seek an available \(C_*\) on \(M\cup T_*\) missing at most
+\(d+\floor{\lambda g}\) points on some subsequence.
+If impossible, replace \(M\) by \(M\cup T_*\), increase
+\(d\) by \(\floor{\lambda g}+1\), discard all rounds so far
+and restart. The invariant holds by the impossibility on any
+subsequence, as a violation infinitely often would itself
+give the required subsequence. There are boundedly many
+restarts since \(r/g\) is bounded.
+
+On success pass to that subsequence. In round \(j\) record
+\(C_j=C_*\cap M\), and put \(D_j=M\setminus C_j\).
+This gives \(d\le\abs{D_j}\le d+\lambda g\) and
+\(\abs{T_*\setminus C_*}\le\lambda g\).
+Add \(C_j\) and \emph{both} traces of Lemma~\ref{responses}
+for every pair to the list. At the end take the common test \(T\)
+of the entire list. We have \(\abs T\ge d\), and
+\[
+ \abs{D_j\setminus T}
+ =\abs{D_j}-\abs T+\abs{C_j\cap T}\le g(t_k+\lambda).
+\]
+The number of entries for given \(m,\lambda\) is bounded independently
+of \(k\). All statements therefore hold together for large indices.
+
+\step{Normalization.}
+Take a sequence of the resulting finite systems with \(m\to\infty\),
+\(\lambda\to0\), \(g\to\infty\) and \(t_k\to t\), choosing a
+sufficiently large index separately for each \(m,\lambda\).
+From here on, use counting measure divided by \(g\) on \(M\),
+denoted by \(\mu\). Juxtaposition of sets means intersection.
+The measures of \(D_j,T\) are bounded uniformly. We impose no
+such bound on \(M\) or on an arbitrary trace.
+\newpage
+\section{Measurements in later rounds}
+We use limiting counts unchanged by increasing relabellings of
+finitely many indices. We explain the extraction to avoid any
+assumption about the distribution of replies.
+
+On an increasing tuple of indices use the empty trace and the
+\(C_i\)'s of that tuple. Recursively use the two named outputs of
+any ordered pair already present, at any later index in the tuple.
+Use the outputs chosen in the finite construction, so that forgetting
+other rounds does not affect a named choice. For a fixed tuple length
+only finitely many expressions arise. Record measures of all Boolean
+combinations of these sets and \(T\) restricted to
+\(T\cup\bigcup_i D_i\) for the tuple. All are bounded for fixed
+length. This includes measures on each \(D_i\) or \(T\), and on any
+finite union of them.
+
+For each positive integer \(l\), round these measurements to a
+mesh of size \(1/l\) for tuple lengths at most \(l\). Apply the
+finite Ramsey theorem successively at the finitely many lengths.
+In a sufficiently large system this leaves \(l\) indices on which
+each colour depends only on length. Take these systems with \(l\)
+increasing, and pass to a diagonal subsequence of the counts.
+Thus all measurements on any fixed finite configuration have
+limits, depending only on the relative order and on the expressions
+used. We continue to write \(\mu\) for such limits. Every identity
+and inequality on finitely many measured regions passes to the limit.
+No measure on the unrestricted ground set is required.
+
+For every listed trace \(A\), \(\mu(AT)\le t\), and
+\(\mu(D_j\setminus T)\le t\).
+For a listed pair \(A,B\), take their outputs in a fresh later
+round \(j\). Their union \(U\) misses \(D_jAB\) and satisfies
+\begin{equation}\label{gain}
+          \mu(D_j U)\ge 1+\mu(D_j(A\triangle B)).
+\end{equation}
+For each listed \(A\) there is a new listed
+\(Q\subseteq D_j\setminus A\) of measure at least 1,
+by using the pair \(A,A\).
+
+Write \(i<j<l\) for fresh indices and define
+\[
+ \begin{aligned}
+ z&=\mu(D_j\setminus D_i),& w&=\mu(D_l\setminus(D_i\cup D_j)),\\
+ W(A)&=\mu(D_i A), & W_2(A)&=\mu((D_i\cup D_j) A).
+ \end{aligned}
+\]
+The indices in the second line come after all indices in \(A\).
+Use \(W,W_2\) also on Boolean combinations.
+Let \(P\) be the supremum of \(W(A\triangle B)\) over all
+listed pairs on finite tuples. It is finite since \(\mu(D_i)\)
+is bounded.
+\newpage
+\section{Two bounds from disjoint traces}
+First, for every listed \(A\), take \(Q\subseteq D_i\setminus A\)
+as above and then a later \(j\). Since \(A,Q\) are disjoint,
+\[
+ \begin{aligned}
+ P&\ge\mu(D_j A)+\mu(D_j Q)\\
+  &\ge\mu(D_j A)+1-z+\mu((D_i\setminus D_j)A)
+    =1-z+W_2(A).
+ \end{aligned}
+\]
+Indeed the portion of \(Q\) lost from \(D_i\) to \(D_j\)
+is disjoint from \(A\). Taking \(A=C_s\) for an earlier \(s\)
+gives \(W_2(A)=z+w\), so
+\begin{equation}\label{w}
+       W_2(A)\le P-1+z,\qquad w\le P-1 .
+\end{equation}
+
+We also have
+\begin{equation}\label{lower}
+                   P\ge z+\frac{1}{1+z}.
+\end{equation}
+For \(i<j\), take \(Q_{ij}\subseteq D_i D_j\) using \(A=C_i\)
+in round \(j\). The disjoint pair \(C_i,Q_{ij}\) gives
+\(P\ge z+W(Q_{ij})\). To bound the second term,
+take \(m_0\ge2\) indices followed by another \(m_0\) indices.
+Let \(v,v'\) be the respective means of their \(D\)-indicators.
+Use \(\overline Q\) for the mean indicator of \(Q_{ij}\)
+over \(i<j\) in the first group.
+Integrals here concern only the finitely many cells in the union
+of the displayed \(D\)'s, with their limiting counts.
+We have
+\[
+  \overline Q\le \frac{m_0}{m_0-1}v^2,\qquad
+  \int\overline Q\ge1,\qquad
+  \int(v-v')^2=\frac{2z}{m_0}.
+\]
+The first bound counts possible pairs at a point. The last identity
+follows by expanding, since distinct \(D\)'s have common intersection
+measure \(\mu(D_i)-z\) in pairs. Also
+\(\int v(1-v)=(1-1/m_0)z\).
+Thus, defining the quotient as zero at \(v=0\),
+\[
+ \int\frac{\overline Q}{v}\le\int\overline Q+z,\qquad
+ \int v\overline Q\ge
+          \frac{(\int\overline Q)^2}{\int\overline Q+z}
+          \ge\frac1{1+z}
+\]
+by Cauchy--Schwarz. Replacing \(v\) by \(v'\) in the last
+integral costs \(O(m_0^{-1/2})\), since
+\(\int\overline Q^2\le\mu(D_1)\).
+But \(\int v'\overline Q=W(Q_{ij})\) by order invariance.
+Let \(m_0\to\infty\) to obtain~\eqref{lower}.
+
+\newpage
+\section{Feeding the pair back}
+Start with any listed pair. In three successively later rounds
+take both outputs of the current pair as the next pair.
+For pair \(i=0,1,2,3\) write \(U_i,I_i\) for its union and
+intersection, and \(p_i=W(U_i\setminus I_i)\). Put
+\(L_i=\mu(TU_i)\). Thus
+\[
+   L_i\le2t,\qquad \mu(TI_i)\le2t-L_i .
+\]
+When a pair with value \(p_i\) produces the next union in
+a fresh round \(j\),~\eqref{gain} gives
+\(\mu(D_j U_{i+1})\ge1+p_i\). Hence
+\begin{equation}\label{next}
+ W(U_{i+1})\ge1+p_i-z,\qquad
+ W_2(U_{i+1})\ge1+p_i-w .
+\end{equation}
+These are the losses on passing from \(D_j\) to one or two
+later sets respectively.
+
+Apply~\eqref{w} to each of the two traces in pair 1.
+Their \(W_2\)-values sum to \(W_2(U_1)+W_2(I_1)\), and
+\(W(I_1)\le W_2(I_1)\). By~\eqref{next},
+\begin{align}
+ p_1&\ge W(U_1)+W_2(U_1)-2(P-1+z)\notag\\
+    &\ge 2p_0-2P+4-3z-w .\label{p1}
+\end{align}
+
+To count in \(T\), we have \(L_1\ge1+p_0-t\).
+For \(i=1,2\), the next union \(U_{i+1}\) misses \(D_jI_i\)
+in the round \(j\) producing it. Consequently
+\[
+ \begin{aligned}
+ L_{i+1}&\ge 1+\mu(D_j(U_i\setminus I_i))-
+                   \mu((D_j\setminus T)\setminus I_i)\\
+     &=1+\mu(D_j U_i)-\mu(D_j\setminus T)-\mu(D_j I_i T)\\
+     &\ge 1+W(U_i)-t-(2t-L_i)\\
+     &\ge L_i+p_{i-1}+2-3t-z .
+ \end{aligned}
+\]
+Using \(L_2,L_3\le2t\) gives
+\[
+ 6t\ge2p_0+3-z,\qquad 9t\ge 2p_0+p_1+5-2z .
+\]
+Take \(p_0\) arbitrarily close to \(P\).
+By~\eqref{p1} and~\eqref{w}, we obtain
+\begin{equation}\label{twobounds}
+             6t\ge 2P+3-z,\qquad 9t\ge P+10-5z .
+\end{equation}
+\newpage
+\section{The coefficient}
+Combining~\eqref{lower} and~\eqref{twobounds},
+\[
+        t\ge\max\left\{
+             \frac{3+z+2/(1+z)}{6},\
+             \frac{10-4z+1/(1+z)}{9}
+                          \right\}.
+\]
+The two functions agree at \(z_0=\sqrt{7/11}\).
+The second decreases for \(0\le z\le z_0\), and the first increases
+for \(z\ge z_0\), since \((1+z_0)^2>2\).
+Therefore
+\[
+ t\ge \frac{17-9\sqrt{7/11}}{12},\qquad
+ \lim\frac{g}{g+4r}=\frac1{9+8t}
+      \le\frac3{61-18\sqrt{7/11}}.
+\]
+This contradicts the strict excess by a fixed
+\(\varepsilon\) in Section 2, proving Theorem~\ref{main}.
+\hfill\(\square\)
+
+\step{Scope.}
+The selection of two replies, the common test and the change
+of counts for covering triples use subexponential losses.
+In particular the comparison with a prescribed reply uses
+\(\binom{k+r}{k}\). If \(r/k\) tends to a positive constant
+this factor is exponential. The improvement in the finite
+sequence of rounds does not remove this dependence on the
+size of the ground set.
+
+\begin{thebibliography}{5}\small
+\bibitem{ep} T.~F. Bloom, \href{https://www.erdosproblems.com/644}{Erd\H os problem 644}.
+\bibitem{kl} P. Keevash and E. Long, \href{https://doi.org/10.1112/plms.12338}{Forbidden vector-valued intersections},
+Proc. London Math. Soc. 121 (2020), 702--742,
+\href{https://people.maths.ox.ac.uk/keevash/papers/fvvi-journal.pdf}{Theorem 6.5}.
+\bibitem{traces} L. L\'opez Sanz (project direction) and OpenAI Codex,
+\href{https://github.com/llopez-s/erdos-644-adaptive/tree/91b2b32630cf848c80e0b8bd47fc9b90cea62d1a/outer}{Simultaneous traces and the excess over seven quarters}, 29 December 2026.
+\bibitem{triples} Same authors,
+\href{https://github.com/llopez-s/erdos-644-adaptive/tree/91b2b32630cf848c80e0b8bd47fc9b90cea62d1a/triples}{Changing the cell counts of covering triples}, 29 December 2026.
+\bibitem{testing} Same authors,
+\href{https://github.com/llopez-s/erdos-644-adaptive/tree/91b2b32630cf848c80e0b8bd47fc9b90cea62d1a/testing}{Testing earlier replies at bounded excess}, 29 December 2026.
+\end{thebibliography}
+\end{document}
