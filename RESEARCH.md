@@ -12,6 +12,20 @@ $$
 
 Only the upper bound is claimed as a contribution. The lower bound comes from the complete family. Both questions remain open in this work.
 
+## Existence of an asymmetric triple, 29 December 2026
+
+[Paper](threshold/paper.pdf) · [Verification guide](threshold/README.md) · [Exact computations](threshold/check.py)
+
+The preceding note considers a pair in a prescribed open interval. Such a pair need not be available at the start of an argument. Instead minimize the largest of the three intersections over triples with empty common intersection. In units of $k/6$, let $p$ be this minimum in the limit. The question is whether one can take a limiting triple $(p,y,z)$ with $y\ge2$ and $z<2$.
+
+Simply passing to the limit in the strict estimates of the [sixth note](sixth/pivots.tex) leaves equality cases. At $p=8/3$, a preliminary comparison with a second reply bounds the smallest intersection when the middle one is $5/3$. Maximizing the sum of the two smaller intersections then controls an additional cut. At $p=3$, a split cut gives strict slack in the total capacity. At $p=10/3$, the only possible equality fixes both smaller entries for every corresponding triple. Reversing two cuts would produce a forbidden pair size. Together these steps give $p<8/3$.
+
+The [triple tests](opposite/paper.pdf) now leave one symmetric exception at $7/3$. Here the second kind of reply is chosen first. Minimizing overlap with its **actual** trace forces it to fill the target, and a chain of four equal exchanges leads to a sum of intersections $25/3>8$. This proves $y\ge2$, $2p+y\le7$ and $z\le p+y-3$ for a suitable limiting profile. The proof does not assume the size of the ground set is bounded in terms of $k$.
+
+Two adversarial AI reviews examined the limits, cuts and endpoints. The final text specifies the case split at 3 and the order of choice in the overlap argument. The separate integer computation checks linear implications and finite block assignments. Neither review establishes priority.
+
+**Next step.** The profile constraints still admit $(2,2,1)$, $(5/2,2,3/2)$ and $(7/3,7/3,5/3)$ as numerical triples. Their feasibility in the inequalities supplies no corresponding families. To improve the general coefficient one needs further constraints on actual replies.
+
 ## Controlling replies to opposite requests, 29 December 2026
 
 [Paper](opposite/paper.pdf) · [Section 4 verification](opposite/check.py) · [Scope](opposite/README.md)

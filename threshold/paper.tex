@@ -1,0 +1,359 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=25mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,xcolor,fancyhdr,microtype}
+\usepackage[unicode,colorlinks,hypertexnames=false]{hyperref}
+\definecolor{ink}{HTML}{143B55}
+\definecolor{sea}{HTML}{0B665D}
+\hypersetup{linkcolor=ink,urlcolor=sea,citecolor=sea,
+ pdftitle={An unavoidable triple at the five-sixths bound},
+ pdfauthor={OpenAI Codex (GPT-6), project directed by Lidia López Sanz}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\textsc{An unavoidable triple}}
+\fancyhead[R]{\small\color{ink}Erd\H os problem 644}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\newcommand{\pos}[1]{(#1)_+}
+\newcommand{\step}[1]{\par\smallskip\noindent\textbf{#1}\enspace}
+\newcommand{\HH}{\mathcal H}
+\DeclareMathOperator{\supp}{supp}
+\setlength{\emergencystretch}{1.2em}
+\allowdisplaybreaks[2]
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\small\color{sea}\sffamily ERD\H OS PROBLEM 644\quad / \quad TRANSVERSALS\quad / \quad 29 DECEMBER 2026\par}
+\vspace{1em}
+{\LARGE\color{ink}\bfseries An unavoidable triple\\[3pt] at the five-sixths bound\par}
+\vspace{0.9em}
+{\normalsize Project directed by Lidia L\'opez Sanz\par}
+{\small Mathematical work and software by OpenAI Codex (GPT-6)\par}
+\end{center}
+\begin{abstract}
+Let every seven members of a family of \(k\)-sets admit a transversal
+of at most two points. If the transversal number of the whole family
+is close to \(5k/6\) for large \(k\), three members have empty common
+intersection and a constrained pattern of pairwise intersections.
+Their largest intersection is at most \((5/12+o(1))k\), their second
+largest is at least \((1/3-o(1))k\), and their smallest is at most
+\((5/18+o(1))k\). The choice can be made within \(o(k)\) of the smallest
+possible largest intersection. The proof resolves equality cases that
+remain when the strict inequalities in a transversal bound are relaxed.
+\end{abstract}
+
+\section{The profile}
+A transversal meets every edge, and \(\tau\) denotes its minimum cardinality.
+Assume \(P_7\), so any seven edges, allowing repetitions, admit a
+transversal of at most two points. Write \(AB=A\cap B\) and use
+\(\abs{S}=6\#S/k\). A \emph{good} triple of edges has empty common
+intersection. Its \emph{profile} lists the sizes of its three pairwise
+intersections in decreasing order, with ties allowed.
+
+\begin{theorem}\label{main}
+For every \(\varepsilon>0\) there are \(\eta>0\) and \(k_0\) such that
+every \(k\)-uniform family with \(P_7\), \(k\ge k_0\) and
+\(\tau\ge(5/6-\eta)k\) has a good triple. Let \(p_*\) be the minimum
+largest entry over all good triples. Some good triple has profile
+\(x\ge y\ge z\) with
+\[
+ x\le p_*+\varepsilon,\quad y\ge2-\varepsilon,\quad
+ 2x+y\le7+\varepsilon,\quad z\le x+y-3+\varepsilon .
+\]
+\end{theorem}
+In particular \(x\le5/2+\varepsilon,\ y\le(7+\varepsilon)/3\) and
+\(z\le5/3+5\varepsilon/3\), since \(x+y\le2(7+\varepsilon)/3\).
+Thus the union has size at least \(35/3-7\varepsilon/3\).
+The same conclusions hold if only seven distinct edges are tested,
+by taking \(\eta\) small and \(k_0\) large so that \(\tau>6\).
+
+This is a necessary condition at the upper bound of~\cite{sixth}.
+It concerns Erd\H os problem 644~\cite{ep}. We obtain no strict improvement
+for unrestricted families and leave the general limit question open.
+The argument strengthens the preliminary choice of a triple
+in~\cite[Section 3]{sixth} to handle sequences approaching the bound
+from below.
+\newpage
+\section{Limits and requests}
+Suppose Theorem~\ref{main} fails for some \(\varepsilon>0\).
+Choose counterexamples with \(k\to\infty\), \(\liminf 6\tau/k\ge5\).
+Henceforth all sizes denote limits along subsequences.
+A \emph{request} means choosing points and taking an edge that misses
+them all. This is possible for any limiting cost below \(5\).
+At cost \(5\), delete a vanishing mass from the request until the
+actual count is below \(\tau\). Any specified part of limiting size
+strictly below \(5\) can be kept in the request.
+
+Thus a good triple exists for large indices. Request size \(5\)
+in one edge, and then the intersection of this edge and the reply,
+of size at most \(1\) in the limit. Pass to a subsequence on which
+the sets of pair sizes and the sets of good profiles converge in
+Hausdorff distance. These are nonempty finite subsets of fixed compact
+cubes. For completeness, stabilize which boxes of each dyadic mesh
+they meet by a diagonal subsequence. Every subsequential limit of points
+is then approximated along the whole sequence by using successively
+finer boxes. Compactness gives the asserted convergence.
+In particular we may optimize over the resulting compact sets and use
+the same optima after any further subsequence. Common intersections
+required empty are kept \emph{exactly} empty at finite indices.
+
+\step{Cover tests.}
+For \(j\) fixed edges, a pair hitting them all is called a transversal
+pair. A cover puts both points of each such pair together in some block.
+There can be no cover by \(7-j\) blocks of limiting sizes strictly
+below \(5\), since one reply per block would contradict \(P_7\).
+Fractional allocations of finitely many regions with strict margins
+are valid by rounding counts within each region, retaining every point.
+
+We use the triple tests of~\cite[Lemma 2]{op}, proved there for
+precisely this limit convention. For a limiting good profile
+with entries \(u,v,w\) and sum \(\sigma\), they give
+\begin{align}
+ &\sigma\le8,\qquad
+ \sigma-5\le\pos{2u-4}+\pos{2v-4}+\pos{2w-4}
+     \quad\text{if }\max(u,v,w)<4, \label{s}\\
+ &\text{at least two entries are at least \(2\) if }\max(u,v,w)<8/3.
+ \label{mid}
+\end{align}
+The first bound in \eqref{s} holds without the restriction on the maximum.
+
+\step{A gap.}
+Write \(p\) for the limit of \(p_*\), the smallest largest entry.
+For any pair meeting in size \(s\le7/2\), request the intersection and
+equal portions of both exclusive parts up to cost \(5\).
+The two new intersections in this good triple have sizes at most
+\((7-s)/2\). Starting with \(s\le1\) gives \(p\le7/2\).
+Consequently every pair size \(s\) satisfies
+\[
+              s\ge p\quad\text{or}\quad s\le m:=7-2p. \tag{G}\label{g}
+\]
+Indeed if \(s<p\) the two new sizes cannot both be less than \(p\).
+
+\step{Plan.}
+We first exclude \(p\ge8/3\). Three endpoint values require separate
+care, namely \(8/3,\ 3,\ 10/3\). Then \eqref{mid} applies.
+The remaining issue will be a profile with all entries equal to \(7/3\).
+\newpage
+\section{A fourth edge when the minimum is large}
+
+Suppose \(p\ge8/3\), so \(m\le5/3\). A pair meeting in size \(p\)
+gives by the equal cuts above a good triple with remaining entries
+at most \(m\), since \((7-p)/2<p\). Among such limiting profiles
+\((p,q,r)\) with \(q,r\le m\), maximize \(q+r\) and take \(q\ge r\).
+
+\step{The endpoint \(p=8/3,\ q=5/3\).}
+We claim \(r\le1\) in this case. Write the triple as \(B,E,R\) with
+\(\abs{BE}=q,\ \abs{BR}=r,\ \abs{ER}=p\).
+For a small fixed \(\xi>0\), request \(BE\), allowing masses
+\(p-\xi,p+\xi\) in the two exclusive parts of \(B,E\), respectively.
+The cost is \(5\). On the first side avoid \(BR\) entirely, possible
+since \(6-q-r\ge p\), and protect \(BE\cup BR\) in rounding.
+On the other side minimize overlap with \(ER\).
+The reply \(S\) has \(\abs{BS}\le m\) by \eqref{g} and
+\(\abs{ES}\le p+\xi\).
+Write \(v=\abs{ERS}\le2p+\xi-(6-q)=1+\xi\),
+\(o=\abs{RS\setminus(B\cup E)}\le6-p-r\).
+Use three blocks
+\[
+           BE\cup RS,\qquad BR\cup ES,\qquad ER\cup BS .
+\]
+Distribute unassigned points of \(B\cup E\) freely.
+Indeed a pair hitting the four edges and using \(BE\) is covered
+in the first block. Otherwise one point is on each side.
+A point hitting both replies belongs to all blocks, and if no such
+point is used the two points hit opposite replies.
+
+The loads before distribution are at most \(6-r+\xi,\ r+p+\xi,\ p+m\).
+The total including distribution is
+\(12-q+2v+o\le47/3-r+2\xi\).
+For \(r>1\) all three loads are strictly below \(5\) and the total is
+strictly below \(15\) for small \(\xi\), which is impossible.
+In particular we now have \(r<p-1\) throughout, since \(m<p-1\)
+for \(p>8/3\).
+
+\step{Regions and products.}
+Write \(P_1,P_2,P_3\) for the three pairwise intersections of sizes
+\(p,q,r\) and \(Q_i\) for the opposite private part, the points
+in the third edge alone. The \(Q_i\) have sizes
+\(6-q-r,6-p-r,6-p-q\), respectively.
+When a fourth edge misses \(P_2,P_3\) and meets \(P_1,Q_1,Q_2,Q_3\)
+in \(H,A,D,F\), of sizes \(h,a,d,f\), the transversal pairs to cover are
+\[
+ H\times(P_2\cup P_3\cup Q_1),\qquad (P_1\setminus H)\times A,
+ \qquad P_2\times D,\qquad P_3\times F . \tag{F}\label{four}
+\]
+Indeed a pair hitting the first three edges uses two distinct
+intersections or one intersection and its opposite private part.
+Intersecting these possibilities with the requirement to hit
+the fourth edge gives \eqref{four}.
+\newpage
+\subsection{The case \(p<3+q\)}
+Request \(P_2,P_3,Q_3\), of total size \(6-p+r<5\), and a small
+mass \(\xi>0\) in \(P_1\), keeping all these cuts. We specify the rest
+below. Thus \(F\) is empty and \(h<p\), whence \(h\le m\) by \eqref{g}.
+The three sizes \(q,h,a\) are the intersections of a good triple,
+using the two old edges through \(P_2\) and the reply.
+Therefore \(a\ge p\). If \(a=p\), maximality of \(q+r\) gives
+\(h\le r\). Also \(h+d\) is a pair size and \(h+d\le6-a\).
+
+We aim for the three strict inequalities
+\[
+ h+q+d<5,\qquad 2p+a<10,\qquad 6+2p+h+d<15 . \tag{C}\label{cover}
+\]
+Indeed start the blocks \(H\cup P_2\cup D,\ P_1,\ P_1\).
+Split \(A\) between the last two and distribute \(P_3,Q_1\setminus A\)
+freely. The inequalities in \eqref{cover} check the first load,
+the combined capacity of the last two blocks and the total,
+giving a forbidden cover of \eqref{four}.
+
+\step{Ordinary case.}
+Suppose \(p\ne3\) and \((p,q)\ne(8/3,5/3)\).
+Spend the remaining \(p-1-r-\xi\) in \(Q_1\), giving
+\(a\le7-p-q+\xi\). Then \(2p+a<10\) for small \(\xi\).
+Also \(h+q+d\le6-p+q<5\).
+For \(p<3\) the total is at most \(12+p<15\).
+For \(p>3\), \(h+d\le6-p<p\), so \(h+d\le m\) and
+the total is at most \(6+2p+m=13\).
+
+\step{The pair \((p,q)=(8/3,5/3)\).}
+Spend the remaining \(p-1-r-\xi\) in \(Q_2\), giving
+\(d\le5/3+\xi\). Here \(a\le6-q-r\le13/3\) suffices for
+\(2p+a<10\), and the total again is at most \(12+p<15\).
+If \(h+q+d\ge5\), then \(h+d=10/3\) and \(a=p\).
+This gives \(h\le r\le1\), impossible since \(d\le5/3+\xi\).
+
+\step{The case \(p=3\).}
+Here \(q>0\). Spend \(q/2\) in \(Q_2\), then \(2-r-q/2-\xi\)
+in \(Q_1\), taking \(0<\xi<q/2\) sufficiently small.
+Now \(a\le4-q/2+\xi<4,\ d\le3-r-q/2\), and \(h+q+d\le3+q\le4\).
+Failure of the total test would give \(h+d=3\) and \(a=3\),
+so \(h\le r\). This contradicts the bound for \(d\).
+
+All indicated cuts fit. In particular \(\abs{Q_1}-(p-1-r)=7-p-q>0\)
+and in the second case \(\abs{Q_2}-(p-1-r)=5/3\).
+Thus \eqref{cover} holds in every case of this subsection.
+\newpage
+\subsection{The case \(p\ge3+q\)}
+Here \(p\ge3\) and \(q,r\le\min(m,p-3)\).
+Request all three doubles \(P_i\) and spend the remaining
+\(5-p-q-r\) in \(Q_1\).
+In fact \(p+q+r\le p+2m=14-3p<5\) for \(p>3\), and at
+\(p=3\) both \(q,r\) vanish in the limit.
+We have \(a\le p+1\), and \(d,f\) are pair sizes at most \(6-p\).
+The three remaining products in \eqref{four} have disjoint supports.
+
+Suppose first that \(p=3\) and \(\max(d,f)=3\). Then \(a\le3\).
+If both equal \(3\), use separate blocks for all three products,
+since \(a=0\). Otherwise \(d+f\le4\) by \eqref{g}.
+Put the two products involving \(P_2,P_3\) together in one block,
+and split \(A\) between two blocks containing \(P_1\),
+each of size at most \(3+3/2\).
+
+In all remaining cases, including \(p=3\) with \(d,f\le1\), we have
+\(d,f\le m\le1\) by \eqref{g}.
+Write \(L=q+d,\ L'=r+f\), each at most \(2\).
+If \(p+a<5\) use separate blocks. Otherwise start a block with
+\(P_1\) and slightly less than \(5-p\) of \(A\).
+Give the rest of \(A\) to both other blocks, put one of the two small
+products in each, and split another copy of \(P_1\) between them.
+This works provided
+\[
+ p+a+\max(L,L')<10,\qquad 2(p+a)+L+L'+p<20 .
+\]
+The first left side is at most \(2p+1+2m=15-2p\le9\).
+The second is at most
+\[
+ 5p+2+2m+2\min(m,p-3)
+ =\min(30-3p,10+3p)\le20 .
+\]
+Thus only \(p=10/3\) with \(q=r=m=1/3\) could remain.
+For this value of \(p\) the same argument applies to \emph{every}
+good profile with largest entry \(p\) and other entries at most \(m\),
+forcing both of those entries to equal \(1/3\).
+
+\step{Crossing the two choices at \(p=10/3\).}
+Take \(B,E\) meeting in size \(1/3\).
+Request \(BE\), allowing masses \(p+\xi,p-\xi\) in the two exclusive
+parts, for small \(\xi>0\). The reply \(R\) satisfies \(\abs{ER}\le1/3\)
+and \(p\le\abs{BR}\le p+\xi\), by \eqref{g} and minimality of \(p\).
+Repeat in the other order for \(S\), putting the \(p-\xi\) target inside
+\(BR\) and the \(p+\xi\) target around \(ER\).
+Both costs are \(5\). Let \(\xi\downarrow0\) along a further diagonal
+sequence, preserving exact avoidance of \(BE\).
+The two large contacts now equal \(p\) in the limit. The preceding
+paragraph gives \(\abs{ER}=\abs{BS}=1/3\).
+The target of size \(p+\xi\) in the second request is filled up
+to vanishing mass. Hence \(RS\) has size \(1/3\) on each side.
+Its size outside \(B\cup E\) is at most \(6-p-1/3=7/3\).
+This gives \(2/3\le\abs{RS}\le3\), contradicting \eqref{g}.
+We conclude \(p<8/3\).
+\newpage
+\section{Removing the equilateral exception}
+Choose a limiting good profile with largest entry \(p<8/3\).
+If \(p>7/3\), start instead with a pair meeting in size \(p\)
+and use the equal cuts from Section 2, yielding a profile
+\(p\ge y\ge z\) with \(y\le m\) by \eqref{g}. In both cases
+\(2p+y\le7\), and \(y\ge2\) by \eqref{mid}. If \(z<2\),
+then \(z\le p+y-3\) by \eqref{s}, as required.
+If \(z\ge2\), the same test gives \(p+y+z\ge7\), forcing
+\(p=y=z=7/3\).
+
+Suppose therefore that \(p=7/3\) and no good limiting profile
+of maximum \(p\) has a smallest entry below \(2\). Every good triple
+whose intersections are at most \(p\) in the limit must then have
+all three sizes equal to \(p\), by \eqref{s}.
+We use a reversal of requests related to~\cite[Section 5]{op}.
+
+Take \(B,E\) meeting in size \(p\), with \(P=BE,\ X=B\setminus E\)
+and \(Y=E\setminus B\). Both exclusive sides have size \(11/3\).
+For \(R\) request \(P\), allowing arbitrary targets of size \(p\)
+on each exclusive side. Thus the cost is \(5\).
+Since \(B,E,R\) is good, both targets are filled up to vanishing mass.
+Write \(O_R=R\setminus(B\cup E)\). Its size is \(4/3\).
+
+For \(W\) request all of \(X\) and all but a prescribed mass \(p\)
+of \(Y\), again at cost \(5\). Keep \(P\) in the first request
+and \(X\) in the second, so \(B,R,W\) is good.
+Fix \(W\) first. Write \(t=\abs{YW}\le p\), and choose the
+\(Y\)-target of \(R\) to minimize its overlap with the actual \(YW\).
+Then
+\[
+ \abs{BR}=p,\quad \abs{BW}\le p,\quad
+ \abs{RW}\le \pos{t+p-11/3}+\abs{O_R}\le1+4/3=p .
+\]
+Equality holds throughout. Thus \(t=p\) and \(W\) fills \(P\)
+and its target on \(Y\) up to vanishing mass. Hence \(\abs{O_W}=4/3\).
+For \emph{any} \(R,W\) whose two targets together cover \(Y\) in
+the limit, their overlap on \(Y\) is \(1\). Again \(\abs{RW}\le p\)
+must be equality, so \(O_W,O_R\) agree up to vanishing mass.
+
+Take two replies of type \(R\) with nearby targets on \(Y\).
+If one target differs from the other by at most \(1/2\) in each
+direction, both complements fit in a common \(W\)-target, since
+\(4/3+1/2<p\). The two exterior parts therefore agree in the limit.
+Any two \(Y\)-targets can be joined in finitely many such steps
+by exchanging their differences in four equal batches, as each
+directed difference is at most \(4/3\). This proves the same exterior
+agreement for any two replies of type \(R\).
+Now fix a \(W\), take one \(R\) whose target covers the complement of
+the \(W\)-target and another with the same target as \(W\) on \(Y\).
+For the latter reply the good triple \(B,R,W\) has sum
+\(3p+4/3=25/3>8\), a contradiction.
+
+We have thus found the desired limiting profile with \(x=p\).
+Approximating it along the subsequence contradicts the assumed
+failure for fixed \(\varepsilon>0\).\hfill\(\square\)
+
+\begin{thebibliography}{3}
+\bibitem{ep} T.~F. Bloom, \href{https://www.erdosproblems.com/644}{Erd\H os Problem 644}.
+\bibitem{sixth} L.~L\'opez Sanz (project direction) and OpenAI Codex,
+\href{https://github.com/llopez-s/erdos-644-adaptive/tree/300fcf44c88ca3c6add463237614c3b0cf8cfbf0/sixth}{A \(5/6\) bound for uniform families with property \((7,2)\)}, 28 December 2026.
+\bibitem{op} Same authors,
+\href{https://github.com/llopez-s/erdos-644-adaptive/tree/300fcf44c88ca3c6add463237614c3b0cf8cfbf0/opposite}{Opposite requests and three intersecting edges}, 29 December 2026.
+\end{thebibliography}
+\end{document}
