@@ -12,6 +12,24 @@ $$
 
 Only the upper bound is claimed as a contribution. The lower bound comes from the complete family. Both questions remain open in this work.
 
+## A prescribed intersection via shattered traces, 29 December 2026
+
+[Paper](shattering/paper.pdf) · [Reproduction guide](shattering/README.md)
+
+Suppose every $(k+r)$-set in an $n$-point ground set contains a member of a $k$-uniform family. For $m=n-k$, $0\le i<k$ and $d=k-i\le m$, the following condition suffices for two members to have intersection exactly $i$.
+
+$$
+\binom{m}{d}>\binom{k+r}{r}\sum_{a=0}^{r-1}\binom{m}{a}.
+$$
+
+Fixing an intersection and requesting a reply once can lose up to $r$ points. The remedy is to keep many first members available. Require these members to contain a fixed $i$-set and miss a fixed disjoint $d$-set. Averaging over both yields a link large enough to shatter some $r$-set by the Sauer–Shelah lemma. A member inside the union of the three sets can be chosen first. Its omissions from the fixed $i$-set are made up exactly by a trace. Lemma 3 proves the numerical condition for $i=\lfloor(k-r)/2\rfloor$ when $4m\ge3k+5r+2$ and $110r\le9k$.
+
+For seven local edges this gives $\tau\le\lceil(n+2k+2)/5\rceil$ throughout $n\le163k/88$. Both the integer offset and the real additive error $6/5$ for this slope are optimal by the complete family on nine points with $k=5$. Compare [Srivastava, Theorem 9.6](https://github.com/cartiyoungercousin/erdos644/blob/17918477a813cf1ef76d862fb677d8a5fee18fc8/reports/PAPER.tex) and his [nested construction](https://github.com/cartiyoungercousin/erdos644/blob/17918477a813cf1ef76d862fb677d8a5fee18fc8/notes/NESTED_DUMP.md). A [limitation on short request strategies](https://github.com/cartiyoungercousin/erdos644/blob/17918477a813cf1ef76d862fb677d8a5fee18fc8/notes/BARRIER.md) concerns a smaller allowed request size.
+
+Two separate adversarial readings checked both the initial result and the enlarged range. The numerical check now includes the limiting ratio and a theorem instance with $k=1936$. The separate finite search constructs witnesses for all applicable cases in the stated small range and tests a two-point trace on 18 points. The next question is how to control several traces at once to reduce the loss from the third member. This work still leaves both unrestricted questions open.
+
+The [sixth note's verification guide](sixth/README.md) also spells out the two sources of the bounds on $a$, the first block load in the lower gap proof and the distinction between the two orientations in the third note. These details leave the numerical certificates unchanged.
+
 ## Block profiles with occupancy at most 7/10, 29 December 2026
 
 [Paper](seven-tenths/paper.pdf) · [Verification guide](seven-tenths/README.md)

@@ -10,6 +10,16 @@ $$
 
 This is a partial result on [Problem 644](https://erdosproblemaday.com/problem/644). The proposed leading term $3k/4$ and convergence for every fixed sample size remain unresolved.
 
+## Details for checking the combinatorial reductions
+
+The following details apply to the [minimum argument](pivots.tex) here and to its [earlier form](../seven/pivots.tex). Use $T=K-f$. The respective values of $K+f$ are 7 and 93.
+
+* In the case $p<P+q$, the inequality $p\le a$ follows from minimality because $q,h<p$. For the upper bound, the initial query has size $K-p+r$. Completing it to at least $T$ removes at least $p-r-f$ from $Q_1$. Thus $a\le K-q-r-(p-r-f)=K+f-p-q$. The additional point from $P_1$ does not change this estimate.
+* In the initial minimization, first apply the two-edge selection to $q$ using $p+q\le K$. This gives $2p+q\le K+f$, hence $p\le(K+f)/2$, before the argument for any $s<p$. In the third note this gives $p\le46.5$.
+* In the lower gap lemma, $|RW|=u+v+o\le b+d+p-T+K-b-d=p+f$. Hence the first block $BE\cup RW$ has size at most $2p+f$.
+
+The [third note's further query](../seven/responses.tex) uses both orientations. In the case $b\ge y$, for $G$ one has $r=y$ and $b<x$ would improve the largest entry, so $b\ge x=l$. For $I$ one has $l=y$ and $b\ge l$ immediately. The [present argument](responses.tex) uses only the first orientation in that lemma.
+
 ## Verification with standard Python
 
 Work in this directory with Python 3.12. For the shortest independent check download only [short_check.py](short_check.py) and [certificate.txt](certificate.txt), then run the first command. All other commands here assume a checkout of the repository.

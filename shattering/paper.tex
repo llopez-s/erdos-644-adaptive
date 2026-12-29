@@ -1,0 +1,280 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=25mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,xcolor,fancyhdr,microtype}
+\usepackage[unicode,colorlinks,hypertexnames=false]{hyperref}
+\definecolor{ink}{HTML}{143B55}
+\definecolor{sea}{HTML}{0B665D}
+\hypersetup{linkcolor=ink,urlcolor=sea,citecolor=sea,
+ pdftitle={Shattered traces and transversals of seven sets},
+ pdfauthor={OpenAI Codex (GPT-6), project directed by Lidia López Sanz}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\textsc{Shattered traces and transversals}}
+\fancyhead[R]{\small\color{ink}Erd\H os problem 644}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\newcommand{\pos}[1]{(#1)_+}
+\newcommand{\step}[1]{\par\smallskip\noindent\textbf{#1}\enspace}
+\newcommand{\HH}{\mathcal H}
+\DeclareMathOperator{\supp}{supp}
+\setlength{\emergencystretch}{1.2em}
+\allowdisplaybreaks[2]
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\small\color{sea}\sffamily ERD\H OS PROBLEM 644\quad / \quad PRESCRIBED INTERSECTIONS\quad / \quad 29 DECEMBER 2026\par}
+\vspace{1em}
+{\LARGE\color{ink}\bfseries Shattered traces and transversals\\[3pt] of seven sets\par}
+\vspace{0.9em}
+{\normalsize Project directed by Lidia L\'opez Sanz\par}
+{\small Mathematical work and software by OpenAI Codex (GPT-6)\par}
+\end{center}
+\begin{abstract}
+Let every seven members of a $k$-uniform family on $n$ points
+be met by two points, with repetitions allowed. We prove that
+its transversal number is at most $\ceil{(n+2k+2)/5}$ when
+$n\le 163k/88$. The integer constant 2 inside the numerator is
+best possible in this formulation. The main step forces a prescribed
+intersection in a covering family. A large link shatters a small set,
+and a covering condition supplies an edge whose intersection with
+a member of the link can then be adjusted exactly.
+\end{abstract}
+
+\section{The bound}
+
+A transversal meets every member of a family $\HH$. Write $\tau(\HH)$
+for its minimum size. Say $\HH$ has $P_7$ if each list of seven members
+has a transversal of size at most two. We allow repeated members.
+
+\begin{theorem}\label{main}
+Let $k\ge1$ and let $\HH$ be a family of $k$-subsets of an $n$-point
+set with $P_7$. If $n\le163k/88$, then
+\[
+              \tau(\HH)\le \ceil{\frac{n+2k+2}{5}} .
+\]
+The same bound holds when only seven distinct members are tested.
+\end{theorem}
+
+Put $s=n-7k/4$. The estimate is $\tau\le 3k/4+s/5+6/5$.
+For example, at $k=6000$, $n=11000$ the integer bound is $4601$.
+It applies on the whole interval $7k/4\le n\le11k/6$ and a little
+beyond. Srivastava \cite[Theorem 9.6]{sr} gives slope $1/5$
+with an $o(k)$ error up to $1.794k$, using a modular intersection theorem.
+His nested-set argument \cite{nest} gives slopes $5/21$ and $1/4$
+on larger ranges. Our argument uses his reduction via three sets
+with empty intersection, with a rounding adjustment.
+We obtain the pair by counting restrictions and applying
+the Sauer--Shelah lemma \cite{sauer,shelah}.
+
+Problem 644 \cite{problem} asks for the asymptotic maximum
+over arbitrary ground sets, and for existence of the normalized
+limit for each fixed sample size. Neither follows here. Even in
+our range a positive linear $s$ gives a positive linear error.
+
+\step{Sharpness of the offset.}
+Take all 5-subsets of nine points. The transversal number is five.
+If seven of these sets have no transversal pair, their complements
+are seven 4-subsets covering every pair. Every point belongs to at least
+three complements, since it must meet the other eight points in them.
+There are 28 incidences, so one point occurs four times and each
+other point three times. For each of the latter points the three
+complements give nine places for eight other points. Hence no pair
+occurs more than twice, and exactly $7\binom42-\binom92=6$ pairs
+occur twice. If $b_{ij}$ is the intersection size of complements
+$i,j$, this gives
+\[
+ 6=\sum_{i<j}\binom{b_{ij}}2
+   \ \ge\ \sum_{i<j}(b_{ij}-1)
+   =\binom42+8\binom32-\binom72=9,
+\]
+a contradiction. The proposed bound with 1 in place of 2 would give four.
+Also $5-(9+2\cdot5)/5=6/5$, so the real additive error above is sharp.
+
+\section{A prescribed intersection}\label{pairs}
+
+A family shatters $D$ if its traces on $D$ are all subsets of $D$.
+We use the elementary fact that the number of shattered sets is at
+least the number of members of a finite family. Indeed, split the
+family at one point and erase that point, getting two families $A,B$.
+Sets shattered by $A\cup B$ remain shattered, and those shattered by
+$A\cap B$ give additional shattered sets by adjoining the point.
+Induct from a ground set of size zero using
+$\abs{A\cup B}+\abs{A\cap B}=\abs A+\abs B$.
+
+\begin{lemma}\label{shatter}
+Let $V$ have $n$ points, $m=n-k$, and $0\le r\le m$.
+Suppose every $(k+r)$-subset contains a member of
+$\HH\subseteq\binom Vk$. Let $0\le i<k$, $d=k-i\le m$.
+If
+\begin{equation}\label{count}
+  \binom m d > \binom{k+r}{r}\sum_{a=0}^{r-1}\binom m a ,
+\end{equation}
+there are $X,Y\in\HH$ with $\abs{X\cap Y}=i$.
+The sum is zero for $r=0$.
+\end{lemma}
+
+\begin{proof}
+Counting the $(k+r)$-sets through each member gives
+$\abs{\HH}/\binom nk\ge1/\binom{k+r}{r}$.
+Choose disjoint $I,Q$ uniformly with $\abs I=i$ and $\abs Q=d$.
+Exactly $\binom m d$ of the $k$-sets contain $I$ and avoid $Q$.
+By symmetry the expected number of these in $\HH$ is at least
+$\binom m d/\binom{k+r}{r}$.
+
+Fix $I,Q$ achieving at least this expectation. From those members
+erase $I$, leaving a family of $d$-sets on $m$ points.
+By \eqref{count} and the preceding fact some $r$-set $D$ there is
+shattered, since shattering passes to subsets. Put $U=I\cup Q\cup D$.
+As $\abs U=k+r$, there is $Y\in\HH$ inside $U$.
+This $Y$ may be chosen before $X$. Since $\abs{I\cup Q}=\abs Y$,
+\[
+      \abs{I\setminus Y}+\abs{Q\setminus Y}=\abs{D\cap Y}.
+\]
+Take $S\subseteq D\cap Y$ of size $\abs{I\setminus Y}$.
+Choose $X$ containing $I$, avoiding $Q$ and meeting $D$ exactly in $S$.
+Then $\abs{X\cap Y}=\abs{I\cap Y}+\abs S=i$.
+\end{proof}
+
+\section{The numerical range}\label{numerics}
+
+Write $E(b,a)=b\log b-a\log a-(b-a)\log(b-a)$ for $0<a<b$,
+with natural logarithms. For $0<x\le1/10$ put
+\[
+ b=\frac{3+5x}4,\qquad a=\frac{1+x}2,\qquad
+ F(x)=E(b,a)-E(b,x)-E(1+x,x).
+\]
+
+\begin{lemma}\label{range}
+Take integers $k\ge1$, $m\ge r\ge0$ satisfying
+\[
+         4m\ge3k+5r+2,\qquad r\le 9k/110.
+\]
+Then \eqref{count} holds for $i=\floor{(k-r)/2}$ and $d=k-i$.
+\end{lemma}
+
+\begin{proof}
+Here $d=\ceil{(k+r)/2}$ and $m-2r\ge d$.
+The case $r=0$ is immediate. Suppose $r>0$.
+With $x=r/k$ we first show $F(x)>0$.
+Differentiation gives
+\[
+ F'(x)=\tfrac54\log\frac{b-x}{b-a}
+      +\tfrac12\log\frac{b-a}{a}
+      -\log\frac{b-x}{x}-\log\frac{1+x}{x}<0 .
+\]
+Indeed the first ratio is at most 3, the second is below 1,
+and the last two are at least 7 and 10. At $x=9/110$ positivity
+reduces, on multiplying by 440 and exponentiating, to
+\[
+ 339^{339}\,36^{72}\,440^{440}
+       >238^{238}\,137^{137}\,476^{476}.
+\]
+The ratio is strictly between $103/100$ and $104/100$ by integer arithmetic.
+
+Next,
+\[
+ E(m,d)-E(m,r)\ge k\big(E(b,a)-E(b,x)\big).
+\]
+To see this, start at $(kb,ka)$ in the two arguments of
+$E(m,d)-E(m,r)$ with $r$ fixed. Increase both by $d-ka\in[0,1/2]$,
+then increase the first to $m$, possible since $m\ge kb+1/2$.
+The respective derivatives are $\log((m-r)/d)$ and
+$\log((m-r)/(m-d))$, positive along these segments since
+$m-r>d>r$ there. Homogeneity gives the claim.
+
+The ratio of binomial coefficients satisfies
+\begin{align*}
+ \log\frac{\binom m d}{\binom m r}
+ &=\sum_{j=r+1}^{d}\big(\log(m-j+1)-\log j\big)\\
+ &\ge\int_r^d\log\frac{m-u}{u}\,du-\log(d/r)\\
+ &=E(m,d)-E(m,r)-\log(d/r).
+\end{align*}
+The integrand decreases. Its left endpoint sum exceeds the displayed
+sum by $\sum_{j=r+1}^d\log(j/(j-1))=\log(d/r)$.
+The binomial theorem gives $\binom{k+r}r\le\exp E(k+r,r)$
+by using success probability $r/(k+r)$.
+As $kF(x)>0$, we obtain
+\[
+ \frac{\binom m d}{\binom m r}>
+ \frac rd\binom{k+r}r .
+\]
+Finally the successive ratios going down from $\binom m r$ are
+at most $r/(m-r+1)$, whence
+\[
+ \sum_{j=0}^{r-1}\binom m j
+ \le \frac{r}{m-2r+1}\binom m r\le\frac rd\binom m r .
+\]
+This proves \eqref{count}.
+\end{proof}
+
+\section{From the pair to seven sets}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+We may assume $n\ge k$. Put $T=\ceil{(n+2k+2)/5}$ and suppose
+$\tau>T$. Every $T$-set misses a member, so $n\ge k+T$
+and every $(k+r)$-subset contains a member for $r=n-k-T$.
+With $m=n-k$ we have
+\[
+ 4m\ge3k+5r+2,\qquad
+ 5r\le4n-7k-2\le(9/22)k-2 .
+\]
+Thus Lemmas~\ref{shatter} and~\ref{range} give $X,Y$ with
+$\abs{X\cap Y}=\floor{(k-r)/2}$.
+The symmetric difference has size at least $k+r$, so it contains
+a member $Z$. Their common intersection is empty and
+\[
+ u=\abs{X\cup Y\cup Z}=2k-\floor{(k-r)/2}
+   =\ceil{(3k+r)/2}\le2T-1,
+\]
+using $4T\ge3k+r+2$.
+
+Assign each point of the union to one of $X,Y,Z$ missing it,
+and split each of the three resulting groups as evenly as possible.
+Label the halves 0 and 1, giving 1 to the larger half in case of inequality.
+Take four sets, each formed from one half of each group, using
+the patterns $000,011,101,110$. Every transversal pair of $X,Y,Z$
+lies in one of these sets. Indeed both points are in the union
+and cannot belong to the same group, so their two bits extend
+to a pattern of even parity.
+Each pattern uses at most two larger halves, so its set has size
+at most $\floor{(u+2)/2}\le T$.
+Each set misses some member of $\HH$. These four members together
+with $X,Y,Z$ admit no transversal pair, contrary to $P_7$.
+
+Testing seven distinct members suffices when there are at least seven
+members, by extension of shorter lists. For at most six members,
+use $n<2k$ to meet each pair by one point, and take one further point
+if a member is left over. This uses at most three points, and $T\ge3$
+when $n\ge k\ge3$. For $k=1,2$ and $k\le n<2k$ the bound
+$\tau\le n-k+1\le T$ suffices.
+\end{proof}
+
+\step{Scope and attribution.}
+For $n=1.825k$ and $1000\mid k$, \cite{barrier} gives a limitation
+on short strategies that request members disjoint from prescribed sets
+of size $0.752k$. Our counting step uses the full family and gives
+$\ceil{0.765k+0.4}$ there. The smaller threshold remains out of reach. Lidia L\'opez Sanz directed the project. OpenAI Codex (GPT-6)
+developed the mathematics, software and text.
+
+\begin{thebibliography}{5}\small\setlength{\itemsep}{2pt}
+\bibitem{problem} T. F. Bloom, ed.,
+\href{https://www.erdosproblems.com/644}{Erd\H os Problem 644}.
+\bibitem{sr} A. Srivastava, \href{https://github.com/cartiyoungercousin/erdos644/blob/17918477a813cf1ef76d862fb677d8a5fee18fc8/reports/PAPER.tex}{Transversals of uniform families with property $(7,2)$},
+research draft (2026), Lemma P1, pair bound and Theorem 9.6.
+\bibitem{nest} A. Srivastava,
+\href{https://github.com/cartiyoungercousin/erdos644/blob/17918477a813cf1ef76d862fb677d8a5fee18fc8/notes/NESTED_DUMP.md}{Two upper bounds from a nested dump}, research note (2026).
+\bibitem{barrier} A. Srivastava,
+\href{https://github.com/cartiyoungercousin/erdos644/blob/17918477a813cf1ef76d862fb677d8a5fee18fc8/notes/BARRIER.md}{A limit on request strategies}, research note (2026).
+\bibitem{sauer} N. Sauer, \href{https://doi.org/10.1016/0097-3165(72)90019-2}{On the density of families of sets},
+\emph{J. Combin. Theory Ser. A} \textbf{13} (1972), 145--147.
+\bibitem{shelah} S. Shelah, \href{https://doi.org/10.2140/pjm.1972.41.247}{A combinatorial problem. Stability and order
+for models and theories in infinitary languages}, \emph{Pacific J. Math.}
+\textbf{41} (1972), 247--261.
+\end{thebibliography}
+\end{document}
